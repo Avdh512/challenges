@@ -127,10 +127,12 @@ img{max-width:100%}
 .projection p{font-size:11.5px;color:var(--muted);margin:0}
 .projection .rec{font-size:12px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .run-table-wrap{overflow-x:auto}
-.run-table{width:100%;border-collapse:collapse;min-width:620px}
-.run-table th,.run-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:11.5px}
+.run-table{width:100%;border-collapse:collapse;min-width:540px}
+.run-table th,.run-table td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:11.5px}
 .run-table th{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-2);background:var(--navy)}
 .run-table td.num{text-align:right;font-family:var(--mono)}
+.run-table td:first-child{white-space:nowrap}
+.run-when{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:2px}
 .run-table tr:last-child td{border-bottom:0}
 .run-table a{color:var(--ink);border-bottom:1px solid var(--ink)}
 .run-table a:hover{color:var(--red);border-color:var(--red)}

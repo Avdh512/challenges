@@ -151,7 +151,7 @@
         const vs = r.vs_official == null ? "—" : r.vs_official.toFixed(3);
         const v4 = r.vs_v4 == null ? "—" : r.vs_v4.toFixed(3);
         const md = r.meta_delta == null ? "—" : (r.meta_delta >= 0 ? "+" : "") + r.meta_delta.toFixed(3);
-        return `<tr><td><a href="${r.kaggle}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td>${esc(r.profile)}</td><td>${st}</td><td class="num">${vs}</td><td class="num">${v4}</td><td class="num">${md}</td></tr>`;
+        return `<tr><td><a href="${r.kaggle}" target="_blank" rel="noopener">${esc(r.name.split("_2026")[0])}</a><div class="run-when">${esc(r.name.split("_2026")[1] || "")}</div></td><td>${esc(r.profile)}</td><td>${st}</td><td class="num">${vs}</td><td class="num">${v4}</td><td class="num">${md}</td></tr>`;
       }).join("");
     }
   }

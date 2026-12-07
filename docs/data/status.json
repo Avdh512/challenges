@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07 16:44 UTC",
-  "best": 589.6,
+  "updated": "2026-12-07 16:57 UTC",
+  "best": 590.6,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 589.6,
+      "score": 590.6,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -46,7 +46,8 @@
         639.5,
         637.2,
         580.0,
-        589.6
+        589.6,
+        590.6
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/iono/main.py",
@@ -96,7 +97,7 @@
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 499.4,
+      "score": 509.5,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -129,7 +130,8 @@
         505.6,
         495.4,
         523.4,
-        499.4
+        499.4,
+        509.5
       ],
       "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/dp/main.py",
@@ -364,17 +366,17 @@
     }
   ],
   "leaderboard": {
-    "score": 589.6,
-    "rank": 595,
+    "score": 590.6,
+    "rank": 592,
     "teams": 988
   },
   "target": {
-    "score": 589.6,
+    "score": 590.6,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 83.8,
+  "gap": 84.8,
   "next": {
     "when": "2026-12-08 00:00 UTC",
     "slots": 5,

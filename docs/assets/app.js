@@ -1,7 +1,8 @@
 (() => {
-  const D = window.PTCG_DATA;
-  if (!D) return;
+  const base = window.PTCG_DATA;
+  if (!base) return;
 
+  let current = base;
   const $ = (s, r = document) => r.querySelector(s);
   const fmt = n => Number(n).toFixed(1);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -33,130 +34,150 @@
     return '<span class="tag lime">live</span>';
   }
 
-  // live board (exclude retired)
-  const live = D.submissions.filter(a => a.state !== "retired");
-  $("#live-grid").innerHTML = live.map(a => `
-    <article class="card agent-card reveal">
-      <div class="agent-head">
-        <div>
-          <h3 class="agent-name">${esc(a.name)}</h3>
-          <div class="agent-sub">${a.official ? "official sample" : "custom"} · ref ${a.ref}</div>
+  function render(D) {
+    // live board (exclude retired)
+    const live = D.submissions.filter(a => a.state !== "retired");
+    $("#live-grid").innerHTML = live.map(a => `
+      <article class="card agent-card reveal">
+        <div class="agent-head">
+          <div>
+            <h3 class="agent-name">${esc(a.name)}</h3>
+            <div class="agent-sub">${a.official ? "official sample" : "custom"} · ref ${a.ref}</div>
+          </div>
+          <div>
+            <div class="score-big ${a.state === "seed" ? "seed" : ""}" data-count="${a.score}">${fmt(a.score)}</div>
+            <div class="score-label">${a.state === "seed" ? "seed rating" : "live rating"}</div>
+          </div>
         </div>
-        <div>
-          <div class="score-big ${a.state === "seed" ? "seed" : ""}" data-count="${a.score}">${fmt(a.score)}</div>
-          <div class="score-label">${a.state === "seed" ? "seed rating" : "live rating"}</div>
-        </div>
-      </div>
-      ${spark(a)}
-      <div class="agent-meta">
-        ${statePill(a)}
-        <a class="mini-link" href="${a.kaggle}" target="_blank" rel="noopener">Kaggle ↗</a>
-      </div>
-    </article>`).join("");
-
-  // agents grid
-  const rowById = { dp: "Dragapult", iono: "Iono", luc: "Lucario (official)", abo: "Abomasnow" };
-  const metaRows = [["Crustle", 0], ["Abomasnow", 1], ["Ogerpon", 2], ["Alakazam", 3], ["Lucario", 4], ["vs v4", 5]];
-  $("#agents-grid").innerHTML = D.submissions.map(a => {
-    const row = D.matrix.rows.find(r => r.agent === rowById[a.id]);
-    const bars = row ? `<div class="bars">${metaRows.map(([lab, i]) => `
-      <div class="bar-row"><span class="lab">${lab}</span>
-      <span class="bar-track"><span class="bar-fill" style="width:${(row.vals[i] * 100).toFixed(0)}%"></span></span>
-      <span class="val">${row.vals[i].toFixed(2)}</span></div>`).join("")}</div>` : "";
-    return `<article class="card agent-card reveal">
-      <div class="agent-head">
-        <div>
-          <h3 class="agent-name">${esc(a.name)}</h3>
-          <div class="agent-sub">${a.official ? "official sample" : "custom agent"}</div>
-        </div>
-        ${statePill(a)}
-      </div>
-      <p style="margin:0;color:var(--muted);font-size:13px">${esc(a.note)}</p>
-      ${bars}
-      <div class="agent-meta">
-        <span>${a.composite ? "composite " + a.composite.toFixed(3) : "baseline anchor"}</span>
-        <span class="agent-links">
-          <a class="mini-link" href="${a.code}" target="_blank" rel="noopener">Code ↗</a>
+        ${spark(a)}
+        <div class="agent-meta">
+          ${statePill(a)}
           <a class="mini-link" href="${a.kaggle}" target="_blank" rel="noopener">Kaggle ↗</a>
-        </span>
-      </div>
-    </article>`;
-  }).join("");
+        </div>
+      </article>`).join("");
 
-  // validation matrix
-  const head = `<thead><tr><th>Agent</th>${D.matrix.cols.map(c => `<th>${c}</th>`).join("")}<th>Composite</th></tr></thead>`;
-  const body = D.matrix.rows.map(r => `<tr><td>${esc(r.agent)}</td>${r.vals.map(v => {
-    const cls = v >= 0.8 ? "good" : v >= 0.65 ? "mid" : "low";
-    return `<td class="${cls}">${v.toFixed(2)}</td>`;
-  }).join("")}<td class="good">${r.composite.toFixed(3)}</td></tr>`).join("");
-  $("#matrix").innerHTML = `<table class="matrix">${head}<tbody>${body}</tbody></table>`;
+    // agents grid
+    const rowById = { dp: "Dragapult", iono: "Iono", luc: "Lucario (official)", abo: "Abomasnow" };
+    const metaRows = [["Crustle", 0], ["Abomasnow", 1], ["Ogerpon", 2], ["Alakazam", 3], ["Lucario", 4], ["vs v4", 5]];
+    $("#agents-grid").innerHTML = D.submissions.map(a => {
+      const row = D.matrix.rows.find(r => r.agent === rowById[a.id]);
+      const bars = row ? `<div class="bars">${metaRows.map(([lab, i]) => `
+        <div class="bar-row"><span class="lab">${lab}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${(row.vals[i] * 100).toFixed(0)}%"></span></span>
+        <span class="val">${row.vals[i].toFixed(2)}</span></div>`).join("")}</div>` : "";
+      return `<article class="card agent-card reveal">
+        <div class="agent-head">
+          <div>
+            <h3 class="agent-name">${esc(a.name)}</h3>
+            <div class="agent-sub">${a.official ? "official sample" : "custom agent"}</div>
+          </div>
+          ${statePill(a)}
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px">${esc(a.note)}</p>
+        ${bars}
+        <div class="agent-meta">
+          <span>${a.composite ? "composite " + a.composite.toFixed(3) : "baseline anchor"}</span>
+          <span class="agent-links">
+            <a class="mini-link" href="${a.code}" target="_blank" rel="noopener">Code ↗</a>
+            <a class="mini-link" href="${a.kaggle}" target="_blank" rel="noopener">Kaggle ↗</a>
+          </span>
+        </div>
+      </article>`;
+    }).join("");
 
-  // composite bars
-  const maxC = Math.max(...D.matrix.rows.map(r => r.composite));
-  $("#composite").innerHTML = D.matrix.rows.map(r => `
-    <div class="bar-row" style="grid-template-columns:150px 1fr 52px">
-      <span class="lab" style="font-size:12px;color:var(--ink)">${esc(r.agent)}</span>
-      <span class="bar-track"><span class="bar-fill" style="width:${(r.composite / maxC * 100).toFixed(0)}%;transform:scaleX(1)"></span></span>
-      <span class="val">${r.composite.toFixed(3)}</span>
-    </div>`).join("");
+    // validation matrix
+    const head = `<thead><tr><th>Agent</th>${D.matrix.cols.map(c => `<th>${c}</th>`).join("")}<th>Composite</th></tr></thead>`;
+    const body = D.matrix.rows.map(r => `<tr><td>${esc(r.agent)}</td>${r.vals.map(v => {
+      const cls = v >= 0.8 ? "good" : v >= 0.65 ? "mid" : "low";
+      return `<td class="${cls}">${v.toFixed(2)}</td>`;
+    }).join("")}<td class="good">${r.composite.toFixed(3)}</td></tr>`).join("");
+    $("#matrix").innerHTML = `<table class="matrix">${head}<tbody>${body}</tbody></table>`;
 
-  // phases
-  $("#phases").innerHTML = D.phases.map(p => `
-    <div class="phase ${p.state}">
-      <div class="n">${p.n} / ${p.state === "done" ? "done" : p.state === "now" ? "in progress" : "next"}</div>
-      <h4>${esc(p.title)}</h4>
-      <p>${esc(p.text)}</p>
-    </div>`).join("");
+    // composite bars
+    const maxC = Math.max(...D.matrix.rows.map(r => r.composite));
+    $("#composite").innerHTML = D.matrix.rows.map(r => `
+      <div class="bar-row" style="grid-template-columns:150px 1fr 52px">
+        <span class="lab" style="font-size:12px;color:var(--ink)">${esc(r.agent)}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${(r.composite / maxC * 100).toFixed(0)}%;transform:scaleX(1)"></span></span>
+        <span class="val">${r.composite.toFixed(3)}</span>
+      </div>`).join("");
 
-  // day-wise timeline
-  $("#timeline").innerHTML = D.days.map(d => `
-    <div class="day reveal">
-      <span class="dot"></span>
-      <div class="date">${d.date}</div>
-      <h4>${esc(d.title)}</h4>
-      <ul>${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
-      <div class="tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-    </div>`).join("");
+    // phases
+    $("#phases").innerHTML = D.phases.map(p => `
+      <div class="phase ${p.state}">
+        <div class="n">${p.n} / ${p.state === "done" ? "done" : p.state === "now" ? "in progress" : "next"}</div>
+        <h4>${esc(p.title)}</h4>
+        <p>${esc(p.text)}</p>
+      </div>`).join("");
 
-  // hero stats
-  const setText = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
-  setText("#stat-best", fmt(D.best));
-  setText("#stat-teams", D.teams);
-  setText("#stat-games", Number(D.validationGames).toLocaleString());
-  setText("#stat-crashes", D.crashes);
-  setText("#updated", D.updated);
+    // day-wise timeline
+    $("#timeline").innerHTML = D.days.map(d => `
+      <div class="day reveal">
+        <span class="dot"></span>
+        <div class="date">${d.date}</div>
+        <h4>${esc(d.title)}</h4>
+        <ul>${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        <div class="tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      </div>`).join("");
 
-  // reveal on scroll
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    // hero stats
+    const setText = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
+    setText("#stat-best", fmt(D.best));
+    setText("#stat-teams", D.teams);
+    setText("#stat-games", Number(D.validationGames).toLocaleString());
+    setText("#stat-crashes", D.crashes);
+    setText("#updated", D.updated);
+  }
 
-  // fallback: never leave content hidden if the observer misses it
-  setTimeout(() => {
-    document.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in"));
-  }, 1400);
+  function activate() {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-  // count up
-  const cio = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const el = e.target;
-      const target = parseFloat(el.dataset.count);
-      const start = performance.now();
-      const dur = 900;
-      const tick = now => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = (target * eased).toFixed(1);
-        if (t < 1) requestAnimationFrame(tick);
-        else el.textContent = target.toFixed(1);
-      };
-      requestAnimationFrame(tick);
-      cio.unobserve(el);
-    }
-  }, { threshold: 0.4 });
-  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in"));
+    }, 1400);
+
+    const cio = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        const target = parseFloat(el.dataset.count);
+        const start = performance.now();
+        const dur = 900;
+        const tick = now => {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(1);
+          if (t < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(1);
+        };
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      }
+    }, { threshold: 0.4 });
+    document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+  }
+
+  render(current);
+  activate();
+
+  // near-live: the GitHub Action refreshes data/status.json; the page re-reads it.
+  async function refresh() {
+    try {
+      const res = await fetch("data/status.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const next = await res.json();
+      if (next && next.updated !== current.updated) {
+        current = next;
+        render(current);
+        activate();
+      }
+    } catch (e) { /* file:// or offline: keep the embedded snapshot */ }
+  }
+  setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 
   // smooth anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a => {

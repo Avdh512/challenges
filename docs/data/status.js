@@ -1,0 +1,356 @@
+window.PTCG_DATA = {
+  "updated": "2026-12-07 15:28 UTC",
+  "best": 739.9,
+  "teams": 988,
+  "rank": 583,
+  "totalSubmissions": 10,
+  "validationGames": 1600,
+  "crashes": 0,
+  "submissions": [
+    {
+      "id": "iono",
+      "name": "Iono's Bellibolt",
+      "short": "Iono",
+      "official": true,
+      "ref": "59497196",
+      "score": 739.9,
+      "state": "live",
+      "composite": 0.71,
+      "meta": 0.88,
+      "rr": 0.394,
+      "vsv4": 0.76,
+      "history": [
+        600,
+        600,
+        600,
+        699.7,
+        699.7,
+        699.7,
+        626.1,
+        626.1,
+        626.1,
+        626.1,
+        710.8,
+        710.8,
+        753,
+        753,
+        643.7,
+        643.7,
+        643.7,
+        643.7,
+        563.5,
+        616.1,
+        701,
+        739.9
+      ],
+      "note": "Best meta-field win rate. Weak to the official mirror agents.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/iono/main.py",
+      "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-iono-s-deck"
+    },
+    {
+      "id": "v4m",
+      "name": "Mega Lucario v4m",
+      "short": "v4m",
+      "official": false,
+      "ref": "59497179",
+      "score": 505.8,
+      "state": "live",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600,
+        600,
+        600,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8,
+        505.8
+      ],
+      "note": "Previous-day anchor variant. Promote-ready attacker logic.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/v4m/main.py",
+      "kaggle": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions"
+    },
+    {
+      "id": "dp",
+      "name": "Dragapult ex",
+      "short": "Dragapult",
+      "official": true,
+      "ref": "59497201",
+      "score": 549.8,
+      "state": "live",
+      "composite": 0.735,
+      "meta": 0.847,
+      "rr": 0.6,
+      "vsv4": 0.66,
+      "history": [
+        600,
+        600,
+        600,
+        600,
+        677.5,
+        677.5,
+        566.9,
+        684.8,
+        684.8,
+        684.8,
+        572.5,
+        572.5,
+        572.5,
+        517.5,
+        517.5,
+        517.5,
+        517.5,
+        461.9,
+        461.9,
+        461.9,
+        579,
+        549.8
+      ],
+      "note": "Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/dp/main.py",
+      "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-dragapult-ex-deck"
+    },
+    {
+      "id": "luc",
+      "name": "Mega Lucario ex",
+      "short": "Lucario",
+      "official": true,
+      "ref": "59497187",
+      "score": 600,
+      "state": "seed",
+      "composite": 0.696,
+      "meta": 0.757,
+      "rr": 0.578,
+      "vsv4": 0.72,
+      "history": [
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600
+      ],
+      "note": "Best head-to-head. Deck-outs in ~14% of local games; needs a guard.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/luc/main.py",
+      "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-lucario-ex-deck"
+    },
+    {
+      "id": "abo",
+      "name": "Mega Abomasnow ex",
+      "short": "Abomasnow",
+      "official": true,
+      "ref": "59497173",
+      "score": 600,
+      "state": "seed",
+      "composite": 0.658,
+      "meta": 0.82,
+      "rr": 0.428,
+      "vsv4": 0.6,
+      "history": [
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600,
+        600
+      ],
+      "note": "Solid water engine. Lower head-to-head; still waiting on rated games.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/abo/main.py",
+      "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-abomasnow-ex-deck"
+    },
+    {
+      "id": "v4",
+      "name": "Mega Lucario v4",
+      "short": "v4",
+      "official": false,
+      "ref": "59423603",
+      "score": 405.1,
+      "state": "retired",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600,
+        669.5,
+        669.5,
+        425.3,
+        405.9,
+        405.1,
+        405.1
+      ],
+      "note": "Previous day's best settled anchor. The 60-card list is identical to the rank-2 player.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/v4/main.py",
+      "kaggle": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions"
+    }
+  ],
+  "matrix": {
+    "cols": [
+      "Crustle",
+      "Abomasnow",
+      "Ogerpon",
+      "Alakazam",
+      "Lucario",
+      "vs v4"
+    ],
+    "rows": [
+      {
+        "agent": "Dragapult",
+        "vals": [
+          0.62,
+          0.93,
+          0.85,
+          1,
+          0.83,
+          0.66
+        ],
+        "composite": 0.735
+      },
+      {
+        "agent": "Iono",
+        "vals": [
+          0.88,
+          0.97,
+          0.9,
+          1,
+          0.65,
+          0.76
+        ],
+        "composite": 0.71
+      },
+      {
+        "agent": "Lucario (official)",
+        "vals": [
+          0.67,
+          0.92,
+          0.92,
+          0.68,
+          0.6,
+          0.72
+        ],
+        "composite": 0.696
+      },
+      {
+        "agent": "Abomasnow",
+        "vals": [
+          0.63,
+          0.88,
+          0.87,
+          0.95,
+          0.77,
+          0.6
+        ],
+        "composite": 0.658
+      }
+    ]
+  },
+  "phases": [
+    {
+      "n": "01",
+      "title": "Diagnose",
+      "text": "Pull our own ladder replays. Find the real losses: Crustle wall, Solrock bug, Boss bug, no retreats.",
+      "state": "done"
+    },
+    {
+      "n": "02",
+      "title": "Validate",
+      "text": "Rebuild the harness. Run 1,600+ games on Kaggle compute against the meta field.",
+      "state": "done"
+    },
+    {
+      "n": "03",
+      "title": "Ship five",
+      "text": "Submit four official sample agents plus the v4m anchor. Use the full daily quota.",
+      "state": "done"
+    },
+    {
+      "n": "04",
+      "title": "Settle",
+      "text": "Let ratings settle. Keep the best two active; ignore early noise.",
+      "state": "now"
+    },
+    {
+      "n": "05",
+      "title": "Iterate",
+      "text": "Fix Lucario deck-outs, tune the Crustle plan, test one variable at a time.",
+      "state": "next"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-06",
+      "title": "First contact",
+      "points": [
+        "Built the first heuristic agent on <b>Iono's Bellibolt</b>; settled at <b>276.5</b>.",
+        "Pivoted to <b>Mega Lucario ex</b>; v2–v4 reached a best settled <b>405.1</b>.",
+        "Pulled 40 top-ladder replays: the meta is <b>Lucario / Ogerpon</b>.",
+        "Local round-robin: <b>v4m &gt; v4 &gt;&gt; v8 &gt;&gt; downloaded BC agent</b>."
+      ],
+      "tags": [
+        "Bellibolt",
+        "Mega Lucario",
+        "Replay analysis"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Replays, bugs and the official samples",
+      "points": [
+        "Pulled 45 of our own ladder replays: <b>Crustle 1–5</b> was the worst matchup.",
+        "Found concrete bugs: <b>Crustle blocks all ex damage</b>, Solrock needs Lunatone, Boss used benched attackers.",
+        "Discovered the <b>official sample agents</b>; the public Dragapult notebook scored <b>789.9</b>.",
+        "Kaggle validation: <b>Dragapult 0.735</b>, Iono 0.710, Lucario 0.696, Abomasnow 0.658 composite.",
+        "Submitted all five. Ratings moving: <b>Iono 616.1</b>, v4m 505.8, Dragapult 461.9."
+      ],
+      "tags": [
+        "Crustle fix",
+        "Official samples",
+        "Kaggle validation",
+        "5 submissions"
+      ]
+    }
+  ]
+};

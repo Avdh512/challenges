@@ -12,12 +12,12 @@ __pycache__/
 
 # engine / card data / replays (competition-use-only)
 cg/
-data/
-downloads/
-replays/
-replays_*/
-kaggle_out/
-opp_decks/
+/data/
+/downloads/
+/replays/
+/replays_*/
+/kaggle_out/
+/opp_decks/
 *.csv.zip
 
 # environments

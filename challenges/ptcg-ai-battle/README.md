@@ -39,7 +39,7 @@ official sample agents.<br>
 ![Agents](https://img.shields.io/badge/agents-5-c8371c?style=for-the-badge)
 ![Validation](https://img.shields.io/badge/validation_games-1600-141414?style=for-the-badge)
 ![Crashes](https://img.shields.io/badge/crashes-0-1e4b73?style=for-the-badge)
-![Best live](https://img.shields.io/badge/best_live-616.1-c8371c?style=for-the-badge)
+![Best live](https://img.shields.io/badge/best_live-701.0-c8371c?style=for-the-badge)
 
 </div>
 

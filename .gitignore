@@ -30,3 +30,4 @@ venv311/
 Thumbs.db
 *.log
 docs/CNAME
+docs/.surge/

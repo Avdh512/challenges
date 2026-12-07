@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-07 15:35 UTC",
-  "best": 727.9,
+  "updated": "2026-12-07 16:06 UTC",
+  "best": 669.5,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@ window.PTCG_DATA = {
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 727.9,
+      "score": 669.5,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -42,7 +42,8 @@ window.PTCG_DATA = {
         616.1,
         701,
         739.9,
-        727.9
+        727.9,
+        669.5
       ],
       "note": "Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/iono/main.py",
@@ -92,7 +93,7 @@ window.PTCG_DATA = {
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 535.1,
+      "score": 505.6,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -121,7 +122,8 @@ window.PTCG_DATA = {
         461.9,
         579,
         549.8,
-        535.1
+        535.1,
+        505.6
       ],
       "note": "Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/dp/main.py",

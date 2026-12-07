@@ -24,7 +24,7 @@ official sample agents.<br>
 
 <br>
 
-<img src="../../docs/assets/demo-ptcg.jpeg" width="760" alt="PTCG AI Battle showcase">
+<img src="../docs/assets/demo-ptcg.jpeg" width="760" alt="PTCG AI Battle showcase">
 
 <br><br>
 

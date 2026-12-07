@@ -126,10 +126,16 @@ coordinate descent: 60 games per candidate, 2 sweeps (~4,500 games). The 60-game
 **0.813**, but on a 200-game validation it was **0.633 vs baseline 0.714** — overfit. The
 `dragapult_attach_bonus=40000` is the likely regression.
 
-Next: focused **300-game** validation of baseline / Fez-only / attach-only / Fez+attach / Batch-1 mix.
+**Focused 300-game:** `attach_only` 0.709 vs baseline 0.629.  
+**500-game confirmation:** baseline **0.696** vs `attach_only` **0.685** — tied. The attach bonus
+trades the mirror (−9.6%) for the meta (+6.4%), not a clear win.
+
+**Decision:** no `testrun_7` from weight tuning. Keep the structural variants. Weight tuning at
+60–300 games is noise-limited; reliable tuning needs 1,000+ games per candidate with paired seeds.
 
 - Search notebook: <https://www.kaggle.com/code/demonislive/ptcg-weight-search>
 - Focused validation: <https://www.kaggle.com/code/demonislive/ptcg-focused-validation>
+- 500-game confirmation: <https://www.kaggle.com/code/demonislive/ptcg-confirm-attach-bonus>
 
 ## 📊 Validation
 

@@ -454,6 +454,6 @@
       }
     ],
     "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror (0.450 vs official) — use it as a 4th/5th slot. Skip testrun_4.",
-    "tuning_note": "Weight search: 60-game tuning overfit (0.633 vs 0.714 baseline on 200 games). Focused 300-game validation running."
+    "tuning_note": "Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline."
   }
 }

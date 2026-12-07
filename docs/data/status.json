@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07 16:12 UTC",
-  "best": 639.5,
+  "updated": "2026-12-07 16:23 UTC",
+  "best": 637.2,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 639.5,
+      "score": 637.2,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -43,7 +43,8 @@
         701,
         739.9,
         669.5,
-        639.5
+        639.5,
+        637.2
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/iono/main.py",
@@ -93,7 +94,7 @@
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 495.4,
+      "score": 523.4,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -124,7 +125,8 @@
         549.8,
         489.5,
         505.6,
-        495.4
+        495.4,
+        523.4
       ],
       "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/dp/main.py",
@@ -359,15 +361,15 @@
     }
   ],
   "leaderboard": {
-    "score": 639.5,
-    "rank": 545,
+    "score": 637.2,
+    "rank": 547,
     "teams": 988
   },
   "target": {
-    "score": 639.5,
+    "score": 637.2,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 133.7
+  "gap": 131.4
 }

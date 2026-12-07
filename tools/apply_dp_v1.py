@@ -1,6 +1,6 @@
 import os
 
-p = r"C:\Users\avdh\challenges\challenges\ptcg-ai-battle\agents\dp_v1\main.py"
+p = r"C:\Users\avdh\challenges\challenge_1\agents\dp_v1\main.py"
 s = open(p, encoding="utf-8").read()
 
 changes = [

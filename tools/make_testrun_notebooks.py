@@ -5,10 +5,12 @@ import re
 import shutil
 
 ROOT = r"C:\Users\avdh\challenges"
-AGENTS = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "agents")
+AGENTS = os.path.join(ROOT, "challenge_1", "agents")
 
-dirs = sorted(glob.glob(os.path.join(AGENTS, "testrun_[1-5]_*")))
-assert len(dirs) == 5, dirs
+import sys
+_pattern = sys.argv[1] if len(sys.argv) > 1 else "testrun_[1-9]_*"
+dirs = sorted(glob.glob(os.path.join(AGENTS, _pattern)))
+assert dirs, "no matching agent dirs"
 
 VALIDATION = r'''# Compare __AGENT__ against the official Dragapult and our v4 on the same seeds.
 import glob, importlib.util, os, random, sys, warnings

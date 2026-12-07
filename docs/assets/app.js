@@ -137,6 +137,7 @@
       setText("#next-current", fmt(n.current ?? 0));
       setText("#next-target", fmt(n.target ?? 0));
       setText("#next-rec", n.recommendation || "");
+      setText("#next-count", `${(n.runs || []).length} runs`);
       const fill = $("#next-range-fill");
       if (fill && p.score_high != null && p.score_low != null) {
         const span = Math.max(1, p.score_high - p.score_low);

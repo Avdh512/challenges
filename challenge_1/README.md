@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>🎴 PTCG AI Battle</h1>
+<h1>🎴 Challenge 1 — PTCG AI Battle</h1>
 
 <p><em>Five agents. One live Elo ladder. Every replay kept.</em><br>
 A rule-based agent for the Kaggle Pokémon TCG AI Battle Challenge. It reads the engine's legal
@@ -11,7 +11,7 @@ official sample agents.<br>
 <a href="https://avdh-challenges.surge.sh/ptcg.html">
   <img src="https://img.shields.io/badge/%E2%96%B6%20LIVE%20SHOWCASE-Surge-1e4b73?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Live showcase">
 </a>
-<a href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle">
+<a href="https://github.com/Avdh512/challenges/tree/main/challenge_1">
   <img src="https://img.shields.io/badge/SOURCE-GitHub-141414?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Source">
 </a>
 <a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground">
@@ -31,7 +31,7 @@ official sample agents.<br>
 <a href="https://avdh-challenges.surge.sh/ptcg.html"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="PLAN.md"><b>Plan</b></a> &nbsp;·&nbsp;
 <a href="docs/experiment-log.md"><b>Experiment log</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle"><b>Source</b></a>
+<a href="https://github.com/Avdh512/challenges/tree/main/challenge_1"><b>Source</b></a>
 
 <br><br>
 
@@ -80,18 +80,18 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
-| [Dragapult](../../challenges/ptcg-ai-battle/benchmarks/official/dp/main.py) | Dragapult ex | 59497201 | best composite **0.735**; handles Crustle immunity |
-| [Iono](../../challenges/ptcg-ai-battle/benchmarks/official/iono/main.py) | Iono's Bellibolt | 59497196 | best meta-field win rate **0.880**; current 659.3 |
-| [Lucario](../../challenges/ptcg-ai-battle/benchmarks/official/luc/main.py) | Mega Lucario ex | 59497187 | best head-to-head; ~14% deck-outs locally |
-| [Abomasnow](../../challenges/ptcg-ai-battle/benchmarks/official/abo/main.py) | Mega Abomasnow ex | 59497173 | solid water engine |
+| [Dragapult](benchmarks/official/dp/main.py) | Dragapult ex | 59497201 | best composite **0.735**; handles Crustle immunity |
+| [Iono](benchmarks/official/iono/main.py) | Iono's Bellibolt | 59497196 | best meta-field win rate **0.880**; current 659.3 |
+| [Lucario](benchmarks/official/luc/main.py) | Mega Lucario ex | 59497187 | best head-to-head; ~14% deck-outs locally |
+| [Abomasnow](benchmarks/official/abo/main.py) | Mega Abomasnow ex | 59497173 | solid water engine |
 
 ## 🧑‍🚀 Our agents
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
 | [team_1 (Dragapult v1)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
-| [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
-| [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
+| [v4m](agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
+| [v4](agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
 
 ## 🧪 Our next variant (unsubmitted)
 
@@ -102,7 +102,7 @@ clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
 
 ## 🌅 Tomorrow — 00:00 UTC
 
-Five fresh submissions. **Projected score: 500–640 · projected rank: 460–620**  
+Five submission slots, six candidates. **Projected score: 500–640 · projected rank: 460–620**  
 *Estimate from validation. The ladder is the judge.*
 
 | Run | Profile | vs official | vs v4 | Meta Δ | Kaggle |
@@ -112,6 +112,7 @@ Five fresh submissions. **Projected score: 500–640 · projected rank: 460–62
 | `testrun_3_2026-12-07_1636` | Defensive consistency | 0.517 | 0.575 | -0.003 | [notebook](https://www.kaggle.com/code/demonislive/testrun-3-2026-12-07-1636) |
 | `testrun_4_2026-12-07_1636` | Wall-breaker | 0.450 | 0.550 | -0.050 | [notebook](https://www.kaggle.com/code/demonislive/testrun-4-2026-12-07-1636) |
 | `testrun_5_2026-12-07_1636` | Prize race | 0.508 | 0.775 | -0.033 | [notebook](https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636) |
+| `testrun_6_2026-12-07_1650` | Engineered v2 (9 fixes) | — | — | — | [notebook](https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650) |
 
 **Recommendation:** submit `testrun_1` first. `testrun_5` and `testrun_3` are backups. Skip `testrun_4`
 (worst meta delta, and a −0.150 regression vs Lucario). 60 games per meta matchup; differences under

@@ -20,7 +20,7 @@ KAGGLE = shutil.which("kaggle")
 if not KAGGLE:
     _cand = os.path.join(os.environ.get("APPDATA", ""), "Python", "Python314", "Scripts", "kaggle.exe")
     KAGGLE = _cand if os.path.exists(_cand) else "kaggle"
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_JSON = os.path.join(ROOT, "docs", "data", "status.json")
 DATA_JS = os.path.join(ROOT, "docs", "data", "status.js")
 

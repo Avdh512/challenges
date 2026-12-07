@@ -3,8 +3,8 @@ import os
 import shutil
 
 ROOT = r"C:\Users\avdh\challenges"
-BASE = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "benchmarks", "official", "dp", "main.py")
-DECK = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "benchmarks", "official", "dp", "deck.csv")
+BASE = os.path.join(ROOT, "challenge_1", "benchmarks", "official", "dp", "main.py")
+DECK = os.path.join(ROOT, "challenge_1", "benchmarks", "official", "dp", "deck.csv")
 TS = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d_%H%M")
 
 COMMON = [
@@ -200,7 +200,7 @@ def apply(text, pairs):
 
 base = open(BASE, encoding="utf-8").read()
 for name, spec in VARIANTS.items():
-    d = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "agents", f"{name}_{TS}")
+    d = os.path.join(ROOT, "challenge_1", "agents", f"{name}_{TS}")
     os.makedirs(d, exist_ok=True)
     text = apply(base, COMMON)
     text = apply(text, spec["extra"])

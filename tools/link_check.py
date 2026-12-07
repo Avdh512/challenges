@@ -5,9 +5,9 @@ import re
 ROOT = r"C:\Users\avdh\challenges"
 MDS = [
     os.path.join(ROOT, "README.md"),
-    os.path.join(ROOT, "challenges", "ptcg-ai-battle", "README.md"),
-    os.path.join(ROOT, "challenges", "ptcg-ai-battle", "PLAN.md"),
-    os.path.join(ROOT, "challenges", "ptcg-ai-battle", "docs", "experiment-log.md"),
+    os.path.join(ROOT, "challenge_1", "README.md"),
+    os.path.join(ROOT, "challenge_1", "PLAN.md"),
+    os.path.join(ROOT, "challenge_1", "docs", "experiment-log.md"),
 ]
 
 bad = 0

@@ -31,3 +31,5 @@ Thumbs.db
 *.log
 docs/CNAME
 docs/.surge/
+challenges/
+kaggle_nb_*/

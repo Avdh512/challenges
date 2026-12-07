@@ -36,7 +36,7 @@ jobs:
           chmod 600 ~/.kaggle/kaggle.json
 
       - name: Update site data
-        run: python challenges/ptcg-ai-battle/tools/update_status.py
+        run: python challenge_1/tools/update_status.py
 
       - name: Commit if scores changed
         run: |

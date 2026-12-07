@@ -6,7 +6,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import PythonLexer
 
 ROOT = r"C:\Users\avdh\challenges"
-SRC = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "benchmarks", "official", "dp", "main.py")
+SRC = os.path.join(ROOT, "challenge_1", "benchmarks", "official", "dp", "main.py")
 OUT = os.path.join(ROOT, "docs", "dragapult-source.html")
 
 code = open(SRC, encoding="utf-8").read()
@@ -115,7 +115,7 @@ h1 em{{font-style:normal;color:var(--red)}}
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-in">
-  <a class="brand" href="ptcg.html"><span class="mark">A</span><span><b>Challenges</b><small>/ 01 · Dragapult source</small></span></a>
+  <a class="brand" href="ptcg.html"><span class="mark">A</span><span><b>Challenges</b><small>/ CHALLENGE 1 · Dragapult source</small></span></a>
   <a class="link" href="ptcg.html">Back to challenge</a>
 </div></nav>
 

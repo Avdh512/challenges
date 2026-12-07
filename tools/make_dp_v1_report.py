@@ -1,7 +1,7 @@
 import difflib
 import os
 
-ROOT = r"C:\Users\avdh\challenges\challenges\ptcg-ai-battle"
+ROOT = r"C:\Users\avdh\challenges\challenge_1"
 base = os.path.join(ROOT, "benchmarks", "official", "dp", "main.py")
 ours = os.path.join(ROOT, "agents", "dp_v1", "main.py")
 diff_path = os.path.join(ROOT, "reports", "dp_v1.diff")

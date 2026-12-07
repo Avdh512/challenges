@@ -5,9 +5,9 @@ ROOT = r"C:\Users\avdh\challenges"
 FILES = [
     "docs/data/status.json",
     "docs/data/status.js",
-    "challenges/ptcg-ai-battle/README.md",
-    "challenges/ptcg-ai-battle/PLAN.md",
-    "challenges/ptcg-ai-battle/docs/experiment-log.md",
+    "challenge_1/README.md",
+    "challenge_1/PLAN.md",
+    "challenge_1/docs/experiment-log.md",
     "README.md",
 ]
 

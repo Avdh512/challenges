@@ -2,8 +2,8 @@ import json
 import os
 
 ROOT = r"C:\Users\avdh\challenges"
-SRC = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "agents", "dp_v1", "main.py")
-DECK = os.path.join(ROOT, "challenges", "ptcg-ai-battle", "agents", "dp_v1", "deck.csv")
+SRC = os.path.join(ROOT, "challenge_1", "agents", "dp_v1", "main.py")
+DECK = os.path.join(ROOT, "challenge_1", "agents", "dp_v1", "deck.csv")
 OUT = os.path.join(ROOT, "kaggle_nb_dp_v1")
 os.makedirs(OUT, exist_ok=True)
 

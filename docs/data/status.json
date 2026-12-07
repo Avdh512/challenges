@@ -49,7 +49,7 @@
         589.6
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/iono/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/iono/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-iono-s-deck"
     },
     {
@@ -87,7 +87,7 @@
         505.8
       ],
       "note": "Previous-day anchor variant. Promote-ready attacker logic.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/v4m/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v4m/main.py",
       "kaggle": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions"
     },
     {
@@ -132,7 +132,7 @@
         499.4
       ],
       "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/dp/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/dp/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-dragapult-ex-deck"
     },
     {
@@ -170,7 +170,7 @@
         600
       ],
       "note": "Official sample benchmark. Best head-to-head. Deck-outs in ~14% of local games; needs a guard.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/luc/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/luc/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-lucario-ex-deck"
     },
     {
@@ -208,7 +208,7 @@
         600
       ],
       "note": "Official sample benchmark. Solid water engine. Lower head-to-head; still waiting on rated games.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/abo/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/abo/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-abomasnow-ex-deck"
     },
     {
@@ -233,7 +233,7 @@
         405.1
       ],
       "note": "Previous day's best settled anchor. The 60-card list is identical to the rank-2 player.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/v4/main.py",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v4/main.py",
       "kaggle": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions"
     }
   ],
@@ -436,6 +436,16 @@
         "vs_v4": 0.775,
         "meta_delta": -0.033,
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636"
+      },
+      {
+        "name": "testrun_6_2026-12-07_1650",
+        "profile": "Engineered v2 (9 fixes)",
+        "note": "Deck fallback, safe AttackPlan, blocked counters, Boss margin, Crispin/index fixes, Hammer guard, output bounds, None guards.",
+        "status": "validating",
+        "vs_official": null,
+        "vs_v4": null,
+        "meta_delta": null,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650"
       }
     ],
     "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. Skip testrun_4."

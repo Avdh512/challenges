@@ -29,7 +29,7 @@ A working index of problems I have taken on. Every entry ships the agent, the ex
 <a href="https://avdh-challenges.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/challenges/"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/challenges"><b>Source</b></a> &nbsp;·&nbsp;
-<a href="challenges/ptcg-ai-battle"><b>PTCG entry</b></a>
+<a href="challenge_1"><b>PTCG entry</b></a>
 
 <br><br>
 
@@ -73,16 +73,16 @@ sample agents without asking first — that was the mistake. The official sample
 
 ## 🎯 Benchmarks vs our code
 
-- **Benchmarks:** [`challenges/ptcg-ai-battle/benchmarks/official/`](challenges/ptcg-ai-battle/benchmarks/official) — public Kaggle samples (Apache-2.0).
-- **Our code:** [`challenges/ptcg-ai-battle/agents/`](challenges/ptcg-ai-battle/agents) — v4 / v4m, plus `dp_v1` (unsubmitted Dragapult variant).
+- **Benchmarks:** [`challenge_1/benchmarks/official/`](challenge_1/benchmarks/official) — public Kaggle samples (Apache-2.0).
+- **Our code:** [`challenge_1/agents/`](challenge_1/agents) — v4 / v4m, plus `dp_v1` (unsubmitted Dragapult variant).
 
 ## 🧩 Index
 
 | # | Challenge | Type | Status | Entry |
 |:---:|---|---|---|---|
-| 01 | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenges/ptcg-ai-battle](challenges/ptcg-ai-battle) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
+| **Challenge 1** | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenge_1](challenge_1) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
 
-> **Next upload:** 5 testruns at **00:00 UTC**. Projected **520–680** / rank **420–600** (estimate from validation; the ladder is the judge).
+> **Next upload:** 6 testrun candidates for 5 slots at **00:00 UTC**. Projected **500–640** / rank **460–620** (estimate from validation; the ladder is the judge).
 | 02 | Next build | Hackathon | ⚪ Queued | — |
 | 03 | Security notes | CTF | ⚪ Queued | — |
 

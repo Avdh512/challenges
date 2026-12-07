@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PTCG AI Battle — Challenge 01</title>
+<title>Challenge 1 — PTCG AI Battle</title>
 <meta name="description" content="Building an AI agent for the Kaggle Pokémon TCG Battle Challenge: five agents, live ladder scores, validation results, and the full day-wise plan.">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -13,7 +13,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="./">
       <span class="mark">A</span>
-      <span>Challenges <small>/ 01 · PTCG</small></span>
+      <span>Challenges <small>/ CHALLENGE 1</small></span>
     </a>
     <div class="nav-links">
       <a href="#live">Live</a>
@@ -30,7 +30,7 @@
 
 <main>
   <section class="wrap hero">
-    <div class="eyebrow"><span class="dot"></span><span>Challenge 01 · Kaggle simulation · active</span><span class="fill"></span><span class="code">FIG. 01 / E-1</span></div>
+    <div class="eyebrow"><span class="dot"></span><span>Challenge 1 · Kaggle simulation · active</span><span class="fill"></span><span class="code">FIG. 01 / E-1</span></div>
     <h1 class="display">Playing Pokémon TCG <em>against the ladder.</em></h1>
     <p class="lede">
       A rule-based agent that reads the engine's legal moves and picks a line each turn.
@@ -41,7 +41,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn" href="#plan">Read the plan</a>
-      <a class="btn" href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      <a class="btn" href="https://github.com/Avdh512/challenges/tree/main/challenge_1" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
 
     <div class="status-strip">
@@ -78,7 +78,7 @@
         <div class="kicker">Tomorrow · 00:00 UTC</div>
         <h2 class="h2">What we upload next</h2>
       </div>
-      <p class="section-note">Five fresh submissions. One variable per run. The projection is from validation, not the ladder.</p>
+      <p class="section-note">Five submission slots, six candidates. One variable per run. The projection is from validation, not the ladder.</p>
     </div>
     <div class="next-grid">
       <div class="card projection">
@@ -91,7 +91,7 @@
         <p class="rec" id="next-rec">Submit testrun_1 first. testrun_5 and testrun_3 are backups. Skip testrun_4.</p>
       </div>
       <div class="card">
-        <div class="top"><span class="tag lime">5 runs</span><span class="tag">same 60-card deck</span></div>
+        <div class="top"><span class="tag lime" id="next-count">6 runs</span><span class="tag">same 60-card deck</span></div>
         <div class="run-table-wrap">
           <table class="run-table">
             <thead><tr><th>Run</th><th>Profile</th><th>Status</th><th>vs official</th><th>vs v4</th><th>Meta Δ</th></tr></thead>
@@ -158,12 +158,12 @@
       </div>
     </div>
     <div class="grid cols-3">
-      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/PLAN.md" target="_blank" rel="noopener">
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_1/PLAN.md" target="_blank" rel="noopener">
         <div class="top"><span class="tag lime">Plan</span></div>
         <h3>Plan &amp; findings →</h3>
         <p>Rules, scoring, the bugs we found, the architecture, and the roadmap.</p>
       </a>
-      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/docs/experiment-log.md" target="_blank" rel="noopener">
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_1/docs/experiment-log.md" target="_blank" rel="noopener">
         <div class="top"><span class="tag cyan">Log</span></div>
         <h3>Experiment log →</h3>
         <p>Every submission, the change it tested, and its settled score.</p>
@@ -173,7 +173,7 @@
         <h3>Dragapult sample →</h3>
         <p>The original official agent, line-numbered, ready to review and modify.</p>
       </a>
-      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/reports/dp_v1.md" target="_blank" rel="noopener">
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_1/reports/dp_v1.md" target="_blank" rel="noopener">
         <div class="top"><span class="tag lime">Our code</span></div>
         <h3>team_1 change log →</h3>
         <p>Our first modified Dragapult variant. Unsubmitted; needs Kaggle validation.</p>

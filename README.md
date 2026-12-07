@@ -74,7 +74,7 @@ sample agents without asking first — that was the mistake. The official sample
 ## 🎯 Benchmarks vs our code
 
 - **Benchmarks:** [`challenges/ptcg-ai-battle/benchmarks/official/`](challenges/ptcg-ai-battle/benchmarks/official) — public Kaggle samples (Apache-2.0).
-- **Our code:** [`challenges/ptcg-ai-battle/agents/`](challenges/ptcg-ai-battle/agents) — v4 / v4m.
+- **Our code:** [`challenges/ptcg-ai-battle/agents/`](challenges/ptcg-ai-battle/agents) — v4 / v4m, plus `dp_v1` (unsubmitted Dragapult variant).
 
 ## 🧩 Index
 

@@ -89,8 +89,16 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
+| [dp_v1](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
 | [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
 | [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
+
+## 🧪 Our next variant (unsubmitted)
+
+[`agents/dp_v1/`](agents/dp_v1) is the official Dragapult sample with **Batch 1 + Batch 2** applied:
+Fez/Dreepy priority, energy on Dragapult, deck-out guard, and Budew item-lock handling. It compiles
+clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
+[exact diff](reports/dp_v1.diff). Next step: Kaggle validation.
 
 ## 📊 Validation
 

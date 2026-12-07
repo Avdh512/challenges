@@ -81,6 +81,8 @@ sample agents without asking first — that was the mistake. The official sample
 | # | Challenge | Type | Status | Entry |
 |:---:|---|---|---|---|
 | 01 | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenges/ptcg-ai-battle](challenges/ptcg-ai-battle) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
+
+> **Next upload:** 5 testruns at **00:00 UTC**. Projected **520–680** / rank **420–600** (estimate from validation; the ladder is the judge).
 | 02 | Next build | Hackathon | ⚪ Queued | — |
 | 03 | Security notes | CTF | ⚪ Queued | — |
 

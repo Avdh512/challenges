@@ -128,6 +128,32 @@
     setText("#stat-gap", fmt(D.gap || 0));
     setText("#stat-rank", D.leaderboard ? `${D.leaderboard.rank} / ${D.leaderboard.teams}` : "—");
     setText("#updated", D.updated);
+
+    const n = D.next;
+    if (n) {
+      const p = n.projection || {};
+      setText("#next-score", `${p.score_low ?? "?"}–${p.score_high ?? "?"}`);
+      setText("#next-rank", `${p.rank_low ?? "?"}–${p.rank_high ?? "?"}`);
+      setText("#next-current", fmt(n.current ?? 0));
+      setText("#next-target", fmt(n.target ?? 0));
+      setText("#next-rec", n.recommendation || "");
+      const fill = $("#next-range-fill");
+      if (fill && p.score_high != null && p.score_low != null) {
+        const span = Math.max(1, p.score_high - p.score_low);
+        const pct = Math.max(4, Math.min(100, ((n.current ?? p.score_low) - p.score_low) / span * 100));
+        fill.style.width = pct.toFixed(1) + "%";
+      }
+      const tbody = $("#next-runs");
+      if (tbody) tbody.innerHTML = (n.runs || []).map(r => {
+        const st = r.status === "done" ? '<span class="tag lime">done</span>'
+          : r.status === "queued" ? '<span class="tag">queued</span>'
+          : '<span class="tag amber">validating</span>';
+        const vs = r.vs_official == null ? "—" : r.vs_official.toFixed(3);
+        const v4 = r.vs_v4 == null ? "—" : r.vs_v4.toFixed(3);
+        const md = r.meta_delta == null ? "—" : (r.meta_delta >= 0 ? "+" : "") + r.meta_delta.toFixed(3);
+        return `<tr><td><a href="${r.kaggle}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td>${esc(r.profile)}</td><td>${st}</td><td class="num">${vs}</td><td class="num">${v4}</td><td class="num">${md}</td></tr>`;
+      }).join("");
+    }
   }
 
   function activate() {

@@ -100,6 +100,23 @@ Fez/Dreepy priority, energy on Dragapult, deck-out guard, and Budew item-lock ha
 clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
 [exact diff](reports/dp_v1.diff). Next step: Kaggle validation.
 
+## 🌅 Tomorrow — 00:00 UTC
+
+Five fresh submissions. **Projected score: 500–640 · projected rank: 460–620**  
+*Estimate from validation. The ladder is the judge.*
+
+| Run | Profile | vs official | vs v4 | Meta Δ | Kaggle |
+|---|---|---:|---:|---:|---|
+| `testrun_1_2026-12-07_1636` | Balanced | 0.525 | **0.750** | -0.010 | [notebook](https://www.kaggle.com/code/demonislive/testrun-1-2026-12-07-1636) |
+| `testrun_2_2026-12-07_1636` | Aggressive tempo | 0.392 | 0.625 | **+0.017** | [notebook](https://www.kaggle.com/code/demonislive/testrun-2-2026-12-07-1636) |
+| `testrun_3_2026-12-07_1636` | Defensive consistency | 0.517 | 0.575 | -0.003 | [notebook](https://www.kaggle.com/code/demonislive/testrun-3-2026-12-07-1636) |
+| `testrun_4_2026-12-07_1636` | Wall-breaker | 0.450 | 0.550 | -0.050 | [notebook](https://www.kaggle.com/code/demonislive/testrun-4-2026-12-07-1636) |
+| `testrun_5_2026-12-07_1636` | Prize race | 0.508 | 0.775 | -0.033 | [notebook](https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636) |
+
+**Recommendation:** submit `testrun_1` first. `testrun_5` and `testrun_3` are backups. Skip `testrun_4`
+(worst meta delta, and a −0.150 regression vs Lucario). 60 games per meta matchup; differences under
+~0.07 are noise.
+
 ## 📊 Validation
 
 Kaggle engine, meta opponents piloted by our v4 policy. These are **win rates**, not ladder Elo.

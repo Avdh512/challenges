@@ -371,5 +371,70 @@
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 131.4
+  "gap": 131.4,
+  "next": {
+    "when": "2026-12-08 00:00 UTC",
+    "slots": 5,
+    "target": 637.2,
+    "current": 505.8,
+    "projection": {
+      "score_low": 500,
+      "score_high": 640,
+      "rank_low": 460,
+      "rank_high": 620
+    },
+    "runs": [
+      {
+        "name": "testrun_1_2026-12-07_1636",
+        "profile": "Balanced",
+        "note": "Fez/Dreepy priority, Dragapult energy, deck-out guard, item lock.",
+        "status": "done",
+        "vs_official": 0.525,
+        "vs_v4": 0.75,
+        "meta_delta": -0.01,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-1-2026-12-07-1636"
+      },
+      {
+        "name": "testrun_2_2026-12-07_1636",
+        "profile": "Aggressive tempo",
+        "note": "More Dreepy/Budew/Drakloak, less Fez, lower deck guard.",
+        "status": "done",
+        "vs_official": 0.392,
+        "vs_v4": 0.625,
+        "meta_delta": 0.017,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-2-2026-12-07-1636"
+      },
+      {
+        "name": "testrun_3_2026-12-07_1636",
+        "profile": "Defensive consistency",
+        "note": "Earlier deck guard, less Fez investment, fewer coin flips.",
+        "status": "done",
+        "vs_official": 0.517,
+        "vs_v4": 0.575,
+        "meta_delta": -0.003,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-3-2026-12-07-1636"
+      },
+      {
+        "name": "testrun_4_2026-12-07_1636",
+        "profile": "Wall-breaker",
+        "note": "Boss on live bench counters; Phantom Dive over Jet Headbutt vs Crustle.",
+        "status": "done",
+        "vs_official": 0.45,
+        "vs_v4": 0.55,
+        "meta_delta": -0.05,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-4-2026-12-07-1636"
+      },
+      {
+        "name": "testrun_5_2026-12-07_1636",
+        "profile": "Prize race",
+        "note": "Attack score by effective damage and KO/prize value.",
+        "status": "done",
+        "vs_official": 0.508,
+        "vs_v4": 0.775,
+        "meta_delta": -0.033,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636"
+      }
+    ],
+    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. Skip testrun_4."
+  }
 }

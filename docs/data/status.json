@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07 15:28 UTC",
-  "best": 739.9,
+  "updated": "2026-12-07 15:35 UTC",
+  "best": 727.9,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 739.9,
+      "score": 727.9,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -41,7 +41,8 @@
         563.5,
         616.1,
         701,
-        739.9
+        739.9,
+        727.9
       ],
       "note": "Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/iono/main.py",
@@ -91,7 +92,7 @@
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 549.8,
+      "score": 535.1,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -119,7 +120,8 @@
         461.9,
         461.9,
         579,
-        549.8
+        549.8,
+        535.1
       ],
       "note": "Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/dp/main.py",

@@ -23,7 +23,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install Kaggle CLI
-        run: pip install --quiet kaggle
+        run: |
+          pip install --quiet 'kaggle==2.2.5' 'kagglesdk>=0.1.38,<1.0'
+          python -c "import kaggle; print('kaggle', kaggle.__version__)"
 
       - name: Write Kaggle credentials
         env:

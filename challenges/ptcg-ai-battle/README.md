@@ -64,16 +64,33 @@ Elo-style ladder. Two active submissions; 5 submissions per day.
 - **Time:** 600 s total per game, CPU-only
 - **Judge:** settled ladder rating, not local self-play
 
-## 🧑‍🚀 Current roster
+## ⚠️ Correction (2026-12-07)
 
-| Agent | Deck | Type | Ref | Notes |
-|---|---|---|---|---|
-| [Dragapult](../../challenges/ptcg-ai-battle/agents/dp/main.py) | Dragapult ex | official sample | 59497201 | best composite **0.735**; handles Crustle immunity |
-| [Iono](../../challenges/ptcg-ai-battle/agents/iono/main.py) | Iono's Bellibolt | official sample | 59497196 | best meta-field win rate **0.880** |
-| [Lucario](../../challenges/ptcg-ai-battle/agents/luc/main.py) | Mega Lucario ex | official sample | 59497187 | best head-to-head; ~14% deck-outs locally |
-| [Abomasnow](../../challenges/ptcg-ai-battle/agents/abo/main.py) | Mega Abomasnow ex | official sample | 59497173 | solid water engine |
-| [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | custom | 59497179 | previous-day anchor variant |
-| [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | custom | 59423603 | previous best settled **405.1** |
+The **659.3** leaderboard score came from the **official Iono sample**, not our code.
+The assistant (DeepSeek V4.1 Flash in OpenCode) spent four of the five daily submissions on
+official sample agents without asking first. That was a mistake. The samples are now kept as the
+**target to beat**; our own policy is v4/v4m (~405).
+
+**Goal:** beat 659.3 with our own code, not by resubmitting the samples.
+
+## 🎯 Target to beat — official samples
+
+These are public starter agents from Kaggle (Apache-2.0, by `kiyotah` / The Pokémon Company).
+They are **not our code**. We keep them as benchmarks.
+
+| Agent | Deck | Ref | Notes |
+|---|---|---|---|
+| [Dragapult](../../challenges/ptcg-ai-battle/benchmarks/official/dp/main.py) | Dragapult ex | 59497201 | best composite **0.735**; handles Crustle immunity |
+| [Iono](../../challenges/ptcg-ai-battle/benchmarks/official/iono/main.py) | Iono's Bellibolt | 59497196 | best meta-field win rate **0.880**; current 659.3 |
+| [Lucario](../../challenges/ptcg-ai-battle/benchmarks/official/luc/main.py) | Mega Lucario ex | 59497187 | best head-to-head; ~14% deck-outs locally |
+| [Abomasnow](../../challenges/ptcg-ai-battle/benchmarks/official/abo/main.py) | Mega Abomasnow ex | 59497173 | solid water engine |
+
+## 🧑‍🚀 Our agents
+
+| Agent | Deck | Ref | Notes |
+|---|---|---|---|
+| [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
+| [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
 
 ## 📊 Validation
 
@@ -97,7 +114,7 @@ Composite = 50% meta field + 30% head-to-head + 20% vs v4.
 - 🏃 **Retreat** was almost never used; top pilots retreat regularly.
 - 🌀 **Dudunsparce's Run Away Draw** shuffles itself into the deck; using it as the only Active is fatal.
 - 🐉 The **official Dragapult sample** handles immunity IDs, bench damage counters, prize counts and
-  item locks explicitly. It is the strongest candidate.
+  item locks explicitly. It is the target to beat, not our code.
 
 ## 🧪 Reproduce
 
@@ -106,7 +123,7 @@ Composite = 50% meta field + 30% head-to-head + 20% vs v4.
 3. Run local matches:
 
 ```bash
-python tools/local_match.py --agent agents/dp --opponent agents/v4 --games 200
+python tools/local_match.py --agent benchmarks/official/dp --opponent agents/v4 --games 200
 ```
 
 4. Replay analysis:
@@ -120,7 +137,7 @@ python tools/analyze_ladder.py replays
 5. Package a submission:
 
 ```bash
-python tools/package.py agents/dp submission_dp.tar.gz
+python tools/package.py benchmarks/official/dp submission_dp.tar.gz
 kaggle competitions submit \
   -c the-pokemon-company-ptcg-ai-battle-challenge-playground \
   -f submission_dp.tar.gz -m "Official Dragapult sample"

@@ -64,11 +64,23 @@ Each entry keeps the same shape:
 
 The first entry is the **Kaggle PTCG AI Battle Challenge**: five agents on a live Elo ladder.
 
+## ⚠️ Correction (2026-12-07)
+
+The current **659.3** ladder score is from the **official Iono sample**, not our code.
+The assistant (DeepSeek V4.1 Flash in OpenCode) spent four of five daily submissions on official
+sample agents without asking first — that was the mistake. The official samples are now kept as the
+**target to beat**; our own policy is v4/v4m (~405).
+
+## 🎯 Benchmarks vs our code
+
+- **Benchmarks:** [`challenges/ptcg-ai-battle/benchmarks/official/`](challenges/ptcg-ai-battle/benchmarks/official) — public Kaggle samples (Apache-2.0).
+- **Our code:** [`challenges/ptcg-ai-battle/agents/`](challenges/ptcg-ai-battle/agents) — v4 / v4m.
+
 ## 🧩 Index
 
 | # | Challenge | Type | Status | Entry |
 |:---:|---|---|---|---|
-| 01 | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — ratings settling | [challenges/ptcg-ai-battle](challenges/ptcg-ai-battle) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
+| 01 | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenges/ptcg-ai-battle](challenges/ptcg-ai-battle) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
 | 02 | Next build | Hackathon | ⚪ Queued | — |
 | 03 | Security notes | CTF | ⚪ Queued | — |
 
@@ -102,7 +114,8 @@ challenges/
   ptcg-ai-battle/
     PLAN.md                 # full plan, findings, roadmap
     docs/experiment-log.md  # dated submission log
-    agents/                 # agent main.py + deck.csv (no engine)
+    agents/                 # our code: v4, v4m
+    benchmarks/official/    # official Kaggle samples (target to beat)
     notebooks/              # Kaggle validation notebooks
     tools/                  # local harness, replay analysis, gauntlet
   docs/                     # static showcase site

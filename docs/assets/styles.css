@@ -111,6 +111,11 @@ img{max-width:100%}
 .status-strip .v{font-family:var(--mono);font-size:18px;font-weight:600;letter-spacing:-.02em}
 .status-strip .v.lime{color:var(--red)}
 .status-strip .v.cyan{color:var(--navy)}
+.notice{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--ink);border-left:8px solid var(--red);background:#fff9ee;padding:16px 18px;margin-top:26px}
+.notice .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);flex:none;padding-top:3px}
+.notice p{margin:0;color:#3f3a31;font-size:13px}
+.notice b{color:var(--ink)}
+.status-foot{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:10px 0 0}
 .live-pill{
   display:inline-flex;align-items:center;gap:8px;padding:5px 10px;
   background:transparent;border:1.5px solid var(--red);

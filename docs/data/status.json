@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 16:06 UTC",
+  "updated": "2026-12-07 16:07 UTC",
   "best": 669.5,
   "teams": 988,
   "rank": 583,
@@ -42,11 +42,10 @@
         616.1,
         701,
         739.9,
-        727.9,
         669.5
       ],
-      "note": "Best meta-field win rate. Weak to the official mirror agents.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/iono/main.py",
+      "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/iono/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-iono-s-deck"
     },
     {
@@ -122,11 +121,11 @@
         461.9,
         579,
         549.8,
-        535.1,
+        489.5,
         505.6
       ],
-      "note": "Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/dp/main.py",
+      "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/dp/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-dragapult-ex-deck"
     },
     {
@@ -163,8 +162,8 @@
         600,
         600
       ],
-      "note": "Best head-to-head. Deck-outs in ~14% of local games; needs a guard.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/luc/main.py",
+      "note": "Official sample benchmark. Best head-to-head. Deck-outs in ~14% of local games; needs a guard.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/luc/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-lucario-ex-deck"
     },
     {
@@ -201,8 +200,8 @@
         600,
         600
       ],
-      "note": "Solid water engine. Lower head-to-head; still waiting on rated games.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/agents/abo/main.py",
+      "note": "Official sample benchmark. Solid water engine. Lower head-to-head; still waiting on rated games.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/abo/main.py",
       "kaggle": "https://www.kaggle.com/code/kiyotah/a-sample-rule-based-agent-mega-abomasnow-ex-deck"
     },
     {
@@ -356,5 +355,17 @@
         "5 submissions"
       ]
     }
-  ]
+  ],
+  "leaderboard": {
+    "score": 669.5,
+    "rank": 514,
+    "teams": 988
+  },
+  "target": {
+    "score": 669.5,
+    "agent": "Iono's Bellibolt",
+    "ref": "59497196"
+  },
+  "ourBest": 505.8,
+  "gap": 163.7
 }

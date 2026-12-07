@@ -33,8 +33,7 @@
     <h1 class="display">Playing Pokémon TCG <em>against the ladder.</em></h1>
     <p class="lede">
       A rule-based agent that reads the engine's legal moves and picks a line each turn.
-      We started with a hand-written heuristic, then rebuilt around the <strong>official sample agents</strong>.
-      Five submissions are live; the ratings are still settling.
+      The <strong>target</strong> is the official Iono sample. Our own code (v4 / v4m) is chasing it.
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#live">See the live board
@@ -45,11 +44,19 @@
     </div>
 
     <div class="status-strip">
-      <div class="item"><span class="k">Best live</span><span class="v lime" id="stat-best">616.1</span></div>
-      <div class="item"><span class="k">Teams</span><span class="v" id="stat-teams">988</span></div>
-      <div class="item"><span class="k">Validation games</span><span class="v cyan" id="stat-games">1,600</span></div>
-      <div class="item"><span class="k">Crashes / illegal moves</span><span class="v" id="stat-crashes">0</span></div>
-      <div class="item"><span class="k">Updated</span><span class="v" id="updated">2026-12-07 15:10 UTC</span></div>
+      <div class="item"><span class="k">Target · official</span><span class="v lime" id="stat-target">659.3</span></div>
+      <div class="item"><span class="k">Our best</span><span class="v cyan" id="stat-ourbest">505.8</span></div>
+      <div class="item"><span class="k">Gap to close</span><span class="v" id="stat-gap">153.5</span></div>
+      <div class="item"><span class="k">Rank</span><span class="v" id="stat-rank">524 / 988</span></div>
+      <div class="item"><span class="k">Updated</span><span class="v" id="updated">2026-12-07 15:35 UTC</span></div>
+    </div>
+    <p class="status-foot">1,600+ validation games · 0 crashes / illegal moves · target is the official Iono sample; our code is v4 / v4m.</p>
+
+    <div class="notice">
+      <span class="k">Disclosure</span>
+      <p><b>659.3 is the official Iono sample</b>, not our code. Our own policy is <b>v4 at 405.1</b>.
+      The official samples are now the <b>target to beat</b>. The assistant spent four of five daily
+      submissions on them without asking first — that was the mistake.</p>
     </div>
   </section>
 
@@ -57,9 +64,9 @@
     <div class="section-head">
       <div>
         <div class="kicker">Live board</div>
-        <h2 class="h2">Five agents in flight</h2>
+        <h2 class="h2">Target vs our code</h2>
       </div>
-      <p class="section-note">Auto-refreshes every 60s. A GitHub Action polls Kaggle every 15 minutes. New submissions start at 600 and move only when rated games are played; settled values decide.</p>
+      <p class="section-note">The target is the official Iono sample. Our code is v4 / v4m. Submission ratings are noisy; the gap is what we are closing.</p>
     </div>
     <div id="live-grid" class="grid cols-3"></div>
   </section>
@@ -68,9 +75,9 @@
     <div class="section-head">
       <div>
         <div class="kicker">Agents</div>
-        <h2 class="h2">The roster</h2>
+        <h2 class="h2">Benchmarks &amp; our agents</h2>
       </div>
-      <p class="section-note">Four official sample agents plus our custom Lucario builds. Every card links to the exact code.</p>
+      <p class="section-note">Official samples are the target to beat. v4 / v4m are our code. Every card links to the exact file.</p>
     </div>
     <div id="agents-grid" class="grid cols-3"></div>
   </section>

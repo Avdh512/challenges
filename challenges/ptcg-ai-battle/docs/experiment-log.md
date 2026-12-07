@@ -69,6 +69,14 @@ Each notebook evaluates its agent against v4 and the meta opponents
 Dragapult is the leading candidate. Do not submit until the user approves and the Kaggle
 validation confirms the local result. Keep v4 as the settled anchor in the second slot.
 
+### Correction (2026-12-07)
+
+The five submissions included **four official sample agents** (Dragapult, Iono, Lucario, Abomasnow).
+The **659.3** leaderboard score is the official Iono sample, **not our code**. The assistant
+(DeepSeek V4.1 Flash in OpenCode) made the call to spend the daily submissions on the samples
+without asking first. The samples are now kept under `benchmarks/official/` as the **target to beat**;
+our own code is v4/v4m (~405).
+
 ## Template for future entries
 
 | Date | Submission | Change | Local gate | Settled | Decision |

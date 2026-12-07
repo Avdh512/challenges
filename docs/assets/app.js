@@ -31,7 +31,8 @@
   function statePill(a) {
     if (a.state === "seed") return '<span class="tag amber">seed · no rated games</span>';
     if (a.state === "retired") return '<span class="tag">retired anchor</span>';
-    return '<span class="tag lime">live</span>';
+    if (a.official) return '<span class="tag amber">target</span>';
+    return '<span class="tag lime">our code</span>';
   }
 
   function render(D) {
@@ -42,11 +43,11 @@
         <div class="agent-head">
           <div>
             <h3 class="agent-name">${esc(a.name)}</h3>
-            <div class="agent-sub">${a.official ? "official sample" : "custom"} · ref ${a.ref}</div>
+            <div class="agent-sub">${a.official ? "official sample · target" : "our code · chasing"} · ref ${a.ref}</div>
           </div>
           <div>
             <div class="score-big ${a.state === "seed" ? "seed" : ""}" data-count="${a.score}">${fmt(a.score)}</div>
-            <div class="score-label">${a.state === "seed" ? "seed rating" : "live rating"}</div>
+            <div class="score-label">${a.state === "seed" ? "seed rating" : a.official ? "target rating" : "our rating"}</div>
           </div>
         </div>
         ${spark(a)}
@@ -69,7 +70,7 @@
         <div class="agent-head">
           <div>
             <h3 class="agent-name">${esc(a.name)}</h3>
-            <div class="agent-sub">${a.official ? "official sample" : "custom agent"}</div>
+            <div class="agent-sub">${a.official ? "official sample · target" : "our code · chasing"}</div>
           </div>
           ${statePill(a)}
         </div>
@@ -122,10 +123,10 @@
 
     // hero stats
     const setText = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
-    setText("#stat-best", fmt(D.best));
-    setText("#stat-teams", D.teams);
-    setText("#stat-games", Number(D.validationGames).toLocaleString());
-    setText("#stat-crashes", D.crashes);
+    setText("#stat-target", D.target ? fmt(D.target.score) : fmt(D.best));
+    setText("#stat-ourbest", fmt(D.ourBest || 0));
+    setText("#stat-gap", fmt(D.gap || 0));
+    setText("#stat-rank", D.leaderboard ? `${D.leaderboard.rank} / ${D.leaderboard.teams}` : "—");
     setText("#updated", D.updated);
   }
 

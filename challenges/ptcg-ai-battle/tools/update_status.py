@@ -12,6 +12,8 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
 
 COMP = "the-pokemon-company-ptcg-ai-battle-challenge-playground"
 KAGGLE = shutil.which("kaggle")
@@ -49,6 +51,36 @@ def fetch_rows():
     return rows
 
 
+def fetch_leaderboard():
+    """Return our leaderboard row (score, rank, teams) or None."""
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            proc = subprocess.run(
+                [KAGGLE, "competitions", "leaderboard", "-c", COMP, "--download", "-q"],
+                cwd=td, capture_output=True, text=True,
+            )
+            if proc.returncode != 0:
+                print("leaderboard failed:", proc.stderr.strip()[:300], file=sys.stderr)
+                return None
+            zips = [f for f in os.listdir(td) if f.endswith(".zip")]
+            if not zips:
+                return None
+            with zipfile.ZipFile(os.path.join(td, zips[0])) as z:
+                name = z.namelist()[0]
+                rows = list(csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8")))
+            for row in rows:
+                if "demonislive" in (row.get("TeamMemberUserNames") or ""):
+                    rank = row.get("\ufeffRank") or row.get("Rank")
+                    return {
+                        "score": float(row["Score"]),
+                        "rank": int(rank),
+                        "teams": len(rows),
+                    }
+    except Exception as exc:
+        print("leaderboard parse failed:", repr(exc), file=sys.stderr)
+    return None
+
+
 def main():
     with open(DATA_JSON, encoding="utf-8") as f:
         data = json.load(f)
@@ -82,6 +114,33 @@ def main():
             sub["state"] = "live"
         changed = True
         print(f"{sub.get('id')}: {val}")
+
+    lb = fetch_leaderboard()
+    if lb and lb != data.get("leaderboard"):
+        data["leaderboard"] = lb
+        changed = True
+        print("leaderboard:", lb)
+
+    official = [s for s in data.get("submissions", []) if s.get("official") and s.get("state") == "live"]
+    custom = [s for s in data.get("submissions", []) if not s.get("official") and s.get("state") != "retired"]
+    our_best = max((float(s.get("score", 0)) for s in custom), default=float(data.get("ourBest", 0)))
+    target_score = (data.get("leaderboard") or {}).get("score")
+    if target_score is None:
+        target_score = max((float(s.get("score", 0)) for s in official), default=float((data.get("target") or {}).get("score", 600)))
+    target_score = float(target_score)
+    best_official = max(official, key=lambda s: float(s.get("score", 0))) if official else None
+    target = {
+        "score": target_score,
+        "agent": best_official.get("name") if best_official else (data.get("target") or {}).get("agent", "Official sample"),
+        "ref": best_official.get("ref") if best_official else (data.get("target") or {}).get("ref", ""),
+    }
+    gap = round(target_score - our_best, 1)
+    if data.get("ourBest") != our_best or data.get("target") != target or data.get("gap") != gap:
+        data["ourBest"] = our_best
+        data["target"] = target
+        data["gap"] = gap
+        changed = True
+        print("target:", target, "ourBest:", our_best, "gap:", gap)
 
     if not changed and os.environ.get("FORCE") != "1":
         print("no score change")

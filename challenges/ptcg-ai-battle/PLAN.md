@@ -35,6 +35,9 @@ Compete in the Kaggle **The Pokémon Company – PTCG AI Battle Challenge Playgr
 
 Leaderboard context: ~987 teams, median ~687, top ~1558. Our rank was **752** at 405.9.
 
+> **Correction (2026-12-07):** the current **659.3** leaderboard score is the **official Iono sample**,
+> not our code. The official samples are now kept as the target to beat; our own policy is v4/v4m (~405).
+
 ---
 
 ## 3. What we learned from 45 of our own ladder replays

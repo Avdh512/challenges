@@ -451,6 +451,7 @@
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650"
       }
     ],
-    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror (0.450 vs official) — use it as a 4th/5th slot. Skip testrun_4."
+    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror (0.450 vs official) — use it as a 4th/5th slot. Skip testrun_4.",
+    "tuning_note": "Weight search: 60-game tuning overfit (0.633 vs 0.714 baseline on 200 games). Focused 300-game validation running."
   }
 }

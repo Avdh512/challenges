@@ -119,6 +119,18 @@ Five submission slots, six candidates. **Projected score: 500–640 · projected
 (0.450 vs official) — use it as a 4th/5th slot. Skip `testrun_4` (worst meta delta and a −0.150
 regression vs Lucario). 60 games per meta matchup; differences under ~0.07 are noise.
 
+## ⚖️ Weight search (in progress)
+
+A parameterized copy of testrun_6 (`agents/tuned_base`) exposes 10 weights. The first run used
+coordinate descent: 60 games per candidate, 2 sweeps (~4,500 games). The 60-game winner scored
+**0.813**, but on a 200-game validation it was **0.633 vs baseline 0.714** — overfit. The
+`dragapult_attach_bonus=40000` is the likely regression.
+
+Next: focused **300-game** validation of baseline / Fez-only / attach-only / Fez+attach / Batch-1 mix.
+
+- Search notebook: <https://www.kaggle.com/code/demonislive/ptcg-weight-search>
+- Focused validation: <https://www.kaggle.com/code/demonislive/ptcg-focused-validation>
+
 ## 📊 Validation
 
 Kaggle engine, meta opponents piloted by our v4 policy. These are **win rates**, not ladder Elo.

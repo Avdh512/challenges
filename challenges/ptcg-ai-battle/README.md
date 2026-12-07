@@ -1,0 +1,133 @@
+<div align="center">
+
+<h1>🎴 PTCG AI Battle</h1>
+
+<p><em>Five agents. One live Elo ladder. Every replay kept.</em><br>
+A rule-based agent for the Kaggle Pokémon TCG AI Battle Challenge. It reads the engine's legal
+moves, scores a line, and plays. We started with a hand-written heuristic, then rebuilt around the
+official sample agents.<br>
+<strong>The ladder is the only judge.</strong></p>
+
+<a href="https://avdh-challenges.surge.sh/ptcg.html">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20LIVE%20SHOWCASE-Surge-1e4b73?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Live showcase">
+</a>
+<a href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle">
+  <img src="https://img.shields.io/badge/SOURCE-GitHub-141414?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Source">
+</a>
+<a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground">
+  <img src="https://img.shields.io/badge/KAGGLE-Competition-20beff?style=for-the-badge&logo=kaggle&logoColor=white" height="40" alt="Kaggle">
+</a>
+
+<br>
+
+<img src="https://readme-typing-svg.demolab.com?font=Archivo&weight=800&size=19&pause=1100&color=C8371C&center=true&vCenter=true&width=640&lines=five+agents+in+flight;ratings+are+not+results;crustle+blocks+ex+damage;diagnose+%C2%B7+validate+%C2%B7+ship" alt="typing animation">
+
+<br>
+
+<img src="../../docs/assets/demo-ptcg.jpeg" width="760" alt="PTCG AI Battle showcase">
+
+<br><br>
+
+<a href="https://avdh-challenges.surge.sh/ptcg.html"><b>Live</b></a> &nbsp;·&nbsp;
+<a href="PLAN.md"><b>Plan</b></a> &nbsp;·&nbsp;
+<a href="docs/experiment-log.md"><b>Experiment log</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle"><b>Source</b></a>
+
+<br><br>
+
+![License](https://img.shields.io/badge/license-MIT-1e4b73?style=for-the-badge)
+![Agents](https://img.shields.io/badge/agents-5-c8371c?style=for-the-badge)
+![Validation](https://img.shields.io/badge/validation_games-1600-141414?style=for-the-badge)
+![Crashes](https://img.shields.io/badge/crashes-0-1e4b73?style=for-the-badge)
+![Best live](https://img.shields.io/badge/best_live-616.1-c8371c?style=for-the-badge)
+
+</div>
+
+---
+
+<div align="center">
+
+> **"The score is the only judge. The replay is the only evidence."**
+
+</div>
+
+---
+
+## 🕹️ The game
+
+A submission is a `.tar.gz` with `main.py`, `deck.csv` (60 card IDs) and `cg/`. Each decision, the
+engine hands the agent a list of legal options; the agent returns option indices. Rating is a live
+Elo-style ladder. Two active submissions; 5 submissions per day.
+
+- **Engine:** official `cabt` / `cg` package from the competition
+- **Deck:** 60 cards, fixed per submission
+- **Time:** 600 s total per game, CPU-only
+- **Judge:** settled ladder rating, not local self-play
+
+## 🧑‍🚀 Current roster
+
+| Agent | Deck | Type | Ref | Notes |
+|---|---|---|---|---|
+| [Dragapult](../../challenges/ptcg-ai-battle/agents/dp/main.py) | Dragapult ex | official sample | 59497201 | best composite **0.735**; handles Crustle immunity |
+| [Iono](../../challenges/ptcg-ai-battle/agents/iono/main.py) | Iono's Bellibolt | official sample | 59497196 | best meta-field win rate **0.880** |
+| [Lucario](../../challenges/ptcg-ai-battle/agents/luc/main.py) | Mega Lucario ex | official sample | 59497187 | best head-to-head; ~14% deck-outs locally |
+| [Abomasnow](../../challenges/ptcg-ai-battle/agents/abo/main.py) | Mega Abomasnow ex | official sample | 59497173 | solid water engine |
+| [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | custom | 59497179 | previous-day anchor variant |
+| [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | custom | 59423603 | previous best settled **405.1** |
+
+## 📊 Validation
+
+Kaggle engine, meta opponents piloted by our v4 policy. These are **win rates**, not ladder Elo.
+
+| Agent | Crustle | Abomasnow | Ogerpon | Alakazam | Lucario | vs v4 | Composite |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Dragapult** | 0.62 | 0.93 | 0.85 | 1.00 | 0.83 | 0.66 | **0.735** |
+| **Iono** | 0.88 | 0.97 | 0.90 | 1.00 | 0.65 | 0.76 | 0.710 |
+| **Lucario (official)** | 0.67 | 0.92 | 0.92 | 0.68 | 0.60 | 0.72 | 0.696 |
+| **Abomasnow** | 0.63 | 0.88 | 0.87 | 0.95 | 0.77 | 0.60 | 0.658 |
+
+Composite = 50% meta field + 30% head-to-head + 20% vs v4.
+
+## 🔎 What we found
+
+- 🧱 **Crustle's "Mysterious Rock Inn"** prevents all damage from Pokémon `{ex}`. Mega Lucario is
+  `megaEx`, so our old agent dealt literally **0** to it and lost the matchup **1–5**.
+- 🌑 **Solrock's Cosmic Beam** does nothing without Lunatone on the bench; our damage model counted 70.
+- 🎯 **Boss's Orders** was evaluated using benched attackers, but only the Active Pokémon can attack.
+- 🏃 **Retreat** was almost never used; top pilots retreat regularly.
+- 🌀 **Dudunsparce's Run Away Draw** shuffles itself into the deck; using it as the only Active is fatal.
+- 🐉 The **official Dragapult sample** handles immunity IDs, bench damage counters, prize counts and
+  item locks explicitly. It is the strongest candidate.
+
+## 🧪 Reproduce
+
+1. Join the competition and download the engine + sample submission from Kaggle.
+2. Put the `cg/` package on `PYTHONPATH` (or next to the agents).
+3. Run local matches:
+
+```bash
+python tools/local_match.py --agent agents/dp --opponent agents/v4 --games 200
+```
+
+4. Replay analysis:
+
+```bash
+kaggle competitions episodes <submission_id> --format csv
+kaggle competitions replay <episode_id> -p replays
+python tools/analyze_ladder.py replays
+```
+
+5. Package a submission:
+
+```bash
+python tools/package.py agents/dp submission_dp.tar.gz
+kaggle competitions submit \
+  -c the-pokemon-company-ptcg-ai-battle-challenge-playground \
+  -f submission_dp.tar.gz -m "Official Dragapult sample"
+```
+
+## 📄 License & attribution
+
+Official sample agents are Apache-2.0, authored by `kiyotah` / The Pokémon Company, with a local
+deck-path patch for out-of-sandbox runs. `v4` / `v4m` are our own heuristics. The engine and card
+data are competition-use-only and are not included.

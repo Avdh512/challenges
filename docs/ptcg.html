@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTCG AI Battle — Challenge 01</title>
+<meta name="description" content="Building an AI agent for the Kaggle Pokémon TCG Battle Challenge: five agents, live ladder scores, validation results, and the full day-wise plan.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./">
+      <span class="mark">A</span>
+      <span>Challenges <small>/ 01 · PTCG</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#live">Live</a>
+      <a href="#agents">Agents</a>
+      <a href="#validation">Validation</a>
+      <a href="#plan">Plan</a>
+      <a href="#log">Log</a>
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="cta" href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground" target="_blank" rel="noopener">Kaggle ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow"><span class="dot"></span><span>Challenge 01 · Kaggle simulation · active</span><span class="fill"></span><span class="code">FIG. 01 / E-1</span></div>
+    <h1 class="display">Playing Pokémon TCG <em>against the ladder.</em></h1>
+    <p class="lede">
+      A rule-based agent that reads the engine's legal moves and picks a line each turn.
+      We started with a hand-written heuristic, then rebuilt around the <strong>official sample agents</strong>.
+      Five submissions are live; the ratings are still settling.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#live">See the live board
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="#plan">Read the plan</a>
+      <a class="btn" href="https://github.com/Avdh512/challenges/tree/main/challenges/ptcg-ai-battle" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </div>
+
+    <div class="status-strip">
+      <div class="item"><span class="k">Best live</span><span class="v lime" id="stat-best">616.1</span></div>
+      <div class="item"><span class="k">Teams</span><span class="v" id="stat-teams">988</span></div>
+      <div class="item"><span class="k">Validation games</span><span class="v cyan" id="stat-games">1,600</span></div>
+      <div class="item"><span class="k">Crashes / illegal moves</span><span class="v" id="stat-crashes">0</span></div>
+      <div class="item"><span class="k">Updated</span><span class="v" id="updated">2026-12-07 15:10 UTC</span></div>
+    </div>
+  </section>
+
+  <section id="live" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Live board</div>
+        <h2 class="h2">Five agents in flight</h2>
+      </div>
+      <p class="section-note">Every new submission starts at 600. Ratings move only when rated ladder games are played. Early numbers are noisy; settled values decide.</p>
+    </div>
+    <div id="live-grid" class="grid cols-3"></div>
+  </section>
+
+  <section id="agents" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Agents</div>
+        <h2 class="h2">The roster</h2>
+      </div>
+      <p class="section-note">Four official sample agents plus our custom Lucario builds. Every card links to the exact code.</p>
+    </div>
+    <div id="agents-grid" class="grid cols-3"></div>
+  </section>
+
+  <section id="validation" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Validation</div>
+        <h2 class="h2">Who beats the field</h2>
+      </div>
+      <p class="section-note">Kaggle engine, meta opponents piloted by our v4 policy. These are win rates, not ladder Elo.</p>
+    </div>
+    <div id="matrix" class="matrix-wrap"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="kicker" style="margin-bottom:14px">Composite ranking · 50% meta field + 30% head-to-head + 20% vs v4</div>
+      <div id="composite" class="bars"></div>
+    </div>
+  </section>
+
+  <section id="plan" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">The plan</div>
+        <h2 class="h2">How we got here</h2>
+      </div>
+      <p class="section-note">Diagnose, validate, ship, settle, iterate. One change at a time.</p>
+    </div>
+    <div id="phases" class="phases"></div>
+  </section>
+
+  <section id="log" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Day-wise log</div>
+        <h2 class="h2">Field notes</h2>
+      </div>
+      <p class="section-note">Short entries. What changed, what broke, what we learned.</p>
+    </div>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Read more</div>
+        <h2 class="h2">The full write-up</h2>
+      </div>
+    </div>
+    <div class="grid cols-2">
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/PLAN.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag lime">Plan</span></div>
+        <h3>Plan &amp; findings →</h3>
+        <p>Rules, scoring, the bugs we found, the architecture, and the roadmap.</p>
+      </a>
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/docs/experiment-log.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag cyan">Log</span></div>
+        <h3>Experiment log →</h3>
+        <p>Every submission, the change it tested, and its settled score.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="mono">© 2026 Avdh · challenge 01</span>
+    <span>
+      <a href="./">Index</a> ·
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground" target="_blank" rel="noopener">Kaggle</a>
+    </span>
+  </div>
+</footer>
+
+<script src="data/status.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

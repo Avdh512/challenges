@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenges — Avdh</title>
+<meta name="description" content="A working log of competitive AI, hackathons and CTF problems. Code, plan and score for each entry.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./">
+      <span class="mark">A</span>
+      <span>Challenges <small>index</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#challenges">Index</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="cta" href="ptcg.html">Open live challenge</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap hero hero-landing">
+    <div class="eyebrow"><span class="dot"></span><span>Index / 2026</span><span class="fill"></span><span class="code">FIG. 00 / E-0</span></div>
+    <h1 class="display">Challenges, hackathons <em>&amp; CTFs.</em></h1>
+    <p class="lede">A working log of competitive AI and security problems. Each entry ships the <strong>code</strong>, the <strong>plan</strong>, and the <strong>score</strong> — not just a result.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#challenges">Browse challenges
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    </div>
+  </section>
+
+  <section id="challenges" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Active index</div>
+        <h2 class="h2">Open problems</h2>
+      </div>
+      <p class="section-note">One live challenge, more queued. Everything is reproducible from the repo.</p>
+    </div>
+
+    <div class="challenge-grid">
+      <a class="challenge feature" href="ptcg.html">
+        <div>
+          <div class="idx">01 / Kaggle simulation · active</div>
+          <h3>PTCG AI Battle</h3>
+          <p>Build an agent that plays Pokémon TCG on a live Elo ladder. Five agents shipped; ratings settling.</p>
+        </div>
+        <div class="bottom">
+          <span class="live-pill"><span class="pulse"></span>Live</span>
+          <span class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="challenge soon" href="#">
+        <div>
+          <div class="idx">02 / Hackathon · soon</div>
+          <h3>Next build</h3>
+          <p>A new challenge will land here. Same format: code, plan, score.</p>
+        </div>
+        <div class="bottom"><span class="tag">Queued</span><span class="arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span></div>
+      </a>
+
+      <a class="challenge soon" href="#">
+        <div>
+          <div class="idx">03 / CTF · soon</div>
+          <h3>Security notes</h3>
+          <p>Write-ups for CTF tasks and small security tools.</p>
+        </div>
+        <div class="bottom"><span class="tag">Queued</span><span class="arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="method" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Method</div>
+        <h2 class="h2">How entries work</h2>
+      </div>
+      <p class="section-note">Short loop. Write it down, measure it, ship it, then fix the next bottleneck.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card reveal">
+        <div class="top"><span class="tag lime">01</span></div>
+        <h3>Plan first</h3>
+        <p>Write the hypothesis, the constraints, and the success metric before touching code.</p>
+      </div>
+      <div class="card reveal">
+        <div class="top"><span class="tag cyan">02</span></div>
+        <h3>Measure honestly</h3>
+        <p>Local win rates are a regression catcher, not an oracle. The live ladder is the judge.</p>
+      </div>
+      <div class="card reveal">
+        <div class="top"><span class="tag violet">03</span></div>
+        <h3>Ship the log</h3>
+        <p>Every entry keeps the experiment log: what changed, what failed, and the settled score.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="mono">© 2026 Avdh · challenges index</span>
+    <span>
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground" target="_blank" rel="noopener">Kaggle</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 1400);
+</script>
+</body>
+</html>

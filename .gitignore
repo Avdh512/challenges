@@ -1,0 +1,32 @@
+# Build artefacts and competition data — never commit
+__pycache__/
+*.pyc
+*.pyo
+*.tar.gz
+*.tgz
+*.zip
+*.pkl
+*.dll
+*.so
+*.dylib
+
+# engine / card data / replays (competition-use-only)
+cg/
+data/
+downloads/
+replays/
+replays_*/
+kaggle_out/
+opp_decks/
+*.csv.zip
+
+# environments
+venv/
+venv311/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+docs/CNAME

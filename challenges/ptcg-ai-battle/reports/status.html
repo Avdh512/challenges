@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTCG AI Battle — status</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#272c36; --txt:#e8eaf0; --mut:#9aa3b2; --good:#4ade80; --warn:#fbbf24; --bad:#f87171; --accent:#7dd3fc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; color: var(--accent); }
+  .sub { color: var(--mut); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pending { color: var(--warn); }
+  .done { color: var(--good); }
+  .rank { color: var(--accent); font-weight: 700; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .note { color: var(--mut); font-size: 13px; margin-top: 8px; }
+  .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; background:#20242e; color:var(--mut); font-size:12px; }
+  .bar { height: 7px; background:#20242e; border-radius: 999px; overflow:hidden; margin-top:5px; }
+  .bar > i { display:block; height:100%; background:linear-gradient(90deg,#38bdf8,#4ade80); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PTCG AI Battle — status</h1>
+  <p class="sub">The Pokémon Company PTCG AI Battle Challenge Playground · 2026-12-07</p>
+
+  <h2>Live submissions</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Ref</th><th>Agent</th><th>Status</th><th class="num">Score</th></tr></thead>
+      <tbody>
+        <tr><td>59497201</td><td>Official Dragapult</td><td class="done">Complete</td><td class="num">600.0*</td></tr>
+        <tr><td>59497196</td><td>Official Iono</td><td class="done">Complete</td><td class="num">600.0*</td></tr>
+        <tr><td>59497187</td><td>Official Lucario</td><td class="done">Complete</td><td class="num">600.0*</td></tr>
+        <tr><td>59497179</td><td>v4m anchor</td><td class="done">Complete</td><td class="num">600.0*</td></tr>
+        <tr><td>59497173</td><td>Official Abomasnow</td><td class="done">Complete</td><td class="num">600.0*</td></tr>
+      </tbody>
+    </table>
+    <p class="note">*600.0 is the seed rating. All five passed validation; the only episode so far is a VALIDATION episode.
+    Ladder games have not started yet, so no real rating exists. Temporary leaderboard rank: <b>583 / 988</b>.
+    Ratings move as ladder episodes are played. Only settled values matter.</p>
+  </div>
+
+  <h2>Kaggle validation — meta matrix</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Agent</th><th class="num">Crustle</th><th class="num">Abomasnow</th><th class="num">Ogerpon</th><th class="num">Alakazam</th><th class="num">Lucario</th><th class="num">vs v4</th></tr></thead>
+      <tbody>
+        <tr><td>Dragapult</td><td class="num">0.62</td><td class="num">0.93</td><td class="num">0.85</td><td class="num">1.00</td><td class="num">0.83</td><td class="num">0.66</td></tr>
+        <tr><td>Iono</td><td class="num">0.88</td><td class="num">0.97</td><td class="num">0.90</td><td class="num">1.00</td><td class="num">0.65</td><td class="num">0.76</td></tr>
+        <tr><td>Official Lucario</td><td class="num">0.67</td><td class="num">0.92</td><td class="num">0.92</td><td class="num">0.68</td><td class="num">0.60</td><td class="num">0.72</td></tr>
+        <tr><td>Abomasnow</td><td class="num">0.63</td><td class="num">0.88</td><td class="num">0.87</td><td class="num">0.95</td><td class="num">0.77</td><td class="num">0.60</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Opponents piloted by the v4 policy. Win rates, not ladder Elo.</p>
+  </div>
+
+  <h2>Composite ranking</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Rank</th><th>Agent</th><th class="num">Composite</th><th class="num">Meta</th><th class="num">Head-to-head</th><th class="num">vs v4</th><th style="width:180px">Composite</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td>Dragapult</td><td class="num">0.735</td><td class="num">0.847</td><td class="num">0.600</td><td class="num">0.660</td><td><div class="bar"><i style="width:73.5%"></i></div></td></tr>
+        <tr><td class="rank">2</td><td>Iono</td><td class="num">0.710</td><td class="num">0.880</td><td class="num">0.394</td><td class="num">0.760</td><td><div class="bar"><i style="width:71%"></i></div></td></tr>
+        <tr><td class="rank">3</td><td>Official Lucario</td><td class="num">0.696</td><td class="num">0.757</td><td class="num">0.578</td><td class="num">0.720</td><td><div class="bar"><i style="width:69.6%"></i></div></td></tr>
+        <tr><td class="rank">4</td><td>Abomasnow</td><td class="num">0.658</td><td class="num">0.820</td><td class="num">0.428</td><td class="num">0.600</td><td><div class="bar"><i style="width:65.8%"></i></div></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Composite = 50% meta field + 30% head-to-head + 20% vs v4.</p>
+  </div>
+
+  <h2>Links</h2>
+  <div class="card">
+    <p><a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions">Your submissions (log in to Kaggle)</a><br>
+    <a href="https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/leaderboard">Leaderboard</a></p>
+    <p class="note">The agent-controlled browser tab is not logged into Kaggle, so it cannot render private submissions. The CLI is authenticated and is the source of the table above.</p>
+  </div>
+</div>
+</body>
+</html>

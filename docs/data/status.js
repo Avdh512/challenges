@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-07 16:43 UTC",
-  "best": 580.0,
+  "updated": "2026-12-07 16:44 UTC",
+  "best": 589.6,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@ window.PTCG_DATA = {
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 580.0,
+      "score": 589.6,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -45,7 +45,8 @@ window.PTCG_DATA = {
         669.5,
         639.5,
         637.2,
-        580.0
+        580.0,
+        589.6
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenges/ptcg-ai-battle/benchmarks/official/iono/main.py",
@@ -363,17 +364,17 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 580.0,
-    "rank": 608,
+    "score": 589.6,
+    "rank": 595,
     "teams": 988
   },
   "target": {
-    "score": 580.0,
+    "score": 589.6,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 74.2,
+  "gap": 83.8,
   "next": {
     "when": "2026-12-08 00:00 UTC",
     "slots": 5,

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07 16:57 UTC",
-  "best": 590.6,
+  "updated": "2026-12-07 17:00 UTC",
+  "best": 600.8,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,7 +13,7 @@
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 590.6,
+      "score": 600.8,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -47,7 +47,8 @@
         637.2,
         580.0,
         589.6,
-        590.6
+        590.6,
+        600.8
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/iono/main.py",
@@ -366,17 +367,17 @@
     }
   ],
   "leaderboard": {
-    "score": 590.6,
-    "rank": 592,
+    "score": 600.8,
+    "rank": 578,
     "teams": 988
   },
   "target": {
-    "score": 590.6,
+    "score": 600.8,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 84.8,
+  "gap": 95.0,
   "next": {
     "when": "2026-12-08 00:00 UTC",
     "slots": 5,

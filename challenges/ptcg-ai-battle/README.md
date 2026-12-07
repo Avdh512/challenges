@@ -89,7 +89,7 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
-| [dp_v1](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
+| [Dragapult v1 (`dp_v1`)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
 | [v4m](../../challenges/ptcg-ai-battle/agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
 | [v4](../../challenges/ptcg-ai-battle/agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
 

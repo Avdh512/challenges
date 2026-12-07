@@ -1,0 +1,21 @@
+{
+  "id": "demonislive/ptcg-dp-v1",
+  "title": "Dragapult v1 - our policy",
+  "code_file": "dp_v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "kiyotah/cg-lib",
+    "demonislive/ptcg-agent-eval-set"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "the-pokemon-company-ptcg-ai-battle-challenge-playground"
+  ],
+  "model_sources": []
+}

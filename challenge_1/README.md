@@ -112,11 +112,12 @@ Five submission slots, six candidates. **Projected score: 500–640 · projected
 | `testrun_3_2026-12-07_1636` | Defensive consistency | 0.517 | 0.575 | -0.003 | [notebook](https://www.kaggle.com/code/demonislive/testrun-3-2026-12-07-1636) |
 | `testrun_4_2026-12-07_1636` | Wall-breaker | 0.450 | 0.550 | -0.050 | [notebook](https://www.kaggle.com/code/demonislive/testrun-4-2026-12-07-1636) |
 | `testrun_5_2026-12-07_1636` | Prize race | 0.508 | 0.775 | -0.033 | [notebook](https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636) |
-| `testrun_6_2026-12-07_1650` | Engineered v2 (9 fixes) | — | — | — | [notebook](https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650) |
+| `testrun_6_2026-12-07_1650` | Engineered v2 (9 fixes) | 0.450 | 0.625 | **+0.010** | [notebook](https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650) |
 
-**Recommendation:** submit `testrun_1` first. `testrun_5` and `testrun_3` are backups. Skip `testrun_4`
-(worst meta delta, and a −0.150 regression vs Lucario). 60 games per meta matchup; differences under
-~0.07 are noise.
+**Recommendation:** submit `testrun_1` first. `testrun_5` and `testrun_3` are backups.
+`testrun_6` is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror
+(0.450 vs official) — use it as a 4th/5th slot. Skip `testrun_4` (worst meta delta and a −0.150
+regression vs Lucario). 60 games per meta matchup; differences under ~0.07 are noise.
 
 ## 📊 Validation
 

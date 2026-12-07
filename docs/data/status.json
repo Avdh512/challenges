@@ -443,13 +443,13 @@
         "name": "testrun_6_2026-12-07_1650",
         "profile": "Engineered v2 (9 fixes)",
         "note": "Deck fallback, safe AttackPlan, blocked counters, Boss margin, Crispin/index fixes, Hammer guard, output bounds, None guards.",
-        "status": "validating",
-        "vs_official": null,
-        "vs_v4": null,
-        "meta_delta": null,
+        "status": "done",
+        "vs_official": 0.45,
+        "vs_v4": 0.625,
+        "meta_delta": 0.01,
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650"
       }
     ],
-    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. Skip testrun_4."
+    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror (0.450 vs official) — use it as a 4th/5th slot. Skip testrun_4."
   }
 }

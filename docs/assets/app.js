@@ -291,6 +291,7 @@
 
   render(current);
   activate();
+  refresh();
 
   // near-live: the GitHub Action refreshes data/status.json; the page re-reads it.
   async function refresh() {
@@ -298,7 +299,7 @@
       const res = await fetch("data/status.json", { cache: "no-store" });
       if (!res.ok) return;
       const next = await res.json();
-      if (next && next.updated !== current.updated) {
+      if (next && JSON.stringify(next) !== JSON.stringify(current)) {
         current = next;
         render(current);
         activate();

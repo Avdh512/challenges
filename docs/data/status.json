@@ -13,7 +13,7 @@
       "short": "testrun_1",
       "official": false,
       "ref": "59548759",
-      "score": 521.9,
+      "score": 513.2,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -22,7 +22,8 @@
       "history": [
         600.0,
         489.2,
-        521.9
+        521.9,
+        513.2
       ],
       "note": "Our Batch 1+2 variant. Submitted 2026-12-08 (ref 59548759).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_1_2026-12-07_1636/main.py",
@@ -472,7 +473,7 @@
   ],
   "leaderboard": {
     "score": 600.0,
-    "rank": 584,
+    "rank": 583,
     "teams": 995
   },
   "target": {
@@ -480,8 +481,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 521.9,
-  "gap": 78.1,
+  "ourBest": 513.2,
+  "gap": 86.8,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

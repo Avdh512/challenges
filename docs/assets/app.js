@@ -94,7 +94,8 @@
       const x = meta >= 0 ? mid : mid - w;
       s += `<text x="${m.l - 6}" y="${y + 3}" text-anchor="end" class="lbl">${esc(r.name.split("_2026")[0])}</text>`;
       s += `<rect x="${x}" y="${y - rowH * 0.25}" width="${Math.max(1, w)}" height="${rowH * 0.5}" fill="${meta >= 0 ? "#1e4b73" : "#c8371c"}"/>`;
-      s += `<text x="${meta >= 0 ? mid + w + 4 : mid - w - 4}" y="${y + 3}" text-anchor="${meta >= 0 ? "start" : "end"}" class="lbl">${meta >= 0 ? "+" : ""}${meta.toFixed(3)}</text>`;
+      const lx = meta >= 0 ? mid - 4 : mid + 4;
+      s += `<text x="${lx}" y="${y + 3}" text-anchor="${meta >= 0 ? "end" : "start"}" class="lbl">${meta >= 0 ? "+" : ""}${meta.toFixed(3)}</text>`;
     });
     s += `<line class="axis" x1="${mid}" y1="${m.t}" x2="${mid}" y2="${H - m.b}"/>`;
     s += `</svg>`;

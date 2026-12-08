@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08 13:45 UTC",
-  "best": 564.9,
+  "updated": "2026-12-08 13:51 UTC",
+  "best": 569.4,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -13,14 +13,15 @@
       "short": "testrun_1",
       "official": false,
       "ref": "59548759",
-      "score": 600.0,
-      "state": "seed",
+      "score": 489.2,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        489.2
       ],
       "note": "Our Batch 1+2 variant. Submitted 2026-12-08 (ref 59548759).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_1_2026-12-07_1636/main.py",
@@ -32,7 +33,7 @@
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 564.9,
+      "score": 569.4,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -69,7 +70,8 @@
         590.6,
         600.8,
         610.5,
-        564.9
+        564.9,
+        569.4
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/iono/main.py",
@@ -390,17 +392,17 @@
     }
   ],
   "leaderboard": {
-    "score": 564.9,
-    "rank": 630,
+    "score": 502.7,
+    "rank": 677,
     "teams": 995
   },
   "target": {
-    "score": 564.9,
+    "score": 502.7,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 59.1,
+  "gap": -3.1,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

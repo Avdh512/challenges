@@ -89,6 +89,7 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
+| [testrun_7](agents/testrun_7_2026-12-08_1349/main.py) | Dragapult ex | — | balanced + 9 fixes; **0.542 vs official**, Crustle +15% |
 | [team_1 (Dragapult v1)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
 | [v4m](agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
 | [v4](agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
@@ -115,11 +116,11 @@ Five submission slots, six candidates. **Projected score: 500–640 · projected
 | `testrun_4_2026-12-07_1636` | Wall-breaker | 0.450 | 0.550 | -0.050 | [notebook](https://www.kaggle.com/code/demonislive/testrun-4-2026-12-07-1636) |
 | `testrun_5_2026-12-07_1636` | Prize race | 0.508 | 0.775 | -0.033 | [notebook](https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636) |
 | `testrun_6_2026-12-07_1650` | Engineered v2 (9 fixes) | 0.450 | 0.625 | **+0.010** | [notebook](https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650) |
+| `testrun_7_2026-12-08_1349` | Balanced + 9 fixes | **0.542** | 0.688 | **+0.003** | [notebook](https://www.kaggle.com/code/demonislive/testrun-7-2026-12-08-1349) |
 
-**Recommendation:** submit `testrun_1` first. `testrun_5` and `testrun_3` are backups.
-`testrun_6` is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror
-(0.450 vs official) — use it as a 4th/5th slot. Skip `testrun_4` (worst meta delta and a −0.150
-regression vs Lucario). 60 games per meta matchup; differences under ~0.07 are noise.
+**2026-12-08:** submitted `testrun_1` (ref **59548759**, **489.2** early).  
+**`testrun_7` is the best our-code candidate:** 0.542 vs official, 0.688 vs v4, meta +0.003, Crustle +15%.
+Use a second slot on `testrun_7`; `testrun_5` and `testrun_3` remain backups. Skip `testrun_4`.
 
 ## ⚖️ Weight search (in progress)
 

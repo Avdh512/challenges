@@ -474,9 +474,19 @@
         "vs_v4": 0.625,
         "meta_delta": 0.01,
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650"
+      },
+      {
+        "name": "testrun_7_2026-12-08_1349",
+        "profile": "Balanced + 9 fixes",
+        "note": "testrun_1 weights on testrun_6's engineering fixes; Crustle +15%.",
+        "status": "done",
+        "vs_official": 0.542,
+        "vs_v4": 0.688,
+        "meta_delta": 0.003,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-7-2026-12-08-1349"
       }
     ],
-    "recommendation": "Submitted testrun_1 (ref 59548759). testrun_5 and testrun_3 are backups for the remaining 4 slots. testrun_6 is the meta pick; skip testrun_4.",
+    "recommendation": "Submitted testrun_1 (ref 59548759, 489.2 early). testrun_7 is the best our-code candidate: 0.542 vs official, 0.688 vs v4, meta +0.003, Crustle +15%. Use a second slot on testrun_7; testrun_5 and testrun_3 remain backups.",
     "tuning_note": "Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline.",
     "submitted": {
       "ref": "59548759",

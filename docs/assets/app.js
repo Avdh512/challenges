@@ -35,6 +35,100 @@
     return '<span class="tag lime">our code</span>';
   }
 
+  function renderCharts(D) {
+    const runs = (D.next && D.next.runs) || [];
+    renderScatter(runs);
+    renderBars(runs);
+    const sub = (D.submissions || []).find(s => s.id === "testrun_1");
+    if (sub) renderLine(sub, (D.target || {}).score);
+  }
+
+  function renderScatter(runs) {
+    const el = $("#strat-scatter");
+    if (!el) return;
+    const W = 560, H = 360, m = { l: 54, r: 18, t: 26, b: 44 };
+    const xmin = 0.5, xmax = 0.8, ymin = 0.35, ymax = 0.6;
+    const X = v => m.l + (v - xmin) / (xmax - xmin) * (W - m.l - m.r);
+    const Y = v => H - m.b - (v - ymin) / (ymax - ymin) * (H - m.t - m.b);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Variant comparison">`;
+    for (let v = 0.5; v <= 0.8001; v += 0.05) {
+      s += `<line class="grid" x1="${X(v)}" y1="${m.t}" x2="${X(v)}" y2="${H - m.b}"/>`;
+      s += `<text x="${X(v)}" y="${H - m.b + 14}" text-anchor="middle">${v.toFixed(2)}</text>`;
+    }
+    for (let v = 0.35; v <= 0.6001; v += 0.05) {
+      s += `<line class="grid" x1="${m.l}" y1="${Y(v)}" x2="${W - m.r}" y2="${Y(v)}"/>`;
+      s += `<text x="${m.l - 8}" y="${Y(v) + 3}" text-anchor="end">${v.toFixed(2)}</text>`;
+    }
+    s += `<line class="axis" x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}"/>`;
+    s += `<line class="axis" x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H - m.b}"/>`;
+    s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 8}" text-anchor="middle">vs v4 →</text>`;
+    s += `<text x="14" y="${(m.t + H - m.b) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(m.t + H - m.b) / 2})">vs official →</text>`;
+    s += `<text x="${X(0.72)}" y="${Y(0.585)}" class="lbl" opacity=".55">beats mirror</text>`;
+    s += `<text x="${X(0.72)}" y="${Y(0.365)}" class="lbl" opacity=".55">beats v4</text>`;
+    for (const r of runs) {
+      const meta = r.meta_delta || 0;
+      const rad = 7 + Math.min(10, Math.abs(meta) * 200);
+      const col = meta >= 0 ? "#1e4b73" : "#c8371c";
+      const cx = X(r.vs_v4), cy = Y(r.vs_official);
+      s += `<circle class="pt" cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" opacity=".85"/>`;
+      s += `<text x="${cx + rad + 4}" y="${cy + 3}" class="lbl">${esc(r.name.split("_2026")[0])}</text>`;
+    }
+    s += `</svg>`;
+    el.innerHTML = s;
+  }
+
+  function renderBars(runs) {
+    const el = $("#strat-bars");
+    if (!el) return;
+    const W = 420, H = 300, m = { l: 78, r: 18, t: 10, b: 26 };
+    const max = Math.max(0.02, ...runs.map(r => Math.abs(r.meta_delta || 0)));
+    const mid = m.l + (W - m.l - m.r) / 2;
+    const scale = (W - m.l - m.r) / 2 / max;
+    const rowH = (H - m.t - m.b) / Math.max(1, runs.length);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Meta delta by variant">`;
+    runs.forEach((r, i) => {
+      const y = m.t + i * rowH + rowH / 2;
+      const meta = r.meta_delta || 0;
+      const w = Math.abs(meta) * scale;
+      const x = meta >= 0 ? mid : mid - w;
+      s += `<text x="${m.l - 6}" y="${y + 3}" text-anchor="end" class="lbl">${esc(r.name.split("_2026")[0])}</text>`;
+      s += `<rect x="${x}" y="${y - rowH * 0.25}" width="${Math.max(1, w)}" height="${rowH * 0.5}" fill="${meta >= 0 ? "#1e4b73" : "#c8371c"}"/>`;
+      s += `<text x="${meta >= 0 ? mid + w + 4 : mid - w - 4}" y="${y + 3}" text-anchor="${meta >= 0 ? "start" : "end"}" class="lbl">${meta >= 0 ? "+" : ""}${meta.toFixed(3)}</text>`;
+    });
+    s += `<line class="axis" x1="${mid}" y1="${m.t}" x2="${mid}" y2="${H - m.b}"/>`;
+    s += `</svg>`;
+    el.innerHTML = s;
+  }
+
+  function renderLine(sub, target) {
+    const el = $("#strat-line");
+    if (!el) return;
+    const h = (sub.history || []).slice(-12);
+    if (!h.length) return;
+    const W = 420, H = 260, m = { l: 46, r: 18, t: 18, b: 30 };
+    const min = Math.min(...h, 450), max = Math.max(...h, 600);
+    const span = Math.max(1, max - min);
+    const X = i => m.l + (h.length <= 1 ? 0.5 : i / (h.length - 1)) * (W - m.l - m.r);
+    const Y = v => H - m.b - (v - min) / span * (H - m.t - m.b);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="testrun_1 ladder history">`;
+    for (let k = 0; k < 4; k++) {
+      const v = min + span * k / 3;
+      s += `<line class="grid" x1="${m.l}" y1="${Y(v)}" x2="${W - m.r}" y2="${Y(v)}"/>`;
+      s += `<text x="${m.l - 6}" y="${Y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`;
+    }
+    const pts = h.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="#c8371c" stroke-width="2"/>`;
+    h.forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#c8371c"/>`; });
+    if (target) {
+      s += `<line x1="${m.l}" y1="${Y(target)}" x2="${W - m.r}" y2="${Y(target)}" stroke="#1e4b73" stroke-width="1" stroke-dasharray="4 3"/>`;
+      s += `<text x="${W - m.r}" y="${Y(target) - 4}" text-anchor="end" class="lbl">target ${target.toFixed(1)}</text>`;
+    }
+    s += `<text x="${X(0)}" y="${H - 8}" text-anchor="middle">seed</text>`;
+    s += `<text x="${X(h.length - 1)}" y="${H - 8}" text-anchor="middle">now</text>`;
+    s += `</svg>`;
+    el.innerHTML = s;
+  }
+
   function render(D) {
     // live board (exclude retired)
     const live = D.submissions.filter(a => a.state !== "retired");
@@ -156,6 +250,8 @@
         return `<tr><td><a href="${r.kaggle}" target="_blank" rel="noopener">${esc(r.name.split("_2026")[0])}</a><div class="run-when">${esc(r.name.split("_2026")[1] || "")}</div></td><td>${esc(r.profile)}</td><td>${st}</td><td class="num">${vs}</td><td class="num">${v4}</td><td class="num">${md}</td></tr>`;
       }).join("");
     }
+
+    renderCharts(D);
   }
 
   function activate() {

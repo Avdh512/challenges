@@ -117,6 +117,18 @@ img{max-width:100%}
 .notice b{color:var(--ink)}
 .status-foot{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:10px 0 0}
 
+/* strategy lab */
+.lab-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.lab-grid .lab-scatter{grid-row:span 2}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono);font-size:9px;fill:#5c574c}
+.chart .axis{stroke:#c9c2b2;stroke-width:1}
+.chart .grid{stroke:#e3dccd;stroke-width:1}
+.chart .pt{stroke:#141414;stroke-width:1}
+.chart .lbl{font-family:var(--mono);font-size:9px;fill:#141414}
+.chart-note{font-family:var(--mono);font-size:9px;color:var(--dim);margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.lab-grid .lab-scatter{grid-row:auto}}
+
 /* next run */
 .next-grid{display:grid;grid-template-columns:320px 1fr;gap:16px}
 .projection .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:14px}

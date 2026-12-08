@@ -77,14 +77,18 @@ The **659.3** leaderboard score is the official Iono sample, **not our code**. T
 without asking first. The samples are now kept under `benchmarks/official/` as the **target to beat**;
 our own code is v4/v4m (~405).
 
-## 2026-12-08 — first submission of our own variant
+## 2026-12-08 — five submissions of our own variants
 
 | Ref | Agent | Change | Status |
 |---|---|---|---|
-| **59548759** | `testrun_1` | Official Dragapult + Batch 1+2 (Fez/Dreepy priority, Dragapult energy, deck guard, item lock) | **PENDING** |
+| **59548759** | `testrun_1` | Official Dragapult + Batch 1+2 (Fez/Dreepy priority, Dragapult energy, deck guard, item lock) | **521.9** |
+| **59555491** | `testrun_6` | Engineered v2 (9 fixes) | PENDING |
+| **59555502** | `testrun_3` | Defensive consistency | PENDING |
+| **59555510** | `testrun_5` | Prize race | PENDING |
+| **59555523** | `testrun_7` | Balanced + 9 fixes (best validation: 0.542 vs official, Crustle +15%) | PENDING |
 
-- **One submission used; 4 slots in reserve.**
-- Chosen over testrun_5 / testrun_3 / testrun_6 by validation: **vs official 0.525, vs v4 0.750, meta -0.010**.
+- **Five submissions used; 0 slots left today.**
+- `testrun_1` is the best ladder score so far (**521.9**); `testrun_7` is the best validation candidate.
 - Weight tuning (60 / 300 / 500 games) was noise-limited; no tuned winner. Structural fixes beat weight nudges.
 
 ## Template for future entries

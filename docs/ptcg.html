@@ -17,6 +17,7 @@
     </a>
     <div class="nav-links">
       <a href="#live">Live</a>
+      <a href="#lab">Lab</a>
       <a href="#next">Next</a>
       <a href="#agents">Agents</a>
       <a href="#validation">Validation</a>
@@ -61,7 +62,7 @@
     </div>
       <div class="notice">
       <span class="k">Today · 2026-12-08</span>
-      <p>Submitted <b>testrun_1</b> (ref <b>59548759</b>) - our balanced Dragapult. <b>4 slots in reserve.</b> Score appears after rated games.</p>
+      <p>Submitted <b>5 today</b>: testrun_1, testrun_7, testrun_5, testrun_3, testrun_6. <b>0 slots left.</b> Scores settling.</p>
     </div>
 </section>
 
@@ -76,13 +77,38 @@
     <div id="live-grid" class="grid cols-3"></div>
   </section>
 
+  <section id="lab" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Strategy lab</div>
+        <h2 class="h2">What each variant trades</h2>
+      </div>
+      <p class="section-note">Validation vs the official Dragapult (y), our v4 (x), and the meta field (bubble/bar). Higher is better.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="card lab-scatter">
+        <div class="kicker">Mirror vs field</div>
+        <div id="strat-scatter"></div>
+        <p class="chart-note">y = vs official · x = vs v4 · bubble = meta delta (navy positive, red negative)</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Meta delta</div>
+        <div id="strat-bars"></div>
+      </div>
+      <div class="card">
+        <div class="kicker">testrun_1 ladder</div>
+        <div id="strat-line"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="next" class="wrap section">
     <div class="section-head">
       <div>
         <div class="kicker">Today · 2026-12-08</div>
         <h2 class="h2">What we uploaded</h2>
       </div>
-      <p class="section-note">One submission used (ref 59548759). Four slots in reserve. Projection is from validation, not the ladder.</p>
+      <p class="section-note">Five submissions used today. 0 slots in reserve. Scores settling; the ladder is the judge.</p>
     </div>
     <div class="next-grid">
       <div class="card projection">
@@ -92,7 +118,7 @@
         <div class="big" id="next-rank">460–620</div>
         <div class="range"><span id="next-range-fill"></span></div>
         <p>Current <b id="next-current">505.8</b> · target <b id="next-target">669.5</b>. Estimate only; the ladder is the judge.</p>
-        <p class="rec" id="next-rec">Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick but loses the mirror; use it as a 4th/5th slot. Skip testrun_4.</p>
+        <p class="rec" id="next-rec">Five submissions used today: testrun_1 (521.9), testrun_6, testrun_3, testrun_5, testrun_7. 0 slots left. testrun_7 is the best validation; all scores are settling.</p>
         <p class="tune" id="next-tune">Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline.</p>
       </div>
       <div class="card">

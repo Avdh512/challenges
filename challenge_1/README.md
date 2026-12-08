@@ -89,7 +89,7 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
-| [testrun_7](agents/testrun_7_2026-12-08_1349/main.py) | Dragapult ex | — | balanced + 9 fixes; **0.542 vs official**, Crustle +15% |
+| [testrun_7](agents/testrun_7_2026-12-08_1349/main.py) | Dragapult ex | 59555523 | balanced + 9 fixes; **0.542 vs official**, Crustle +15% |
 | [team_1 (Dragapult v1)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
 | [v4m](agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
 | [v4](agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |

@@ -26,6 +26,10 @@ DATA_JS = os.path.join(ROOT, "docs", "data", "status.js")
 
 REF_TO_ID = {
     "59548759": "testrun_1",
+    "59555491": "testrun_6",
+    "59555502": "testrun_3",
+    "59555510": "testrun_5",
+    "59555523": "testrun_7",
     "59497201": "dp",
     "59497196": "iono",
     "59497187": "luc",

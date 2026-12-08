@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 13:54 UTC",
+  "updated": "2026-12-08 15:58 UTC",
   "best": 569.4,
   "teams": 988,
   "rank": 583,
@@ -13,7 +13,7 @@
       "short": "testrun_1",
       "official": false,
       "ref": "59548759",
-      "score": 489.2,
+      "score": 496.4,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -21,7 +21,8 @@
       "vsv4": null,
       "history": [
         600.0,
-        489.2
+        489.2,
+        496.4
       ],
       "note": "Our Batch 1+2 variant. Submitted 2026-12-08 (ref 59548759).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_1_2026-12-07_1636/main.py",
@@ -121,7 +122,7 @@
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 502.7,
+      "score": 509.9,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -157,7 +158,8 @@
         499.4,
         509.5,
         500.3,
-        502.7
+        502.7,
+        509.9
       ],
       "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/dp/main.py",
@@ -392,17 +394,17 @@
     }
   ],
   "leaderboard": {
-    "score": 502.7,
-    "rank": 677,
+    "score": 509.9,
+    "rank": 668,
     "teams": 995
   },
   "target": {
-    "score": 502.7,
+    "score": 509.9,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": -3.1,
+  "gap": 4.1,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

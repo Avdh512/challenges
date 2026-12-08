@@ -77,6 +77,16 @@ The **659.3** leaderboard score is the official Iono sample, **not our code**. T
 without asking first. The samples are now kept under `benchmarks/official/` as the **target to beat**;
 our own code is v4/v4m (~405).
 
+## 2026-12-08 — first submission of our own variant
+
+| Ref | Agent | Change | Status |
+|---|---|---|---|
+| **59548759** | `testrun_1` | Official Dragapult + Batch 1+2 (Fez/Dreepy priority, Dragapult energy, deck guard, item lock) | **PENDING** |
+
+- **One submission used; 4 slots in reserve.**
+- Chosen over testrun_5 / testrun_3 / testrun_6 by validation: **vs official 0.525, vs v4 0.750, meta -0.010**.
+- Weight tuning (60 / 300 / 500 games) was noise-limited; no tuned winner. Structural fixes beat weight nudges.
+
 ## Template for future entries
 
 | Date | Submission | Change | Local gate | Settled | Decision |

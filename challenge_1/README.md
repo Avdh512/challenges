@@ -100,7 +100,9 @@ Fez/Dreepy priority, energy on Dragapult, deck-out guard, and Budew item-lock ha
 clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
 [exact diff](reports/dp_v1.diff). Next step: Kaggle validation.
 
-## 🌅 Tomorrow — 00:00 UTC
+## 🌅 2026-12-08 — submitted
+
+**Submitted `testrun_1` (ref 59548759). 4 slots in reserve.** The candidate list below remains the backup pool.
 
 Five submission slots, six candidates. **Projected score: 500–640 · projected rank: 460–620**  
 *Estimate from validation. The ladder is the judge.*

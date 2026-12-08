@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-08 04:35 UTC",
-  "best": 571.2,
+  "updated": "2026-12-08 13:45 UTC",
+  "best": 564.9,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -8,12 +8,31 @@ window.PTCG_DATA = {
   "crashes": 0,
   "submissions": [
     {
+      "id": "testrun_1",
+      "name": "testrun_1 (balanced)",
+      "short": "testrun_1",
+      "official": false,
+      "ref": "59548759",
+      "score": 600.0,
+      "state": "seed",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "Our Batch 1+2 variant. Submitted 2026-12-08 (ref 59548759).",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_1_2026-12-07_1636/main.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/testrun-1-2026-12-07-1636"
+    },
+    {
       "id": "iono",
       "name": "Iono's Bellibolt",
       "short": "Iono",
       "official": true,
       "ref": "59497196",
-      "score": 571.2,
+      "score": 564.9,
       "state": "live",
       "composite": 0.71,
       "meta": 0.88,
@@ -50,8 +69,7 @@ window.PTCG_DATA = {
         590.6,
         600.8,
         610.5,
-        617.3,
-        571.2
+        564.9
       ],
       "note": "Official sample benchmark. Best meta-field win rate. Weak to the official mirror agents.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/iono/main.py",
@@ -101,7 +119,7 @@ window.PTCG_DATA = {
       "short": "Dragapult",
       "official": true,
       "ref": "59497201",
-      "score": 513.2,
+      "score": 502.7,
       "state": "live",
       "composite": 0.735,
       "meta": 0.847,
@@ -137,7 +155,7 @@ window.PTCG_DATA = {
         499.4,
         509.5,
         500.3,
-        513.2
+        502.7
       ],
       "note": "Official sample benchmark. Best composite. Handles Crustle immunity and multi-prize Phantom Dive.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/benchmarks/official/dp/main.py",
@@ -372,19 +390,19 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 571.2,
-    "rank": 616,
-    "teams": 990
+    "score": 564.9,
+    "rank": 630,
+    "teams": 995
   },
   "target": {
-    "score": 571.2,
+    "score": 564.9,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 505.8,
-  "gap": 65.4,
+  "gap": 59.1,
   "next": {
-    "when": "2026-12-08 00:00 UTC",
+    "when": "2026-12-08",
     "slots": 5,
     "target": 637.2,
     "current": 505.8,
@@ -456,7 +474,14 @@ window.PTCG_DATA = {
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650"
       }
     ],
-    "recommendation": "Submit testrun_1 first. testrun_5 and testrun_3 are backups. testrun_6 is the meta pick (best meta delta, +3.3% vs Crustle and Lucario) but loses the mirror (0.450 vs official) — use it as a 4th/5th slot. Skip testrun_4.",
-    "tuning_note": "Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline."
+    "recommendation": "Submitted testrun_1 (ref 59548759). testrun_5 and testrun_3 are backups for the remaining 4 slots. testrun_6 is the meta pick; skip testrun_4.",
+    "tuning_note": "Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline.",
+    "submitted": {
+      "ref": "59548759",
+      "agent": "testrun_1",
+      "date": "2026-12-08",
+      "slots_left": 4,
+      "status": "pending"
+    }
   }
 };

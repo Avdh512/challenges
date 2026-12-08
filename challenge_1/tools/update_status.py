@@ -25,6 +25,7 @@ DATA_JSON = os.path.join(ROOT, "docs", "data", "status.json")
 DATA_JS = os.path.join(ROOT, "docs", "data", "status.js")
 
 REF_TO_ID = {
+    "59548759": "testrun_1",
     "59497201": "dp",
     "59497196": "iono",
     "59497187": "luc",
@@ -122,7 +123,7 @@ def main():
         print("leaderboard:", lb)
 
     official = [s for s in data.get("submissions", []) if s.get("official") and s.get("state") == "live"]
-    custom = [s for s in data.get("submissions", []) if not s.get("official") and s.get("state") != "retired"]
+    custom = [s for s in data.get("submissions", []) if not s.get("official") and s.get("state") == "live"]
     our_best = max((float(s.get("score", 0)) for s in custom), default=float(data.get("ourBest", 0)))
     target_score = (data.get("leaderboard") or {}).get("score")
     if target_score is None:

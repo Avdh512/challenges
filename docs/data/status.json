@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08 16:29 UTC",
-  "best": 717.2,
+  "updated": "2026-12-08 16:34 UTC",
+  "best": 674.4,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -54,7 +54,7 @@
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 597.3,
+      "score": 522.5,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -64,7 +64,8 @@
         600.0,
         506.3,
         487.3,
-        597.3
+        597.3,
+        522.5
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",
@@ -96,7 +97,7 @@
       "short": "testrun_7",
       "official": false,
       "ref": "59555523",
-      "score": 717.2,
+      "score": 674.4,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -104,7 +105,8 @@
       "vsv4": null,
       "history": [
         600.0,
-        717.2
+        717.2,
+        674.4
       ],
       "note": "Balanced + 9 fixes. Best validation: 0.542 vs official, Crustle +15%. Submitted 2026-12-08 (ref 59555523).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_7_2026-12-08_1349/main.py",
@@ -495,8 +497,8 @@
     }
   ],
   "leaderboard": {
-    "score": 717.2,
-    "rank": 483,
+    "score": 674.4,
+    "rank": 508,
     "teams": 995
   },
   "target": {
@@ -504,8 +506,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 717.2,
-  "gap": -147.8,
+  "ourBest": 674.4,
+  "gap": -105.0,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

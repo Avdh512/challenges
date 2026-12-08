@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08 16:20 UTC",
-  "best": 569.4,
+  "updated": "2026-12-08 16:28 UTC",
+  "best": 717.2,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -54,14 +54,15 @@
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 600.0,
-      "state": "seed",
+      "score": 506.3,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        506.3
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",
@@ -73,14 +74,15 @@
       "short": "testrun_5",
       "official": false,
       "ref": "59555510",
-      "score": 600.0,
-      "state": "seed",
+      "score": 417.2,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        417.2
       ],
       "note": "Prize race. Strong vs v4 (0.775). Submitted 2026-12-08 (ref 59555510).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_5_2026-12-07_1636/main.py",
@@ -92,14 +94,15 @@
       "short": "testrun_7",
       "official": false,
       "ref": "59555523",
-      "score": 600.0,
-      "state": "seed",
+      "score": 717.2,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        717.2
       ],
       "note": "Balanced + 9 fixes. Best validation: 0.542 vs official, Crustle +15%. Submitted 2026-12-08 (ref 59555523).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_7_2026-12-08_1349/main.py",
@@ -469,20 +472,38 @@
         "Kaggle validation",
         "5 submissions"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Ship day: five submissions and the Strategy Lab",
+      "points": [
+        "Submitted <b>testrun_1</b> (ref 59548759) — balanced Dragapult; peak <b>521.9</b>.",
+        "Used the remaining four slots: <b>testrun_7, testrun_5, testrun_3, testrun_6</b> (refs 59555523 / 59555510 / 59555502 / 59555491).",
+        "Best validation: <b>testrun_7</b> — 0.542 vs official, 0.688 vs v4, <b>Crustle +15%</b>.",
+        "Weight search: 60-game tuning overfit; 300/500-game confirmation tied — <b>no tuned winner</b>.",
+        "ES/CEM tuners: 1,120 candidates; best 100-game holdout <b>CEM #3 = 0.608</b>.",
+        "Added the <b>Strategy Lab</b> plots and the live updater for all five submissions."
+      ],
+      "tags": [
+        "5 submissions",
+        "testrun_7",
+        "ES/CEM",
+        "Strategy Lab"
+      ]
     }
   ],
   "leaderboard": {
-    "score": 600.0,
-    "rank": 584,
+    "score": 717.2,
+    "rank": 483,
     "teams": 995
   },
   "target": {
-    "score": 600.0,
+    "score": 717.2,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 513.2,
-  "gap": 86.8,
+  "ourBest": 717.2,
+  "gap": 0.0,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

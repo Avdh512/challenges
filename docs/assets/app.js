@@ -133,7 +133,9 @@
 
   function render(D) {
     // live board (exclude retired)
-    const live = D.submissions.filter(a => a.state !== "retired");
+    const live = D.submissions
+      .filter(a => a.state !== "retired")
+      .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
     $("#live-grid").innerHTML = live.map(a => `
       <article class="card agent-card reveal">
         <div class="agent-head">

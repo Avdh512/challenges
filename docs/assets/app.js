@@ -71,7 +71,8 @@
       const col = meta >= 0 ? "#1e4b73" : "#c8371c";
       const cx = X(r.vs_v4), cy = Y(r.vs_official);
       s += `<circle class="pt" cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" opacity=".85"/>`;
-      s += `<text x="${cx + rad + 4}" y="${cy + 3}" class="lbl">${esc(r.name.split("_2026")[0])}</text>`;
+      const short = r.name.split("_2026")[0].replace("testrun_", "t");
+      s += `<text x="${cx + rad + 4}" y="${cy + 3}" class="lbl">${esc(short)}</text>`;
     }
     s += `</svg>`;
     el.innerHTML = s;
@@ -81,7 +82,7 @@
     const el = $("#strat-bars");
     if (!el) return;
     const W = 420, H = 300, m = { l: 78, r: 18, t: 10, b: 26 };
-    const max = Math.max(0.02, ...runs.map(r => Math.abs(r.meta_delta || 0)));
+    const max = Math.max(0.06, ...runs.map(r => Math.abs(r.meta_delta || 0)));
     const mid = m.l + (W - m.l - m.r) / 2;
     const scale = (W - m.l - m.r) / 2 / max;
     const rowH = (H - m.t - m.b) / Math.max(1, runs.length);

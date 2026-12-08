@@ -54,7 +54,7 @@
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 506.3,
+      "score": 487.3,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -62,7 +62,8 @@
       "vsv4": null,
       "history": [
         600.0,
-        506.3
+        506.3,
+        487.3
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",
@@ -479,7 +480,7 @@
       "points": [
         "Submitted <b>testrun_1</b> (ref 59548759) — balanced Dragapult; peak <b>521.9</b>.",
         "Used the remaining four slots: <b>testrun_7, testrun_5, testrun_3, testrun_6</b> (refs 59555523 / 59555510 / 59555502 / 59555491).",
-        "Best validation: <b>testrun_7</b> — 0.542 vs official, 0.688 vs v4, <b>Crustle +15%</b>.",
+        "Best validation and best ladder: <b>testrun_7</b> — 0.542 vs official, Crustle +15%; ladder <b>717.2</b> (early, rank 483).",
         "Weight search: 60-game tuning overfit; 300/500-game confirmation tied — <b>no tuned winner</b>.",
         "ES/CEM tuners: 1,120 candidates; best 100-game holdout <b>CEM #3 = 0.608</b>.",
         "Added the <b>Strategy Lab</b> plots and the live updater for all five submissions."
@@ -498,12 +499,12 @@
     "teams": 995
   },
   "target": {
-    "score": 717.2,
+    "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
   "ourBest": 717.2,
-  "gap": 0.0,
+  "gap": -147.8,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

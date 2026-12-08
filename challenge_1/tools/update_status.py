@@ -129,11 +129,14 @@ def main():
     official = [s for s in data.get("submissions", []) if s.get("official") and s.get("state") == "live"]
     custom = [s for s in data.get("submissions", []) if not s.get("official") and s.get("state") == "live"]
     our_best = max((float(s.get("score", 0)) for s in custom), default=float(data.get("ourBest", 0)))
-    target_score = (data.get("leaderboard") or {}).get("score")
-    if target_score is None:
-        target_score = max((float(s.get("score", 0)) for s in official), default=float((data.get("target") or {}).get("score", 600)))
+    official_scores = [float(s.get("score", 0)) for s in official]
+    if official_scores:
+        target_score = max(official_scores)
+        best_official = max(official, key=lambda s: float(s.get("score", 0)))
+    else:
+        target_score = float((data.get("leaderboard") or {}).get("score", (data.get("target") or {}).get("score", 600)))
+        best_official = None
     target_score = float(target_score)
-    best_official = max(official, key=lambda s: float(s.get("score", 0))) if official else None
     target = {
         "score": target_score,
         "agent": best_official.get("name") if best_official else (data.get("target") or {}).get("agent", "Official sample"),

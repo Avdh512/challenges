@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 16:28 UTC",
+  "updated": "2026-12-08 16:29 UTC",
   "best": 717.2,
   "teams": 988,
   "rank": 583,
@@ -54,7 +54,7 @@
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 487.3,
+      "score": 597.3,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -63,7 +63,8 @@
       "history": [
         600.0,
         506.3,
-        487.3
+        487.3,
+        597.3
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",

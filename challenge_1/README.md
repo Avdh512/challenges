@@ -90,6 +90,7 @@ They are **not our code**. We keep them as benchmarks.
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
 | [testrun_7](agents/testrun_7_2026-12-08_1349/main.py) | Dragapult ex | 59555523 | balanced + 9 fixes; **0.542 vs official**, Crustle +15% |
+| [testrun_9](agents/testrun_9_2026-12-08_1641/main.py) | Dragapult ex | — | defensive + 9 fixes; **meta +2.0%**, Crustle +5% |
 | [team_1 (Dragapult v1)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
 | [v4m](agents/v4m/main.py) | Mega Lucario ex | 59497179 | previous-day anchor variant |
 | [v4](agents/v4/main.py) | Mega Lucario ex | 59423603 | best settled **405.1** |
@@ -101,9 +102,11 @@ Fez/Dreepy priority, energy on Dragapult, deck-out guard, and Budew item-lock ha
 clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
 [exact diff](reports/dp_v1.diff). Next step: Kaggle validation.
 
-## 🌅 2026-12-08 — submitted
+## 🌅 2026-12-08 — five submitted
 
-**Submitted `testrun_1` (ref 59548759). 4 slots in reserve.** The candidate list below remains the backup pool.
+**Submitted 5 today:** testrun_1, testrun_6, testrun_3, testrun_5, testrun_7. **0 slots left.**
+Best ladder: **testrun_3 = 619.7**. Built **testrun_9** (defensive + 9 fixes) for tomorrow:
+**meta +2.0%**, Crustle +5%.
 
 Five submission slots, six candidates. **Projected score: 500–640 · projected rank: 460–620**  
 *Estimate from validation. The ladder is the judge.*
@@ -117,6 +120,7 @@ Five submission slots, six candidates. **Projected score: 500–640 · projected
 | `testrun_5_2026-12-07_1636` | Prize race | 0.508 | 0.775 | -0.033 | [notebook](https://www.kaggle.com/code/demonislive/testrun-5-2026-12-07-1636) |
 | `testrun_6_2026-12-07_1650` | Engineered v2 (9 fixes) | 0.450 | 0.625 | **+0.010** | [notebook](https://www.kaggle.com/code/demonislive/testrun-6-2026-12-07-1650) |
 | `testrun_7_2026-12-08_1349` | Balanced + 9 fixes | **0.542** | 0.688 | **+0.003** | [notebook](https://www.kaggle.com/code/demonislive/testrun-7-2026-12-08-1349) |
+| `testrun_9_2026-12-08_1641` | Defensive + 9 fixes | 0.450 | 0.675 | **+0.020** | [notebook](https://www.kaggle.com/code/demonislive/testrun-9-2026-12-08-1641) |
 
 **2026-12-08:** submitted `testrun_1` (ref **59548759**, **489.2** early).  
 **`testrun_7` is the best our-code candidate:** 0.542 vs official, 0.688 vs v4, meta +0.003, Crustle +15%.

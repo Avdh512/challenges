@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-08 16:34 UTC",
-  "best": 674.4,
+  "updated": "2026-12-08 16:46 UTC",
+  "best": 660.2,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -54,7 +54,7 @@ window.PTCG_DATA = {
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 522.5,
+      "score": 660.2,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -65,7 +65,7 @@ window.PTCG_DATA = {
         506.3,
         487.3,
         597.3,
-        522.5
+        660.2
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",
@@ -97,7 +97,7 @@ window.PTCG_DATA = {
       "short": "testrun_7",
       "official": false,
       "ref": "59555523",
-      "score": 674.4,
+      "score": 528.6,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -106,7 +106,7 @@ window.PTCG_DATA = {
       "history": [
         600.0,
         717.2,
-        674.4
+        528.6
       ],
       "note": "Balanced + 9 fixes. Best validation: 0.542 vs official, Crustle +15%. Submitted 2026-12-08 (ref 59555523).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_7_2026-12-08_1349/main.py",
@@ -486,7 +486,8 @@ window.PTCG_DATA = {
         "Best validation and best ladder: <b>testrun_7</b> — 0.542 vs official, Crustle +15%; ladder <b>717.2</b> (early, rank 483).",
         "Weight search: 60-game tuning overfit; 300/500-game confirmation tied — <b>no tuned winner</b>.",
         "ES/CEM tuners: 1,120 candidates; best 100-game holdout <b>CEM #3 = 0.608</b>.",
-        "Added the <b>Strategy Lab</b> plots and the live updater for all five submissions."
+        "Added the <b>Strategy Lab</b> plots and the live updater for all five submissions.",
+        "Built <b>testrun_9</b> (defensive + 9 fixes): meta <b>+2.0%</b>, Crustle +5%, mirror 0.450 — tomorrow's field pick."
       ],
       "tags": [
         "5 submissions",
@@ -497,8 +498,8 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 674.4,
-    "rank": 508,
+    "score": 660.2,
+    "rank": 526,
     "teams": 995
   },
   "target": {
@@ -506,8 +507,8 @@ window.PTCG_DATA = {
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 674.4,
-  "gap": -105.0,
+  "ourBest": 660.2,
+  "gap": -90.8,
   "next": {
     "when": "2026-12-08",
     "slots": 5,
@@ -589,9 +590,19 @@ window.PTCG_DATA = {
         "vs_v4": 0.688,
         "meta_delta": 0.003,
         "kaggle": "https://www.kaggle.com/code/demonislive/testrun-7-2026-12-08-1349"
+      },
+      {
+        "name": "testrun_9_2026-12-08_1641",
+        "profile": "Defensive + 9 fixes",
+        "note": "testrun_3 profile + engineering fixes; meta +2.0%, Crustle +5%.",
+        "status": "done",
+        "vs_official": 0.45,
+        "vs_v4": 0.675,
+        "meta_delta": 0.02,
+        "kaggle": "https://www.kaggle.com/code/demonislive/testrun-9-2026-12-08-1641"
       }
     ],
-    "recommendation": "Five submissions used today: testrun_1 (521.9), testrun_6, testrun_3, testrun_5, testrun_7. 0 slots left. testrun_7 is the best validation; all scores are settling.",
+    "recommendation": "Tomorrow: keep testrun_3 (619.7) active. Submit testrun_9 (meta +2.0%, Crustle +5%), v2 CEM #5 (holdout 0.686), testrun_7 reroll, and a testrun_3 reroll. 5 slots.",
     "tuning_note": "Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline.",
     "submitted": {
       "date": "2026-12-08",

@@ -1,0 +1,15 @@
+{
+ "id": "demonislive/gga-v2-greedy",
+ "title": "GGA v2 greedy",
+ "code_file": "gga-v2-greedy.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}

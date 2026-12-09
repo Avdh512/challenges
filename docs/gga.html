@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge 2 — Generalist Gaming Agent</title>
+<meta name="description" content="One agent, unfamiliar browser games, pixels only. The GGA entry for the Kaggle Generalist Gaming Agent benchmark: sample baseline, greedy scheduler, the plan and the score.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./">
+      <span class="mark">A</span>
+      <span>Challenges <small>/ CHALLENGE 2</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#live">Live</a>
+      <a href="#lab">Lab</a>
+      <a href="#games">Games</a>
+      <a href="#plan">Plan</a>
+      <a href="#log">Log</a>
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="cta" href="https://www.kaggle.com/competitions/generalist-gaming-agent" target="_blank" rel="noopener">Kaggle ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow"><span class="dot"></span><span>Challenge 2 · Kaggle research · active</span><span class="fill"></span><span class="code">FIG. 02 / E-2</span></div>
+    <h1 class="display">Playing games <em>it has never seen.</em></h1>
+    <p class="lede">
+      One file, one agent, pixels only. The benchmark hands over a JPEG frame, a written brief and a
+      universal mouse-and-keyboard tool list — then starts the clock. No game API. No internet.
+      <strong>The sample is the floor; a greedy scheduler is the first step up.</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#live">See the scoreboard
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="#plan">Read the plan</a>
+      <a class="btn" href="https://github.com/Avdh512/challenges/tree/main/challenge_2" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </div>
+
+    <div class="status-strip">
+      <div class="item"><span class="k">Public score</span><span class="v lime" id="stat-public">pending</span></div>
+      <div class="item"><span class="k">Teams</span><span class="v cyan">2,130</span></div>
+      <div class="item"><span class="k">Best public agent</span><span class="v">~0.47</span></div>
+      <div class="item"><span class="k">Submissions today</span><span class="v" id="stat-subs">2 / 5</span></div>
+      <div class="item"><span class="k">Deadline</span><span class="v">2027-03-01</span></div>
+    </div>
+    <p class="status-foot">GPU not required · decisions under 10 ms · 200 ms action grid · one agent plays every game.</p>
+
+    <div class="notice">
+      <span class="k">Disclosure</span>
+      <p><b>The submitted run is the organisers' sample</b>, kept verbatim as the floor. Our own code starts at
+      <b>v2 greedy</b>, an ε-greedy scheduler scored by frame change. Only approved submissions are spent:
+      <b>one sample baseline</b> today, then one greedy run.</p>
+    </div>
+  </section>
+
+  <section id="live" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Live board</div>
+        <h2 class="h2">Sample floor vs our code</h2>
+      </div>
+      <p class="section-note">Public leaderboard, highest first. The sample is the target we start from; v1 and v2 are ours. Scores settle after the gateway rerun.</p>
+    </div>
+    <div class="card">
+      <div class="run-table-wrap">
+        <table class="run-table">
+          <thead><tr><th>Entry</th><th>Policy</th><th>Status</th><th>Public</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>v2 greedy</b> <span class="tag lime">ours</span></td>
+              <td>ε-greedy over frame delta</td>
+              <td>running</td>
+              <td class="num">—</td>
+              <td>Exploits the macro action that moved the screen most; explores one turn in five.</td>
+            </tr>
+            <tr>
+              <td><b>v1 generalist</b> <span class="tag cyan">ours</span></td>
+              <td>control inference + rotation</td>
+              <td>held</td>
+              <td class="num">—</td>
+              <td>Keyboard/mouse profile from the brief, directions rotate, fire held in mouse games.</td>
+            </tr>
+            <tr>
+              <td><b>sample baseline</b> <span class="tag amber">official</span></td>
+              <td>Space · Enter · click · hold Right</td>
+              <td>scored</td>
+              <td class="num" id="baseline-score">pending</td>
+              <td>Reference sample shipped with the competition. The floor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">Mean of per-game normalised scores, 0–1. Unrun games count as zero, exactly as on the leaderboard.</p>
+    </div>
+  </section>
+
+  <section id="lab" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Strategy lab</div>
+        <h2 class="h2">What each variant trades</h2>
+      </div>
+      <p class="section-note">One change at a time. The sample is correctness; v1 is a control prior; v2 turns the frame into a reward signal.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="top"><span class="tag amber">00</span><span class="tag">floor</span></div>
+        <h3>Sample</h3>
+        <p>Three inputs open the game, then <b>ArrowRight</b> is held forever. Cheap, valid, and blind to the brief. It never aims, fires or restarts.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag cyan">01</span><span class="tag">prior</span></div>
+        <h3>v1 Generalist</h3>
+        <p>Reads controls and description once per game. Mouse games get a held left button and a swept aim. Directions rotate every 2.4 s. Frozen frames replay the opener.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag lime">02</span><span class="tag">greedy</span></div>
+        <h3>v2 Greedy</h3>
+        <p>Treats the next frame's change as immediate reward. An ε-greedy bandit over seven macros keeps the action that moves the screen and drops the one that does not.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">The public split</div>
+        <h2 class="h2">Four known games, one unseen test</h2>
+      </div>
+      <p class="section-note">Published briefs and references. These are the regression set — the private split is the competition.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="top"><span class="tag lime">Action</span><span class="tag">ref 5,760</span></div>
+        <h3>Asteroid Capitalist</h3>
+        <p>Fly, aim with the mouse, hold fire. Score is dollars from kills. The sample never fires; the greedy agent learns that the button changes the frame.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag cyan">Adventure</span><span class="tag">ref 902</span></div>
+        <h3>Blarglike</h3>
+        <p>Turn-based dungeon. Every press is one grid step and every step costs battery. A held key is a mistake here; fresh key-downs are the only way to move.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag violet">Strategy</span><span class="tag">ref 600</span></div>
+        <h3>Cavebots</h3>
+        <p>Dig, build, defend. Score is seconds survived. Click-heavy, modal, and the hardest game for a control prior without a map.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag amber">Racing</span><span class="tag">ref 781</span></div>
+        <h3>Off Line</h3>
+        <p>Stay on the green line. Space starts and restarts; arrows steer. Acceleration is the difference between a run and a stall.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag">Metric</span><span class="tag">0–1</span></div>
+        <h3>How it is scored</h3>
+        <p><code>(raw − floor) / (reference − floor)</code>, clamped. The idle agent sets the floor, so doing nothing earns zero. The mean over games is the leaderboard.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag">Budget</span><span class="tag">5 / day</span></div>
+        <h3>The rule we keep</h3>
+        <p>One approved submission at a time. Kernel-only, two scored, 540 minutes of runtime. The log records every spend.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">The plan</div>
+        <h2 class="h2">How this entry works</h2>
+      </div>
+      <p class="section-note">Diagnose, validate, ship, settle, iterate. One change at a time.</p>
+    </div>
+    <div class="phases">
+      <div class="card"><div class="top"><span class="tag lime">01</span></div><h3>Read the harness</h3><p>Contract, timing grid, tool schemas, the real scoring code.</p></div>
+      <div class="card"><div class="top"><span class="tag cyan">02</span></div><h3>Keep the sample</h3><p>Run the official agent verbatim. It is the floor and the correctness proof.</p></div>
+      <div class="card"><div class="top"><span class="tag violet">03</span></div><h3>Add a prior</h3><p>Control profile, rotation, fire, freeze recovery: v1.</p></div>
+      <div class="card"><div class="top"><span class="tag amber">04</span></div><h3>Make it greedy</h3><p>Frame change as immediate reward; ε-greedy over macros: v2.</p></div>
+      <div class="card"><div class="top"><span class="tag">05</span></div><h3>Measure, then model</h3><p>Score v2, find where the prior is blind, then spend the model budget there.</p></div>
+    </div>
+  </section>
+
+  <section id="log" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Day-wise log</div>
+        <h2 class="h2">Field notes</h2>
+      </div>
+      <p class="section-note">Short entries. What changed, what broke, what we learned.</p>
+    </div>
+    <div class="timeline">
+      <div class="card" style="margin:0 0 12px 26px">
+        <div class="top"><span class="tag lime">2026-12-09</span><span class="tag">submission 59585614</span></div>
+        <h3>Baseline in flight</h3>
+        <p>The organisers' sample was packaged as a kernel and submitted once. The gateway rerun writes the real per-game rows; the notebook's own run only writes the placeholder parquet that makes the version submittable.</p>
+      </div>
+      <div class="card" style="margin:0 0 12px 26px">
+        <div class="top"><span class="tag cyan">2026-12-09</span><span class="tag">v2 greedy</span></div>
+        <h3>Frame change as reward</h3>
+        <p>v2 replaces the fixed key with an ε-greedy bandit over movement, fire, Space and a centre click. The reward is the mean absolute difference of a 32×24 grayscale thumbnail. Frozen frames still replay the opener.</p>
+      </div>
+      <div class="card" style="margin:0 0 12px 26px">
+        <div class="top"><span class="tag amber">2026-12-09</span><span class="tag">guardrail</span></div>
+        <h3>One submission per approval</h3>
+        <p>The daily budget is five. The entry rule is simple: no submission without an explicit go-ahead, and every spend gets a dated line in the experiment log.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Read more</div>
+        <h2 class="h2">The full write-up</h2>
+      </div>
+    </div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_2/THESIS.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag lime">Thesis</span></div>
+        <h3>The thesis →</h3>
+        <p>The benchmark, the contract, the greedy argument, the measurement protocol and the limits.</p>
+      </a>
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_2/PLAN.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag cyan">Plan</span></div>
+        <h3>Plan &amp; constraints →</h3>
+        <p>Rules, scoring, submission mechanics, the phases and the decision log.</p>
+      </a>
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_2/docs/experiment-log.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag amber">Log</span></div>
+        <h3>Experiment log →</h3>
+        <p>Every submission, the change it tested, and its settled score.</p>
+      </a>
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v2_greedy/agent.py" target="_blank" rel="noopener">
+        <div class="top"><span class="tag violet">Source</span></div>
+        <h3>v2 greedy →</h3>
+        <p>The submitted policy, one file, comments explaining every block.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="mono">© 2026 Avdh · challenge 02</span>
+    <span>
+      <a href="./">Index</a> ·
+      <a href="https://github.com/Avdh512/challenges" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.kaggle.com/competitions/generalist-gaming-agent" target="_blank" rel="noopener">Kaggle</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 1400);
+</script>
+</body>
+</html>

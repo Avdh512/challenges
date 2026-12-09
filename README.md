@@ -29,13 +29,14 @@ A working index of problems I have taken on. Every entry ships the agent, the ex
 <a href="https://avdh-challenges.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/challenges/"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/challenges"><b>Source</b></a> &nbsp;·&nbsp;
-<a href="challenge_1"><b>PTCG entry</b></a>
+<a href="challenge_1"><b>PTCG entry</b></a> &nbsp;·&nbsp;
+<a href="challenge_2"><b>GGA entry</b></a>
 
 <br><br>
 
 ![License](https://img.shields.io/badge/license-MIT-1e4b73?style=for-the-badge)
-![Challenges](https://img.shields.io/badge/challenges-1-c8371c?style=for-the-badge)
-![Agents](https://img.shields.io/badge/agents-6-141414?style=for-the-badge)
+![Challenges](https://img.shields.io/badge/challenges-2-c8371c?style=for-the-badge)
+![Agents](https://img.shields.io/badge/agents-9-141414?style=for-the-badge)
 ![Validation](https://img.shields.io/badge/validation_games-1600-1e4b73?style=for-the-badge)
 ![Last commit](https://img.shields.io/github/last-commit/Avdh512/challenges?style=for-the-badge&color=c8371c)
 
@@ -63,6 +64,8 @@ Each entry keeps the same shape:
 - **the tools** needed to reproduce it.
 
 The first entry is the **Kaggle PTCG AI Battle Challenge**: five agents on a live Elo ladder.
+The second is the **Kaggle Generalist Gaming Agent**: one agent, unfamiliar browser games,
+a sample floor and a greedy scheduler built from frame change.
 
 ## ⚠️ Correction (2026-12-07)
 
@@ -81,10 +84,13 @@ sample agents without asking first — that was the mistake. The official sample
 | # | Challenge | Type | Status | Entry |
 |:---:|---|---|---|---|
 | **Challenge 1** | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenge_1](challenge_1) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
+| **Challenge 2** | **Generalist Gaming Agent** | Kaggle research | 🟢 Live — sample floor, greedy run | [challenge_2](challenge_2) · [showcase](https://avdh-challenges.surge.sh/gga.html) |
+| 03 | Security notes | CTF | ⚪ Queued | — |
 
 > **2026-12-08:** submitted **5 today** — testrun_1, testrun_6, testrun_3, testrun_5, testrun_7. **0 slots left.** Best ladder: **testrun_3 = 619.7**. **testrun_9** (defensive + fixes) ready for tomorrow: meta +2.0%.
-| 02 | Next build | Hackathon | ⚪ Queued | — |
-| 03 | Security notes | CTF | ⚪ Queued | — |
+>
+> **2026-12-09:** Challenge 2 opens. **Sample baseline** submitted (ref 59585614), then **v2 greedy**
+> (ref 59585986). One approved submission at a time; scores settling.
 
 ## ✨ Features
 
@@ -101,6 +107,7 @@ sample agents without asking first — that was the mistake. The official sample
 |---|---|
 | Production (Surge) | <https://avdh-challenges.surge.sh> |
 | PTCG showcase | <https://avdh-challenges.surge.sh/ptcg.html> |
+| GGA showcase | <https://avdh-challenges.surge.sh/gga.html> |
 | GitHub Pages mirror | <https://avdh512.github.io/challenges/> |
 
 Deploy the static site:
@@ -123,7 +130,17 @@ challenges/
   docs/                     # static showcase site
     index.html              # challenge index
     ptcg.html               # PTCG live board
+    gga.html                # GGA live board (challenge 2)
     assets/                 # styles, interactions, demo shots
+  challenge_2/              # Generalist Gaming Agent (GGA)
+    THESIS.md               # the write-up: benchmark, method, limits
+    PLAN.md                 # rules, scoring, submission mechanics
+    agents/sample_baseline/ # organisers' sample, verbatim (the floor)
+    agents/v1_generalist/   # control inference + rotation (held)
+    agents/v2_greedy/       # epsilon-greedy over frame change (submitted)
+    tools/make_kernel.py    # agent -> submittable Kaggle kernel
+    tools/smoke_test.py     # harness-stubbed correctness gate
+    notebooks/              # the exact kernel versions pushed
 ```
 
 ## 🚫 What is not in this repo

@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 13:13 UTC",
-  "best": 742.3,
+  "updated": "2026-12-09 13:20 UTC",
+  "best": 833.6,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -359,7 +359,7 @@ window.PTCG_DATA = {
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 528.2,
+      "score": 505.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -370,7 +370,7 @@ window.PTCG_DATA = {
         537.2,
         426.8,
         506.7,
-        528.2
+        505.7
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -382,7 +382,7 @@ window.PTCG_DATA = {
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 742.3,
+      "score": 774.5,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -393,7 +393,7 @@ window.PTCG_DATA = {
         1152.6,
         923.7,
         853.9,
-        742.3
+        774.5
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -405,7 +405,7 @@ window.PTCG_DATA = {
       "short": "ultra900_luc",
       "official": false,
       "ref": "59602668",
-      "score": 707.1,
+      "score": 833.6,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -413,7 +413,7 @@ window.PTCG_DATA = {
       "vsv4": null,
       "history": [
         600.0,
-        707.1
+        833.6
       ],
       "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
@@ -581,16 +581,19 @@ window.PTCG_DATA = {
         "Read the 1015-rated public notebook: public PPO checkpoint (Dipam / Cristobal / Akmal), value-head rerank, overage-time budgeting. The gap to us is the <b>policy class</b>, not the weights.",
         "Submitted <b>v5</b> (ref 59600446) and <b>ultra900</b> (ref 59600458, the public baseline, clearly labelled as not our code).",
         "Next: either fix the lookahead properly (more samples, better value, move ordering) or port the PPO baseline and add our own tuning on top.",
-        "Ratings move fast right after submission: <b>ultra900</b> printed <b>1064.1</b> (rank 81), then <b>1152.6</b> (rank <b>42</b>), then settled back to <b>923.7</b> (rank 248) as more games landed. Treat intra-day numbers as weather, not climate.",
+        "Ratings move fast: <b>ultra900</b> printed 1064.1 (rank 81), <b>1152.6</b> (rank 42), then settled to <b>774.5</b>. Its Lucario-deck twin (59602668) sits at <b>833.6</b> and is now the team score. Treat intra-day numbers as weather.",
         "<b>v5 = 537.2</b> — our best rule agent ever (testrun_3 was 494.3). The crash fix alone is worth roughly +43.",
         "<b>ultra900 provenance:</b> PPO checkpoint by Dipam (MIT) → port by Cristobal → BO3/new-card fix by Akmal → public notebook by matterhorn3838 (1015, rank 119) → <b>optimized notebook made with Claude</b> (harness only) → built and submitted by us. The policy is not ours and is labelled everywhere.",
         "Tried the bundle's own <code>search_agent</code> (turn mode, value-head leaves): <b>29–31</b> vs the shipped policy in 60 games, 4× slower. The author ships it disabled for a reason.",
         "<b>Measurement bug:</b> the PPO agent resets its clock only on the episode-opening deck request, which the local engine never sends — long local batches decayed into panic mode. 80 “games” said 0.025 vs Iono; with the fix it is <b>0.55</b>. Harness fixed, old numbers discarded.",
         "Remaining: 3 slots. Nothing on the PPO side beats its own policy; deck variants are being measured under the fixed harness.",
-        "So far today the ladder took <b>ultra900</b> from 600 seed → 1064 → <b>1152.6 (rank 42)</b> → 923.7. Best-of-day rank <b>42 / 1003</b>.",
+        "Ratings move fast: <b>ultra900</b> printed 1064.1 (rank 81), <b>1152.6</b> (rank 42), then settled to <b>774.5</b>. Its Lucario-deck twin (59602668) sits at <b>833.6</b> and is now the team score. Treat intra-day numbers as weather.",
         "Deck test under the fixed harness: the public model with the <b>Lucario list</b> beats official Iono <b>0.650</b> (65-35, 100 games) vs <b>0.420</b> for the shipped Ogerpon deck — +0.23, twice the noise floor.",
         "Choice test: forcing \"go first\" 0.350, model-decides 0.367, forcing \"go second\" 0.350 over 60 games each — <b>no signal</b>, so the shipped behaviour stays.",
-        "Submitted <b>ultra900-lucario</b> (ref <b>59602668</b>) as slot 3: same policy, only <code>deck.csv</code> changed."
+        "Submitted <b>ultra900-lucario</b> (ref <b>59602668</b>) as slot 3: same policy, only <code>deck.csv</code> changed.",
+        "The ladder confirmed the deck call: same policy, <b>Lucario deck 833.6</b> vs <b>Ogerpon 774.5</b> — <b>+59 points</b>, matching the local +0.23 signal.",
+        "Deck sweep, 100 paired games each vs official Iono: <b>Lucario 0.610</b>, Dreepy 0.430, Riolu 0.350, top Ogerpon 0.340, Snover 0.160, Dwebble 0.070 — <b>no list beats Lucario</b>.",
+        "Built <b>ultra900 v2</b> (Lucario deck + UTF-8 file reads + panic valve plays the policy instead of random). Not submitted: 59602668 already carries the same player."
       ],
       "tags": [
         "crash fix",
@@ -601,13 +604,15 @@ window.PTCG_DATA = {
         "rank 42",
         "harness fix",
         "Lucario deck",
-        "ultra900-lucario"
+        "ultra900-lucario",
+        "deck sweep",
+        "833.6"
       ]
     }
   ],
   "leaderboard": {
-    "score": 742.3,
-    "rank": 469,
+    "score": 833.6,
+    "rank": 382,
     "teams": 1003
   },
   "target": {
@@ -615,8 +620,8 @@ window.PTCG_DATA = {
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 742.3,
-  "gap": -172.9,
+  "ourBest": 833.6,
+  "gap": -264.2,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

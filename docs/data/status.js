@@ -592,7 +592,7 @@ window.PTCG_DATA = {
         "Deck test under the fixed harness: the public model with the <b>Lucario list</b> beats official Iono <b>0.650</b> (65-35, 100 games) vs <b>0.420</b> for the shipped Ogerpon deck — +0.23, twice the noise floor.",
         "Choice test: forcing \"go first\" 0.350, model-decides 0.367, forcing \"go second\" 0.350 over 60 games each — <b>no signal</b>, so the shipped behaviour stays.",
         "Submitted <b>ultra900-lucario</b> (ref <b>59602668</b>) as slot 3: same policy, only <code>deck.csv</code> changed.",
-        "The ladder confirmed the deck call: same policy, <b>Lucario deck 833.6</b> vs <b>Ogerpon 774.5</b> — <b>+59 points</b>, matching the local +0.23 signal.",
+        "Ladder vs local, honestly: at 13:04 the Lucario deck read <b>833.6</b> vs <b>774.5</b> for Ogerpon (+59), and we wrote that up. Seventeen minutes later it read <b>751.4</b> vs <b>774.5</b> (−23). The deck swap is <b>not proven on the ladder</b>; the local +0.23 did not survive. Same lesson as the 1152.6 spike.",
         "Deck sweep, 100 paired games each vs official Iono: <b>Lucario 0.610</b>, Dreepy 0.430, Riolu 0.350, top Ogerpon 0.340, Snover 0.160, Dwebble 0.070 — <b>no list beats Lucario</b>.",
         "Built <b>ultra900 v2</b> (Lucario deck + UTF-8 file reads + panic valve plays the policy instead of random). Not submitted: 59602668 already carries the same player."
       ],

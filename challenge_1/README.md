@@ -134,7 +134,7 @@ We keep it as a labelled reference point: it shows the gap is the **policy class
 |---|---|---|---|
 | `v5` | our rule core, crash-free | **59600446** | **537.2** peak · 505.7 now (our best rule agent) |
 | `ultra900` | public PPO baseline, shipped Ogerpon deck | **59600458** | **774.5** (peaked 1152.6, rank 42) |
-| `ultra900-lucario` | same policy, Lucario deck | **59602668** | **833.6** ← current team score |
+| `ultra900-lucario` | same policy, Lucario deck | **59602668** | **751.4** now — 833.6 at one point, not settled above Ogerpon |
 | `ultra900 v2` | Lucario + UTF-8/panic fixes, **built not submitted** | — | same player as 59602668 |
 
 **Provenance of `ultra900`** (nobody should have to guess): PPO checkpoint by **Dipam Chakraborty**

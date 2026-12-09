@@ -42,7 +42,12 @@ local result (+0.19…+0.23) agree in direction and rough size.
 | Ref | Build | Deck | Score |
 |---|---|---|---|
 | 59600458 | v1 | Ogerpon | 774.5 |
-| 59602668 | v1 | **Lucario** | **833.6** |
+| 59602668 | v1 | Lucario | 751.4 |
+
+**The ladder did not confirm the deck swap.** At 13:04 the Lucario build read 833.6 vs 774.5 for
+Ogerpon (+59) and we wrote that down; at 13:21 it read 751.4 vs 774.5 (−23). Both numbers are the
+same player with a different deck, so the honest reading is: **no proven ladder difference**, the
+local +0.23 did not transfer. Keep whichever settles higher; do not claim a win from one reading.
 
 ## Build
 

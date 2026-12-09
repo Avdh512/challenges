@@ -1,5 +1,5 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 12:35 UTC",
+  "updated": "2026-12-09 12:37 UTC",
   "best": 1152.6,
   "teams": 988,
   "rank": 583,
@@ -359,7 +359,7 @@ window.PTCG_DATA = {
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 537.2,
+      "score": 489.2,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -367,7 +367,8 @@ window.PTCG_DATA = {
       "vsv4": null,
       "history": [
         600.0,
-        537.2
+        537.2,
+        489.2
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",

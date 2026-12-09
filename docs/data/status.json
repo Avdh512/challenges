@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 12:16 UTC",
-  "best": 569.4,
+  "updated": "2026-12-09 12:35 UTC",
+  "best": 1152.6,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 9,
@@ -359,14 +359,15 @@
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 600.0,
-      "state": "pending",
+      "score": 537.2,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        537.2
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -378,14 +379,15 @@
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 600.0,
-      "state": "pending",
+      "score": 1152.6,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        1152.6
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -552,7 +554,9 @@
         "Found the engine's own search API (<code>search_begin / search_step</code>). Built determinized rollouts on top: <b>3-17</b> vs testrun_3. The overrides are wrong, so the lookahead ships <b>disabled</b> behind a flag, not deleted.",
         "Read the 1015-rated public notebook: public PPO checkpoint (Dipam / Cristobal / Akmal), value-head rerank, overage-time budgeting. The gap to us is the <b>policy class</b>, not the weights.",
         "Submitted <b>v5</b> (ref 59600446) and <b>ultra900</b> (ref 59600458, the public baseline, clearly labelled as not our code).",
-        "Next: either fix the lookahead properly (more samples, better value, move ordering) or port the PPO baseline and add our own tuning on top."
+        "Next: either fix the lookahead properly (more samples, better value, move ordering) or port the PPO baseline and add our own tuning on top.",
+        "First settled numbers: <b>ultra900 = 1064.1</b> (<b>rank 81 / 1003</b>) and <b>v5 = 537.2</b> — our best rule agent so far (testrun_3 was 494.3).",
+        "Rank is set by the <b>best</b> active submission: 1064.1, top 8%. The crash fix alone moved our own code from ~494 to ~537."
       ],
       "tags": [
         "crash fix",
@@ -563,8 +567,8 @@
     }
   ],
   "leaderboard": {
-    "score": 600.0,
-    "rank": 588,
+    "score": 1152.6,
+    "rank": 42,
     "teams": 1003
   },
   "target": {
@@ -572,8 +576,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 513.2,
-  "gap": 56.2,
+  "ourBest": 1152.6,
+  "gap": -583.2,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

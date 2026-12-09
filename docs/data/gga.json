@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-09 12:18 UTC",
+  "updated": "2026-12-09 12:56 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
-  "best": null,
-  "rank": null,
-  "teams": 2155,
+  "best": 0.001,
+  "rank": 2135,
+  "teams": 2158,
   "topPublic": 0.588,
-  "slotsUsed": 2,
+  "slotsUsed": 3,
   "slotsTotal": 5,
   "scoredLimit": 2,
   "submissions": [
@@ -31,9 +31,11 @@
       "ref": "59585614",
       "official": true,
       "policy": "Space · Enter · click · hold Right",
-      "state": "pending",
-      "score": null,
-      "history": [],
+      "state": "scored",
+      "score": 0.001,
+      "history": [
+        0.001
+      ],
       "note": "The organisers' reference sample, verbatim. The floor and the correctness proof.",
       "kaggle": "https://www.kaggle.com/code/demonislive/gga-sample-baseline",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/sample_baseline/agent.py"

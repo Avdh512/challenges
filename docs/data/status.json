@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-09 13:50 UTC",
+  "updated": "2026-12-09 13:53 UTC",
   "best": 874.0,
   "teams": 988,
   "rank": 583,
-  "totalSubmissions": 10,
+  "totalSubmissions": 12,
   "validationGames": 1600,
   "crashes": 0,
   "submissions": [
@@ -407,7 +407,7 @@
       "short": "ultra900_luc",
       "official": false,
       "ref": "59602668",
-      "score": 787.7,
+      "score": 764.9,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -417,10 +417,48 @@
         600.0,
         833.6,
         751.4,
-        787.7
+        764.9
       ],
       "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
+    },
+    {
+      "id": "ultra_dp",
+      "name": "ultra900-dragapult",
+      "short": "ultra_dp",
+      "official": false,
+      "ref": "59604670",
+      "score": 600.0,
+      "state": "pending",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
+    },
+    {
+      "id": "ultra_abra",
+      "name": "ultra900-alakazam",
+      "short": "ultra_abra",
+      "official": false,
+      "ref": "59604676",
+      "score": 600.0,
+      "state": "pending",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Untested locally when submitted - an information probe. Slot 5. Submitted 2026-12-09 (ref 59604676).",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
       "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
     }
   ],
@@ -597,7 +635,9 @@
         "Submitted <b>ultra900-lucario</b> (ref <b>59602668</b>) as slot 3: same policy, only <code>deck.csv</code> changed.",
         "Ladder vs local, honestly: at 13:04 the Lucario deck read <b>833.6</b> vs <b>774.5</b> for Ogerpon (+59), and we wrote that up. Seventeen minutes later it read <b>751.4</b> vs <b>774.5</b> (−23). The deck swap is <b>not proven on the ladder</b>; the local +0.23 did not survive. Same lesson as the 1152.6 spike.",
         "Deck sweep, 100 paired games each vs official Iono: <b>Lucario 0.610</b>, Dreepy 0.430, Riolu 0.350, top Ogerpon 0.340, Snover 0.160, Dwebble 0.070 — <b>no list beats Lucario</b>.",
-        "Built <b>ultra900 v2</b> (Lucario deck + UTF-8 file reads + panic valve plays the policy instead of random). Not submitted: 59602668 already carries the same player."
+        "Built <b>ultra900 v2</b> (Lucario deck + UTF-8 file reads + panic valve plays the policy instead of random). Not submitted: 59602668 already carries the same player.",
+        "Counter test (40 games each): the model <b>crushes official Lucario with any deck</b> — Lucario deck 0.975, Dragapult deck 0.925. Fighting decks are free wins; the real losses are against Iono-style (0.325–0.500) and Abomasnow (0.425–0.450).",
+        "Used the last two slots on information, not a claim: <b>ultra900-dragapult</b> (ref <b>59604670</b>, Psychic spread, 0.430 vs Iono) and <b>ultra900-alakazam</b> (ref <b>59604676</b>, Psychic counter to Fighting). <b>0 slots left.</b>"
       ],
       "tags": [
         "crash fix",
@@ -610,13 +650,15 @@
         "Lucario deck",
         "ultra900-lucario",
         "deck sweep",
-        "833.6"
+        "833.6",
+        "5/5 slots",
+        "counter test"
       ]
     }
   ],
   "leaderboard": {
     "score": 874.0,
-    "rank": 343,
+    "rank": 342,
     "teams": 1004
   },
   "target": {

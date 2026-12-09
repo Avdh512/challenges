@@ -12,10 +12,18 @@ The field's most common strong deck is **Mega Lucario ex (Fighting)**. Psychic a
 for weakness, and Alakazam's damage-counter engine avoids the straight race that a mirror Lucario
 deck gets dragged into.
 
-It is the highest-**information** probe left: untested locally with this policy, so whatever it
-scores tells us something we do not already know — either the field is Fighting-heavy and a Psychic
-counter pays, or the model simply cannot pilot this combo deck (the Crustle 0.07 and Abomasnow 0.16
-results show it does have decks it cannot sequence).
+It is the highest-**information** probe left: tested only after the slot was spent, against the three
+official benchmarks (40 games each):
+
+| opponent | result |
+|---|---:|
+| official **Mega Lucario** | **1.000 (40–0)** |
+| official Abomasnow | 0.500 (20–20) |
+| official Iono | 0.325 (13–27) |
+
+A perfect Psychic counter to Fighting, and a better water matchup than the Dragapult list (0.450).
+Its weakness is Iono-style boards, which is what the other four entries cover — the five submissions
+are a spread across matchups, not five copies of one bet.
 
 ## Caveat, stated up front
 

@@ -37,6 +37,12 @@ is how Dragapult decks break boards that rely on one tanky Active.
 | Ogerpon (shipped) | 0.275 | 0.900 | 0.550 |
 | Dragapult | 0.400 | 0.900 | 0.325 |
 | Lucario | **0.650** | 0.875 | 0.550 |
+| **Alakazam / Dusknoir** | 0.325 | **1.000 (40–0)** | 0.500 |
+
+The Alakazam result is the cleanest type interaction we measured: **40 wins from 40 games against
+official Mega Lucario**, versus 0.875–0.975 for the other lists. If the ladder field is Fighting-heavy,
+this is the list that farms it — and its weakness (Iono-style, 0.325) is exactly what the other decks
+are good at, which is why the two remaining slots went one each rather than both to the same idea.
 
 Two things stand out. Every deck the model pilots **beats the Lucario agent about 0.9** — the matchup
 is not the bottleneck, the model already handles Fighting decks. And the wall/combo decks (Crustle,

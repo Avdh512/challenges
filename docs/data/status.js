@@ -457,7 +457,7 @@ window.PTCG_DATA = {
       "history": [
         600.0
       ],
-      "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Untested locally when submitted - an information probe. Slot 5. Submitted 2026-12-09 (ref 59604676).",
+      "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
       "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
     }
@@ -637,7 +637,8 @@ window.PTCG_DATA = {
         "Deck sweep, 100 paired games each vs official Iono: <b>Lucario 0.610</b>, Dreepy 0.430, Riolu 0.350, top Ogerpon 0.340, Snover 0.160, Dwebble 0.070 — <b>no list beats Lucario</b>.",
         "Built <b>ultra900 v2</b> (Lucario deck + UTF-8 file reads + panic valve plays the policy instead of random). Not submitted: 59602668 already carries the same player.",
         "Counter test (40 games each): the model <b>crushes official Lucario with any deck</b> — Lucario deck 0.975, Dragapult deck 0.925. Fighting decks are free wins; the real losses are against Iono-style (0.325–0.500) and Abomasnow (0.425–0.450).",
-        "Used the last two slots on information, not a claim: <b>ultra900-dragapult</b> (ref <b>59604670</b>, Psychic spread, 0.430 vs Iono) and <b>ultra900-alakazam</b> (ref <b>59604676</b>, Psychic counter to Fighting). <b>0 slots left.</b>"
+        "Used the last two slots on information, not a claim: <b>ultra900-dragapult</b> (ref <b>59604670</b>, Psychic spread, 0.430 vs Iono) and <b>ultra900-alakazam</b> (ref <b>59604676</b>, Psychic counter to Fighting). <b>0 slots left.</b>",
+        "<b>Alakazam 40–0 against official Lucario</b> — a perfect Psychic counter (vs Abomasnow 0.500, vs Iono 0.325), confirming the type read: it farms Fighting decks, and the other lists cover the Iono side."
       ],
       "tags": [
         "crash fix",

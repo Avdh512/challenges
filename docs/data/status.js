@@ -1,9 +1,9 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 06:26 UTC",
+  "updated": "2026-12-09 12:16 UTC",
   "best": 569.4,
   "teams": 988,
   "rank": 583,
-  "totalSubmissions": 10,
+  "totalSubmissions": 9,
   "validationGames": 1600,
   "crashes": 0,
   "submissions": [
@@ -54,7 +54,7 @@ window.PTCG_DATA = {
       "short": "testrun_3",
       "official": false,
       "ref": "59555502",
-      "score": 533.3,
+      "score": 494.3,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -66,9 +66,7 @@ window.PTCG_DATA = {
         487.3,
         597.3,
         660.2,
-        629.0,
-        491.9,
-        533.3
+        494.3
       ],
       "note": "Defensive consistency. Even vs official (0.517). Submitted 2026-12-08 (ref 59555502).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_3_2026-12-07_1636/main.py",
@@ -100,7 +98,7 @@ window.PTCG_DATA = {
       "short": "testrun_7",
       "official": false,
       "ref": "59555523",
-      "score": 467.1,
+      "score": 492.0,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -110,8 +108,7 @@ window.PTCG_DATA = {
         600.0,
         717.2,
         528.6,
-        514.9,
-        467.1
+        492.0
       ],
       "note": "Balanced + 9 fixes. Best validation: 0.542 vs official, Crustle +15%. Submitted 2026-12-08 (ref 59555523).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/testrun_7_2026-12-08_1349/main.py",
@@ -355,6 +352,44 @@ window.PTCG_DATA = {
       "note": "Previous day's best settled anchor. The 60-card list is identical to the rank-2 player.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v4/main.py",
       "kaggle": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/submissions"
+    },
+    {
+      "id": "v5",
+      "name": "v5 (crash-free core)",
+      "short": "v5",
+      "official": false,
+      "ref": "59600446",
+      "score": 600.0,
+      "state": "pending",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
+    },
+    {
+      "id": "ultra900",
+      "name": "ultra900 (public PPO port)",
+      "short": "ultra900",
+      "official": false,
+      "ref": "59600458",
+      "score": 600.0,
+      "state": "pending",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
+      "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
+      "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
     }
   ],
   "matrix": {
@@ -440,12 +475,18 @@ window.PTCG_DATA = {
       "n": "04",
       "title": "Settle",
       "text": "Let ratings settle. Keep the best two active; ignore early noise.",
-      "state": "now"
+      "state": "done"
     },
     {
       "n": "05",
       "title": "Iterate",
-      "text": "Fix Lucario deck-outs, tune the Crustle plan, test one variable at a time.",
+      "text": "v5 ships the crash fix. The engine search API is wired but off: rollouts disagree with reality, so it needs a better value before it steers.",
+      "state": "now"
+    },
+    {
+      "n": "06",
+      "title": "Policy class",
+      "text": "Rule tuning tops out near 520. The 1000+ field runs learned value/policy models. Decide: harden the search, or port the public PPO baseline and tune it.",
       "state": "next"
     }
   ],
@@ -500,20 +541,39 @@ window.PTCG_DATA = {
         "ES/CEM",
         "Strategy Lab"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "title": "The crash we were shipping, and the search API",
+      "points": [
+        "Overnight truth: best of ours <b>513.2</b> (testrun_1), <b>testrun_3 = 494.3</b>, rank ~684 / 1001, field median <b>688</b>. The earlier 629-660 readings were noise.",
+        "Found the real bug: the engine leaves <b>contextCard = None</b> at <code>ATTACH_FROM</code>, so the attach scorer indexed <b>card_table[0]</b> and raised <b>KeyError</b> on manual energy attaches. testrun_3 / 7 / 9 all shipped with it.",
+        "A/B with the fix (<b>v5</b>): <b>22-18</b> vs testrun_3, 0 aborted games, 0.28 ms per decision.",
+        "Found the engine's own search API (<code>search_begin / search_step</code>). Built determinized rollouts on top: <b>3-17</b> vs testrun_3. The overrides are wrong, so the lookahead ships <b>disabled</b> behind a flag, not deleted.",
+        "Read the 1015-rated public notebook: public PPO checkpoint (Dipam / Cristobal / Akmal), value-head rerank, overage-time budgeting. The gap to us is the <b>policy class</b>, not the weights.",
+        "Submitted <b>v5</b> (ref 59600446) and <b>ultra900</b> (ref 59600458, the public baseline, clearly labelled as not our code).",
+        "Next: either fix the lookahead properly (more samples, better value, move ordering) or port the PPO baseline and add our own tuning on top."
+      ],
+      "tags": [
+        "crash fix",
+        "search API",
+        "v5",
+        "ultra900"
+      ]
     }
   ],
   "leaderboard": {
-    "score": 533.3,
-    "rank": 644,
-    "teams": 997
+    "score": 600.0,
+    "rank": 588,
+    "teams": 1003
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 533.3,
-  "gap": 36.1,
+  "ourBest": 513.2,
+  "gap": 56.2,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

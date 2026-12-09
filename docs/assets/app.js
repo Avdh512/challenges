@@ -30,6 +30,7 @@
 
   function statePill(a) {
     if (a.state === "seed") return '<span class="tag amber">seed · no rated games</span>';
+    if (a.state === "pending") return '<span class="tag amber">submitted · settling</span>';
     if (a.state === "retired") return '<span class="tag">retired anchor</span>';
     if (a.official) return '<span class="tag amber">target</span>';
     return '<span class="tag lime">our code</span>';

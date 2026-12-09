@@ -33,3 +33,7 @@ docs/CNAME
 docs/.surge/
 challenges/
 kaggle_nb_*/
+
+# kaggle kernel scratch output
+/challenge_1/kaggle/*/out/
+/challenge_1/kaggle/*/kernel.ipynb

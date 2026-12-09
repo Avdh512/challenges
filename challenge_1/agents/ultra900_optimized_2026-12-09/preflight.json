@@ -1,0 +1,106 @@
+[
+  {
+    "match_id": 800000,
+    "left": "newcard_extended",
+    "right": "previous_rule",
+    "wins": [
+      2,
+      0
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "winner": 0,
+        "first_player": 0,
+        "turn": 5
+      },
+      {
+        "round": 2,
+        "winner": 0,
+        "first_player": 0,
+        "turn": 5
+      }
+    ],
+    "winner": 0,
+    "error": null,
+    "fallback_errors": [
+      0,
+      0
+    ],
+    "guard_end": [
+      {
+        "fresh": 62,
+        "repeat_policy": 1,
+        "repeat_recover": 0,
+        "panic": 0
+      },
+      {}
+    ],
+    "think_s": [
+      5.409331371999542,
+      0.007310674999985167
+    ],
+    "cold_load_s": [
+      4.305391016999977,
+      0.005969434999997247
+    ],
+    "max_action_ms": [
+      133.2666420000237,
+      0.15270599999439582
+    ],
+    "decisions": 83,
+    "elapsed_s": 1.1904500079999707
+  },
+  {
+    "match_id": 800001,
+    "left": "previous_rule",
+    "right": "newcard_extended",
+    "wins": [
+      0,
+      2
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "winner": 1,
+        "first_player": 1,
+        "turn": 7
+      },
+      {
+        "round": 2,
+        "winner": 1,
+        "first_player": 1,
+        "turn": 3
+      }
+    ],
+    "winner": 1,
+    "error": null,
+    "fallback_errors": [
+      0,
+      0
+    ],
+    "guard_end": [
+      {},
+      {
+        "fresh": 92,
+        "repeat_policy": 1,
+        "repeat_recover": 0,
+        "panic": 0
+      }
+    ],
+    "think_s": [
+      0.007502241000338472,
+      4.640575803000274
+    ],
+    "cold_load_s": [
+      0.005969434999997247,
+      4.305391016999977
+    ],
+    "max_action_ms": [
+      0.10273100002677893,
+      17.372760999990078
+    ],
+    "decisions": 56,
+    "elapsed_s": 0.3909939920000056
+  }
+]

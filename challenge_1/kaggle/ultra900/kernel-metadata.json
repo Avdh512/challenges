@@ -1,0 +1,18 @@
+{
+  "id": "demonislive/ptcg-ultra900-bundle",
+  "title": "ptcg ultra900 bundle",
+  "code_file": "kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "cristobaltudela/ptcg-playground-public-baseline"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "the-pokemon-company-ptcg-ai-battle-challenge-playground"
+  ]
+}

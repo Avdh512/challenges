@@ -36,6 +36,8 @@ REF_TO_ID = {
     "59497179": "v4m",
     "59497173": "abo",
     "59423603": "v4",
+    "59600446": "v5",
+    "59600458": "ultra900",
 }
 
 
@@ -115,7 +117,7 @@ def main():
         if not hist or abs(float(hist[-1]) - val) > 1e-9:
             hist.append(val)
         sub["history"] = hist[-60:]
-        if sub.get("state") == "seed" and val != 600.0:
+        if sub.get("state") in ("seed", "pending") and val != 600.0:
             sub["state"] = "live"
         changed = True
         print(f"{sub.get('id')}: {val}")

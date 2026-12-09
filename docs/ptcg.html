@@ -46,23 +46,24 @@
     </div>
 
     <div class="status-strip">
-      <div class="item"><span class="k">Target · official</span><span class="v lime" id="stat-target">659.3</span></div>
-      <div class="item"><span class="k">Our best</span><span class="v cyan" id="stat-ourbest">505.8</span></div>
-      <div class="item"><span class="k">Gap to close</span><span class="v" id="stat-gap">153.5</span></div>
-      <div class="item"><span class="k">Rank</span><span class="v" id="stat-rank">524 / 988</span></div>
-      <div class="item"><span class="k">Updated</span><span class="v" id="updated">2026-12-07 15:35 UTC</span></div>
+      <div class="item"><span class="k">Target · official</span><span class="v lime" id="stat-target">569.4</span></div>
+      <div class="item"><span class="k">Our best</span><span class="v cyan" id="stat-ourbest">513.2</span></div>
+      <div class="item"><span class="k">Gap to close</span><span class="v" id="stat-gap">56.2</span></div>
+      <div class="item"><span class="k">Rank</span><span class="v" id="stat-rank">684 / 1001</span></div>
+      <div class="item"><span class="k">Updated</span><span class="v" id="updated">2026-12-09</span></div>
     </div>
     <p class="status-foot">1,600+ validation games · 0 crashes / illegal moves · target is the official Iono sample; our code is v4 / v4m.</p>
 
     <div class="notice">
       <span class="k">Disclosure</span>
-      <p><b>659.3 is the official Iono sample</b>, not our code. Our own policy is <b>v4 at 405.1</b>.
-      The official samples are now the <b>target to beat</b>. The assistant spent four of five daily
-      submissions on them without asking first — that was the mistake.</p>
+      <p><b>569.4 is the official Iono sample</b>, not our code. Our own policy is <b>v5 at ~500 settled</b>.
+      The field median is <b>688</b>, so we are below the middle of the ladder. The 1015-rated notebook we
+      studied is a <b>public PPO checkpoint</b> (Dipam / Cristobal / Akmal) — we label it as such everywhere.</p>
     </div>
       <div class="notice">
-      <span class="k">Today · 2026-12-08</span>
-      <p>Submitted <b>5 today</b>: testrun_1, testrun_7, testrun_5, testrun_3, testrun_6. <b>0 slots left.</b> Scores settling.</p>
+      <span class="k">Today · 2026-12-09</span>
+      <p>Submitted <b>2 today</b>: <b>v5</b> (our code, crash fix) and <b>ultra900</b> (public PPO baseline).
+      <b>3 slots left.</b> Scores settling.</p>
     </div>
 </section>
 
@@ -105,10 +106,10 @@
   <section id="next" class="wrap section">
     <div class="section-head">
       <div>
-        <div class="kicker">Today · 2026-12-08</div>
+        <div class="kicker">Today · 2026-12-09</div>
         <h2 class="h2">What we uploaded</h2>
       </div>
-      <p class="section-note">Five submissions used today. 0 slots in reserve. Scores settling; the ladder is the judge.</p>
+      <p class="section-note">Two submissions used today, 3 slots in reserve. Scores settling; the ladder is the judge.</p>
     </div>
     <div class="next-grid">
       <div class="card projection">
@@ -118,8 +119,8 @@
         <div class="big" id="next-rank">460–620</div>
         <div class="range"><span id="next-range-fill"></span></div>
         <p>Current <b id="next-current">505.8</b> · target <b id="next-target">669.5</b>. Estimate only; the ladder is the judge.</p>
-        <p class="rec" id="next-rec">Five submissions used today: testrun_1 (521.9), testrun_6, testrun_3, testrun_5, testrun_7. 0 slots left. testrun_7 is the best validation; all scores are settling.</p>
-        <p class="tune" id="next-tune">Weight search: 60-game search overfit; 300-game focus suggested attach_only; 500-game confirmation tied (baseline 0.696 vs attach 0.685). No tuned winner — keep baseline.</p>
+        <p class="rec" id="next-rec">Two submitted: <b>v5</b> — our rule core with the ATTACH_FROM crash fixed (22–18 vs testrun_3, 0 fails) — and <b>ultra900</b> — the public PPO baseline, kept as a reference point, not our policy. 3 slots in reserve.</p>
+        <p class="tune" id="next-tune">Lookahead: wired to the engine's own search API, determinized rollouts, 3–17 vs testrun_3 — wrong overrides, so it ships disabled. Clock budget left unused: 0.28 ms per decision.</p>
       </div>
       <div class="card">
         <div class="top"><span class="tag lime" id="next-count">6 runs</span><span class="tag">same 60-card deck</span></div>

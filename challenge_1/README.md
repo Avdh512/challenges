@@ -89,6 +89,7 @@ They are **not our code**. We keep them as benchmarks.
 
 | Agent | Deck | Ref | Notes |
 |---|---|---|---|
+| [v5](agents/v5_search_2026-12-09_1735/main.py) | Dragapult ex | 59600446 | **crash fix**; 22–18 vs testrun_3, 0 aborts; lookahead staged off |
 | [testrun_7](agents/testrun_7_2026-12-08_1349/main.py) | Dragapult ex | 59555523 | balanced + 9 fixes; **0.542 vs official**, Crustle +15% |
 | [testrun_9](agents/testrun_9_2026-12-08_1641/main.py) | Dragapult ex | — | defensive + 9 fixes; **meta +2.0%**, Crustle +5% |
 | [team_1 (Dragapult v1)](agents/dp_v1/main.py) | Dragapult ex | — | **unsubmitted** variant: Batch 1+2; [diff](reports/dp_v1.diff) |
@@ -101,6 +102,40 @@ They are **not our code**. We keep them as benchmarks.
 Fez/Dreepy priority, energy on Dragapult, deck-out guard, and Budew item-lock handling. It compiles
 clean and is **not submitted**. See the [change log](reports/dp_v1.md) and the
 [exact diff](reports/dp_v1.diff). Next step: Kaggle validation.
+
+## 🌅 2026-12-09 — the crash we were shipping, and two submissions
+
+**Overnight settle:** best of ours **513.2** (testrun_1, inactive), `testrun_3` **494.3**, rank ~**684 / 1001**,
+field median **688**. The 629–660 readings were noise; the ladder re-rated everything down.
+
+**The real bug.** At `ATTACH_FROM` the engine leaves `SelectData.contextCard = None` (it is only filled for
+`ACTIVATE`). The old code scored the attach with card id `0` → `card_table[0]` → **KeyError** → the whole
+decision was lost. Every manual energy attach could kill a turn, in `testrun_3`, `testrun_7` and `testrun_9`.
+
+**Fix + A/B.** `v5` tracks the attached card from the `ATTACH` option that produced the prompt, guards every
+card lookup, validates the returned action, and never raises. Local A/B vs testrun_3, seat-swapped:
+
+| build | result | aborts | ms / decision |
+|---|---:|---:|---:|
+| v5 + lookahead | 3–17 | 0 | 18.6 |
+| **v5 (shipped)** | **22–18** | **0** | **0.28** |
+
+**Engine search, honestly.** The SDK ships `search_begin / search_step` — a perfect-information fork of the
+live game. v5 can determinize hidden cards (archetype guess from the field), fork every candidate action and
+roll each one to the end with its own policy. First A/B: **3–17**. The overrides are wrong, so the layer ships
+**disabled** behind `PTCG_SEARCH=1`, not deleted.
+
+**Second submission.** `ultra900` is the **optimized public notebook**, not our policy: a public PPO
+token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), `newcard_extended`,
+21.9 MB bundle, preflight 2–0 in both seats, 0 fallback errors. Its author sits at **1015** (rank 119/1001).
+We keep it as a labelled reference point: it shows the gap is the **policy class**, not the weights.
+
+| Entry | What it is | Ref |
+|---|---|---|
+| `v5` | our rule core, crash-free | **59600446** |
+| `ultra900` | public PPO baseline, labelled | **59600458** |
+
+**3 slots left.** Next: fix the lookahead (value, samples, move ordering) or port the PPO baseline and tune it.
 
 ## 🌅 2026-12-08 — five submitted
 

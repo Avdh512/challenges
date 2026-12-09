@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/data/status.json"
+      - "docs/data/status.js"
+      - "docs/data/gga.json"
+      - "docs/data/gga.js"
 
 permissions:
   contents: write

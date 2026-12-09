@@ -97,9 +97,11 @@ please wait for one to finish scoring.
 
 This is a **pending cap, not the daily limit** and not a kernel failure. All three
 kernels finished their Save & Run All pass (`COMPLETE`) and wrote
-`submission.parquet`. `challenge_2/tools/submit_queue.py` polls every four
-minutes and submits v3 → v4 → v5 as slots free, recording each ref in
-`tools/submit_state.json`. The queue stops on a real daily/limit error.
+`submission.parquet`. `.github/workflows/submit-queue.yml` runs
+`challenge_2/tools/submit_queue.py --once` every 15 minutes **in the cloud**, so
+the handoff continues with the laptop closed. It dedupes against the live
+submissions list, submits v3 → v4 → v5 as slots free, and stops on a real
+daily/limit error or when two are already pending.
 
 ---
 

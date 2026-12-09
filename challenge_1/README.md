@@ -130,12 +130,25 @@ token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev
 21.9 MB bundle, preflight 2–0 in both seats, 0 fallback errors. Its author sits at **1015** (rank 119/1001).
 We keep it as a labelled reference point: it shows the gap is the **policy class**, not the weights.
 
-| Entry | What it is | Ref |
-|---|---|---|
-| `v5` | our rule core, crash-free | **59600446** |
-| `ultra900` | public PPO baseline, labelled | **59600458** |
+| Entry | What it is | Ref | Rating |
+|---|---|---|---|
+| `v5` | our rule core, crash-free | **59600446** | **537.2** (our best rule agent) |
+| `ultra900` | public PPO baseline, labelled | **59600458** | **923.7 now** — peaked **1152.6, rank 42 / 1003** |
 
-**3 slots left.** Next: fix the lookahead (value, samples, move ordering) or port the PPO baseline and tune it.
+**Provenance of `ultra900`** (nobody should have to guess): PPO checkpoint by **Dipam Chakraborty**
+(MIT) → Playground port by **Cristobal Tudela** (MIT) → BO3 fix + R2 new-card embeddings by
+**Akmal Xodarev** → public notebook by **matterhorn3838** (1015, rank 119) → **optimized notebook made
+with Claude** (harness-only: parallel arena, lazy fallback reads, memoryview patching, vectorized
+CIs, bounded discovery, fast packaging) → **we built and submitted it**. The policy is not ours and
+is never presented as ours.
+
+**Also tested and rejected today:** the engine's own search agent inside that bundle (29–31 vs the
+shipped policy over 60 games, 4× slower), and the "search_tuned" value rerank (temperature scaling
+leaves the argmax unchanged). Found and fixed a local-harness bug that had been forcing the PPO agent
+into panic mode after ~10 games, which invalidated the first deck matrix (0.025 vs Iono was really
+~0.55).
+
+**3 slots left.** Next: pick a deck variant from the fixed-harness benchmark, or hold.
 
 ## 🌅 2026-12-08 — five submitted
 

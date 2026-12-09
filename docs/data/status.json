@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 12:37 UTC",
-  "best": 1152.6,
+  "updated": "2026-12-09 12:55 UTC",
+  "best": 923.7,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 9,
@@ -359,7 +359,7 @@
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 489.2,
+      "score": 426.8,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -368,7 +368,7 @@
       "history": [
         600.0,
         537.2,
-        489.2
+        426.8
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -380,7 +380,7 @@
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 1152.6,
+      "score": 923.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -388,7 +388,8 @@
       "vsv4": null,
       "history": [
         600.0,
-        1152.6
+        1152.6,
+        923.7
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -547,7 +548,7 @@
     },
     {
       "date": "2026-12-09",
-      "title": "The crash we were shipping, and the search API",
+      "title": "The crash we were shipping, and a public baseline at rank 42",
       "points": [
         "Overnight truth: best of ours <b>513.2</b> (testrun_1), <b>testrun_3 = 494.3</b>, rank ~684 / 1001, field median <b>688</b>. The earlier 629-660 readings were noise.",
         "Found the real bug: the engine leaves <b>contextCard = None</b> at <code>ATTACH_FROM</code>, so the attach scorer indexed <b>card_table[0]</b> and raised <b>KeyError</b> on manual energy attaches. testrun_3 / 7 / 9 all shipped with it.",
@@ -556,20 +557,28 @@
         "Read the 1015-rated public notebook: public PPO checkpoint (Dipam / Cristobal / Akmal), value-head rerank, overage-time budgeting. The gap to us is the <b>policy class</b>, not the weights.",
         "Submitted <b>v5</b> (ref 59600446) and <b>ultra900</b> (ref 59600458, the public baseline, clearly labelled as not our code).",
         "Next: either fix the lookahead properly (more samples, better value, move ordering) or port the PPO baseline and add our own tuning on top.",
-        "First settled numbers: <b>ultra900 = 1064.1</b> (<b>rank 81 / 1003</b>) and <b>v5 = 537.2</b> — our best rule agent so far (testrun_3 was 494.3).",
-        "Rank is set by the <b>best</b> active submission: 1064.1, top 8%. The crash fix alone moved our own code from ~494 to ~537."
+        "Ratings move fast right after submission: <b>ultra900</b> printed <b>1064.1</b> (rank 81), then <b>1152.6</b> (rank <b>42</b>), then settled back to <b>923.7</b> (rank 248) as more games landed. Treat intra-day numbers as weather, not climate.",
+        "<b>v5 = 537.2</b> — our best rule agent ever (testrun_3 was 494.3). The crash fix alone is worth roughly +43.",
+        "<b>ultra900 provenance:</b> PPO checkpoint by Dipam (MIT) → port by Cristobal → BO3/new-card fix by Akmal → public notebook by matterhorn3838 (1015, rank 119) → <b>optimized notebook made with Claude</b> (harness only) → built and submitted by us. The policy is not ours and is labelled everywhere.",
+        "Tried the bundle's own <code>search_agent</code> (turn mode, value-head leaves): <b>29–31</b> vs the shipped policy in 60 games, 4× slower. The author ships it disabled for a reason.",
+        "<b>Measurement bug:</b> the PPO agent resets its clock only on the episode-opening deck request, which the local engine never sends — long local batches decayed into panic mode. 80 “games” said 0.025 vs Iono; with the fix it is <b>0.55</b>. Harness fixed, old numbers discarded.",
+        "Remaining: 3 slots. Nothing on the PPO side beats its own policy; deck variants are being measured under the fixed harness.",
+        "So far today the ladder took <b>ultra900</b> from 600 seed → 1064 → <b>1152.6 (rank 42)</b> → 923.7. Best-of-day rank <b>42 / 1003</b>."
       ],
       "tags": [
         "crash fix",
         "search API",
         "v5",
-        "ultra900"
+        "ultra900",
+        "1064.1 → 1152.6",
+        "rank 42",
+        "harness fix"
       ]
     }
   ],
   "leaderboard": {
-    "score": 1152.6,
-    "rank": 42,
+    "score": 923.7,
+    "rank": 248,
     "teams": 1003
   },
   "target": {
@@ -577,8 +586,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 1152.6,
-  "gap": -583.2,
+  "ourBest": 923.7,
+  "gap": -354.3,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

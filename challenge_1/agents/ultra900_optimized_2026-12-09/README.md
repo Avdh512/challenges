@@ -1,33 +1,33 @@
-# ultra900 — public PPO baseline (NOT our code)
+# ultra900 — public PPO baseline, optimized build (NOT our policy)
 
-Submitted 2026-12-09 · ref **59600458** · variant `newcard_extended`
+Submitted 2026-12-09 · ref **59600458** · variant `newcard_extended` · **peaked 1152.6 (rank 42 / 1003), settling around 924**
 
 > This is a **reproduced public baseline**, kept on the board as a labelled reference point.
-> None of the policy is ours. Attribution is in the bundle itself (`THIRD_PARTY_NOTICES.txt`,
-> `LICENSE`) and in every table on the site.
+> The policy is not ours. Attribution is in the bundle (`THIRD_PARTY_NOTICES.txt`, `LICENSE`)
+> and in every table on the site.
 
-## Upstream
+## Provenance, step by step
 
-| Piece | Author / licence |
-|---|---|
-| Self-play PPO token-transformer checkpoint | Dipam Chakraborty / Team Unown Gradiant — MIT, commit `a176778d99da74a44b495bf19299b4795faf12f2` |
-| Playground-compatible port (dataset) | Cristobal Tudela — MIT, `cristobaltudela/ptcg-playground-public-baseline` |
-| BO3 seat fix + R2 new-card embeddings | Akmal Xodarev / busyaprime |
+| Step | Who | What |
+|---|---|---|
+| 1. Model | **Dipam Chakraborty / Team Unown Gradiant** — MIT | Self-play PPO token-transformer checkpoint, commit `a176778d99da74a44b495bf19299b4795faf12f2` |
+| 2. Port | **Cristobal Tudela** — MIT | Playground-compatible port, `cristobaltudela/ptcg-playground-public-baseline` |
+| 3. Fixes + new cards | **Akmal Xodarev / busyaprime** | BO3 seat fix, R2 new-card embeddings ("LB 1132.4") |
+| 4. Public notebook | **matterhorn3838** ("Dark Energy Hydra", **1015 · rank 119**) | <https://www.kaggle.com/code/matterhorn3838/pokemon-challenge-ultra-900> — evaluation arena, variant builder, packaging |
+| 5. Optimized notebook | **us, with Claude** | "Engineering changes v3", harness-only: parallel BO3 arena, lazy fallback-log reads, memoryview byte patching, vectorized Wilson intervals, bounded BFS file discovery, `compresslevel=1` packaging |
+| 6. Build + submit | **us** | Pushed the optimized notebook as a private kernel with the competition input + baseline dataset, downloaded the produced 21.9 MB bundle, submitted it |
 
-The author's own leaderboard position with this family: **1015.0, rank 119 / 1001**.
+The optimized notebook states the rule explicitly: *model, deck and match semantics unchanged* — the
+optimization is in validation and packaging, not in the player. We kept that boundary.
 
 ## What we ran
 
-The **optimized** notebook (`pokemon-challenge-ultra-900-optimized.ipynb`, "engineering changes v3",
-harness-only changes over the original). We pushed it to our account with the competition input plus
-the public baseline dataset, and downloaded the produced bundle.
-
-* Kernel: <https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle> (private)
 * Builder: [`tools/kaggle_variant.py`](../../tools/kaggle_variant.py) — copies the notebook, sets
   `SELECTED`, writes `kernel-metadata.json` (competition + baseline dataset), pushes.
-* Bundle: **21.9 MB**, `main.py` + `deck.csv` + `cg/` + `model.pt` + `ptcg/` + `data/` + CSV + notices.
+* Kernel: <https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle> (private)
+* Bundle: **21.9 MB** — `main.py` + `deck.csv` + `cg/` + `model.pt` + `ptcg/` + `data/` + CSV + notices.
 
-## Build verification (from the kernel log)
+## Build verification (kernel log)
 
 ```
 Original checkpoint and public expansion verified by SHA256 (1.8s).
@@ -41,17 +41,35 @@ Notebook submission bundle ready: 21944721 bytes
 Preflight: 2–0 in both seat orders vs the previous rule agent, `fallback_errors = [0, 0]`,
 max decision 133 ms, 5.4 s total think time for 83 decisions.
 
-`package_manifest.json` records the selected variant, both hashes and the upstream commit.
+## Ladder result
 
-## Why it is on the board
+| Ref | Score | Rank |
+|---|---|---|
+| 59600458 | **600 seed → 1064.1 → 1152.6 → 923.7** | best **42 / 1003**, now ~248 |
 
-The gap between our rule agent (~500 settled) and the field's learned policies (~1000) is not weight
-tuning. This bundle makes that visible and measurable on the same ladder, instead of only on paper.
+The rating is still moving; read the peak as an upper bound, not a settled result.
+It is still above the public notebook's own 1015 on the same policy family.
+
+## Can it be made better? What we tried
+
+| Attempt | Result |
+|---|---|
+| Enable the bundle's own `ptcg/rl/search_agent.py` (`SearchCfg`: turn mode, depth 2, top-3, 2 determinizations, value-head leaves, `gate_gap=0.35`, `margin=0.02`) | **29–31** vs the shipped policy over 60 games — no gain, 4× slower (83 ms/decision, 5.7 s worst case). The author ships `cfg=None` deliberately. |
+| Value-head rerank appendix from the public "search_tuned" build | Temperature scaling does not change the argmax; only a ±0.06–0.08 tactical bonus can flip a near-tie. Effectively a no-op, which is why the optimized build dropped it. |
+| Deck swap (shipped Ogerpon deck vs our Dragapult list vs Lucario / Iono / Abomasnow lists) | Measured under the fixed harness (see below); results in `deck_matrix_fixed.csv`. |
+| Force "go second" instead of "go first" (`IS_FIRST` patch) | Small, untested on the ladder. |
+
+**Measurement bug found on the way:** the agent resets its overage-clock estimate only on the
+episode-opening deck request (`select is None`). The local engine never sends that request, so in a
+single long process the estimate decayed into panic mode and the agent degraded to random moves —
+an 80-game matrix read 0.025 vs Iono when the truth was ~0.55. `tools/local_match.py` now sends the
+deck request before every game. Any older ultra900 number measured in long local batches should be
+discarded.
 
 ## Files
 
 * `package_manifest.json` — selected variant, `main_sha256`, `model_sha256`, upstream commit
-* `preflight.json` — both-seat BO3 preflight rows (wins, think time, fallback errors)
+* `preflight.json` — both-seat BO3 preflight rows
 * `kernel-metadata.json` — exact kernel configuration used to rebuild it
 
 The 21.9 MB `submission.tar.gz` is not committed (binary, rebuildable in ~40 s on Kaggle).

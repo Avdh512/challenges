@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 13:20 UTC",
-  "best": 833.6,
+  "updated": "2026-12-09 13:21 UTC",
+  "best": 774.5,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -405,7 +405,7 @@
       "short": "ultra900_luc",
       "official": false,
       "ref": "59602668",
-      "score": 833.6,
+      "score": 751.4,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -413,7 +413,8 @@
       "vsv4": null,
       "history": [
         600.0,
-        833.6
+        833.6,
+        751.4
       ],
       "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
@@ -611,8 +612,8 @@
     }
   ],
   "leaderboard": {
-    "score": 833.6,
-    "rank": 382,
+    "score": 774.5,
+    "rank": 444,
     "teams": 1003
   },
   "target": {
@@ -620,8 +621,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 833.6,
-  "gap": -264.2,
+  "ourBest": 774.5,
+  "gap": -205.1,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

@@ -56,8 +56,12 @@ It is still above the public notebook's own 1015 on the same policy family.
 |---|---|
 | Enable the bundle's own `ptcg/rl/search_agent.py` (`SearchCfg`: turn mode, depth 2, top-3, 2 determinizations, value-head leaves, `gate_gap=0.35`, `margin=0.02`) | **29–31** vs the shipped policy over 60 games — no gain, 4× slower (83 ms/decision, 5.7 s worst case). The author ships `cfg=None` deliberately. |
 | Value-head rerank appendix from the public "search_tuned" build | Temperature scaling does not change the argmax; only a ±0.06–0.08 tactical bonus can flip a near-tie. Effectively a no-op, which is why the optimized build dropped it. |
-| Deck swap (shipped Ogerpon deck vs our Dragapult list vs Lucario / Iono / Abomasnow lists) | Measured under the fixed harness (see below); results in `deck_matrix_fixed.csv`. |
-| Force "go second" instead of "go first" (`IS_FIRST` patch) | Small, untested on the ladder. |
+| Deck swap (shipped Ogerpon deck vs our Dragapult list vs Lucario / Iono / Abomasnow lists) | 40-game matrix: Lucario list 0.692 average (0.650 vs Iono) vs shipped 0.575 (0.275 vs Iono). Under 100-game confirmation. |
+| Force "go second" or let the model choose the `IS_FIRST` answer | 0.350 / 0.367 vs 0.350 for the shipped "go first" over 60 games each — no signal. |
+
+**Measurement caveat:** local comparisons of this agent are noisy (the same build measured 0.275,
+0.35 and 0.55 against Iono in three runs). The cause and the fixed harness are written up in
+[`reports/measurement.md`](../../reports/measurement.md). We only trust ≥100-game paired runs now.
 
 **Measurement bug found on the way:** the agent resets its overage-clock estimate only on the
 episode-opening deck request (`select is None`). The local engine never sends that request, so in a

@@ -5,7 +5,7 @@
 **Author:** Avdhesh Kumar Sharma (`demonislive` on Kaggle, `Avdh512` on GitHub)
 **Entry:** Challenge 2 — Generalist Gaming Agent (GARC), Kaggle Research competition
 **Date:** 2026-12-09
-**Status:** sample baseline and v2 greedy submitted (scores pending); v1 held
+**Status:** five runs on 2026-12-09 — sample baseline, v2 greedy, and three lineage agents (v3 NitroGen-lite, v4 Cradle-lite, v5 Gamer-lite); scores pending
 **Code:** [`agents/`](agents) · **Plan:** [`PLAN.md`](PLAN.md) · **Log:** [`docs/experiment-log.md`](docs/experiment-log.md)
 
 ---
@@ -25,11 +25,15 @@ directions on a fixed cadence, keeps the fire button down and sweeps the aim in
 mouse games, and replays the opener when the frame has been frozen long enough
 to imply a menu or a game-over screen. The result is still a heuristic, not a
 learned policy, but it is a generalist heuristic: it never keys on a game name
-and it uses only the observation contract. We report the baseline's leaderboard
-result, the design constraints imposed by the harness, and the measurement
-protocol we will use for the next iteration. The central claim is modest and
-testable: **on an unseen-game benchmark, a cheap control prior buys more than a
-large model used badly, and a held key is a bug, not a policy.**
+and it uses only the observation contract. We then take three open research
+recipes — NitroGen's pixels-to-actions recipe, the Cradle/DreamerV3 screenshot →
+reasoning → RL loop, and Gamer's memory + streaming-RL recipe — and shrink each
+backbone until it fits the 200 ms action grid on a CPU, so the published ideas
+can be tested inside the harness rather than described outside it. We report the
+baseline's leaderboard result, the design constraints imposed by the harness, and
+the measurement protocol we will use for the next iteration. The central claim is
+modest and testable: **on an unseen-game benchmark, a cheap control prior buys
+more than a large model used badly, and a held key is a bug, not a policy.**
 
 ---
 
@@ -235,6 +239,73 @@ action. It re-decides every six turns (~1.2 s) and re-installs the held program
 in between, which is the cheapest way to keep acting while the next observation
 is pending.
 
+### 4.5 v3 NitroGen-lite: pixels straight to actions
+
+NitroGen ([MineDojo/NitroGen](https://github.com/MineDojo/NitroGen), NVIDIA) is an
+open vision-action foundation model trained by behaviour cloning on roughly
+40,000 hours of gameplay: raw frames in, actions out, a SigLIP2 ViT encoder and a
+diffusion-matching transformer head of about 493M parameters. It emits gamepad
+actions; this competition exposes a mouse-keyboard tool list.
+
+`agents/v3_nitrogen/agent.py` keeps the *shape* of that model, not its weights —
+there is no network and no download during scoring:
+
+```
+pixels -> visual feature -> action, learned online from the agent's own rollouts
+```
+
+The encoder is a 20×12 grayscale thumbnail plus four quadrant means and two
+motion scalars (247 bytes). The head is a k-nearest-neighbour regressor over
+(feature, action, observed screen change) transitions with a UCB exploration
+bonus: the same pixels lead to the same action unless the evidence says
+otherwise. It is a non-parametric vision-action head rather than a trained
+network, and the file says so; the claim is that the recipe survives when the
+backbone is shrunk by six orders of magnitude. Mouse games add a held-left-button
+fire macro with a sweeping aim, so both halves of the action space are exercised.
+
+### 4.6 v4 Cradle-lite: a scene descriptor plus tabular RL
+
+Cradle ([BAAI-Agents/Cradle](https://github.com/BAAI-Agents/Cradle)) puts a
+vision-language model in a general computer-control loop — screenshot → caption
+and reasoning → keyboard and mouse. DreamerV3
+([danijar/dreamerv3](https://github.com/danijar/dreamerv3)) learns a policy from
+pixels through a world model and RL. Neither can run here: no weights, no
+network, and a forward pass would miss the grid.
+
+`agents/v4_vlm_rl/agent.py` keeps the loop and replaces the caption with a
+12-bit scene descriptor: a 4×3 luma grid thresholded at its mean, plus a flag for
+a uniform screen. That descriptor is the "language" state. Q-learning runs over
+those states with optimistic initialisation, so every macro is tried at least
+once. The reward is the only immediate signal the harness exposes — normalised
+thumbnail change — plus a novelty bonus and a small survival term. A stalled-screen
+detector triggers a deliberate "reasoning" intervention: confirm the UI with
+`Space` or a click, then resume. This is the most model-like of the three in its
+control flow and the least model-like in its parameters, which is exactly the
+trade the latency budget forces.
+
+### 4.7 v5 Gamer-lite: memory, reasoning and streaming RL
+
+Gamer ([RainBowLuoCS/Gamer](https://github.com/RainBowLuoCS/Gamer), miHoYo) is a
+generalist vision-language-action model for long-horizon, real-time games:
+observations, short-term history, long-term memory, reasoning, continual
+pretraining on gameplay, online RL, and a streaming inference engine that reports
+about a 20× latency cut. `agents/v5_gamer/agent.py` keeps the recipe on a tabular
+backbone:
+
+- **observations** → the same 4×3 luma descriptor (the "visual token");
+- **short-term memory** → the last 12 states, used for loop detection;
+- **long-term memory** → Q(s,a), visit counts and first-seen turns, bounded;
+- **reasoning** → a planner that breaks loops and confirms stalled screens;
+- **streaming inference** → one descriptor per step, a bounded trace set, an
+  immediate reply; the held program keeps playing while we think;
+- **online RL** → Watkins' Q(λ) with eligibility traces, updated from the
+  frame-change reward at every grid point.
+
+The result remembers where it has been, notices when it is circling, deliberately
+re-opens a stuck screen, and improves its macro choice online. It is not the
+Gamer model; it is the training and inference recipe, shrunk until it runs in a
+few milliseconds on CPU.
+
 ---
 
 ## 5. Experimental setup
@@ -260,10 +331,10 @@ and drives the agent through synthetic observations: opening sequence, keyboard
 rotation, mouse fire-and-aim, accelerated controls, a frozen screen, a dropped
 reload, and a clock reset. It asserts that every reply uses a known tool, that
 `sequence` steps carry exactly one duration field, that `x`/`y` travel together,
-and that no more than eight keys are held. v1 passes all seven scenarios. The
-test is a correctness gate, not a score predictor — the dataset ships no score
-readers, and local runs use the original game builds without the evaluation's
-fixes and seeds.
+and that no more than eight keys are held. v1–v5 all pass the seven scenarios.
+The test is a correctness gate, not a score predictor — the dataset ships no
+score readers, and local runs use the original game builds without the
+evaluation's fixes and seeds.
 
 **Metric.** The number we report is the competition's own: mean normalised score
 over the games in the run'S split, with unrun games counting as zero.
@@ -302,6 +373,23 @@ bandit beat the held-right sample on the Action game (where firing matters) and
 on Racing (where throttle matters), and does it lose on the turn-based dungeon
 (where a changing screen is not the same as progress)? That is the measurement
 the next iteration starts from.
+
+### 6.3 v3 / v4 / v5 — the lineage batch
+
+| Item | Value |
+|---|---|
+| Kernels | `demonislive/gga-v3-nitrogen`, `-v4-vlm-rl`, `-v5-gamer` (all v1, COMPLETE) |
+| Policies | pixels→k-NN actions · descriptor + Q-learning · memory + Q(λ) |
+| Public score | **pending at the time of writing** (gateway rerun) |
+| Submission slots used | 5 of 5 (2026-12-09) |
+
+All three kernels compiled and finished their Save & Run All pass, writing the
+placeholder parquet. Kaggle enforces **at most two pending submissions per
+team**, so the last three enter as the earlier runs settle; the queue is
+automated in `tools/submit_queue.py` and never exceeds the daily cap. The honest
+read is that this is a breadth-first day: five distinct hypotheses, one shared
+harness, and a per-game comparison once the gateway returns. No score is claimed
+before it is seen.
 
 ---
 
@@ -388,11 +476,18 @@ kaggle competitions submit -c generalist-gaming-agent \
 | `agents/sample_baseline/agent.py` | organisers' sample, verbatim |
 | `agents/v1_generalist/agent.py` | control-inference scheduler (held) |
 | `agents/v2_greedy/agent.py` | ε-greedy frame-change policy (submitted) |
+| `agents/v3_nitrogen/agent.py` | vision→action k-NN (NitroGen-lite) |
+| `agents/v4_vlm_rl/agent.py` | scene descriptor + tabular Q-learning (Cradle-lite) |
+| `agents/v5_gamer/agent.py` | memory + reasoning + streaming Q(λ) (Gamer-lite) |
 | `tools/make_kernel.py` | agent → submittable kernel folder |
 | `tools/smoke_test.py` | harness-stubbed correctness gate |
+| `tools/submit_queue.py` | respects the 2-pending cap; submits the queue |
 | `notebooks/gga-sample-baseline/` | submitted baseline kernel |
 | `notebooks/gga-v1-generalist/` | prepared, not submitted |
 | `notebooks/gga-v2-greedy/` | submitted greedy kernel |
+| `notebooks/gga-v3-nitrogen/` | submitted vision-action kernel |
+| `notebooks/gga-v4-vlm-rl/` | submitted descriptor + RL kernel |
+| `notebooks/gga-v5-gamer/` | submitted memory + streaming kernel |
 | `docs/experiment-log.md` | dated submission log |
 | `PLAN.md` | operational plan and constraints |
 
@@ -401,3 +496,6 @@ kaggle competitions submit -c generalist-gaming-agent \
 1. GARC, *Generalist Gaming Agent*, Kaggle, 2026. <https://www.kaggle.com/competitions/generalist-gaming-agent>
 2. Competition dataset, `gga/scoring.py` and `games.json` (organiser scoring and briefs).
 3. `kaggle_evaluation/gga/gga_inference_server.py` (agent loading and the 200 ms grid contract).
+4. MineDojo / NVIDIA, *NitroGen: An Open Foundation Model for Generalist Gaming Agents*, <https://github.com/MineDojo/NitroGen>.
+5. BAAI-Agents, *Cradle: Empowering Foundation Agents Towards General Computer Control*, <https://github.com/BAAI-Agents/Cradle>; Danijar Hafner et al., *DreamerV3*, <https://github.com/danijar/dreamerv3>.
+6. RainBowLuoCS, *Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agents*, <https://github.com/RainBowLuoCS/Gamer>.

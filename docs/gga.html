@@ -56,8 +56,9 @@
     <div class="notice">
       <span class="k">Disclosure</span>
       <p><b>The submitted run is the organisers' sample</b>, kept verbatim as the floor. Our own code starts at
-      <b>v2 greedy</b>, an ε-greedy scheduler scored by frame change. Only approved submissions are spent:
-      <b>one sample baseline</b> today, then one greedy run.</p>
+      <b>v2 greedy</b>, then three lineage agents: <b>v3 NitroGen-lite</b> (vision→action), <b>v4 Cradle-lite</b>
+      (scene descriptor + RL), and <b>v5 Gamer-lite</b> (memory + reasoning + streaming RL). Kaggle caps a team at
+      <b>2 pending</b> submissions, so the last three go in as earlier runs settle.</p>
     </div>
   </section>
 
@@ -97,6 +98,21 @@
         <h3>v2 Greedy</h3>
         <p>Treats the next frame's change as immediate reward. An ε-greedy bandit over seven macros keeps the action that moves the screen and drops the one that does not.</p>
       </div>
+      <div class="card">
+        <div class="top"><span class="tag violet">03</span><span class="tag">vision-action</span></div>
+        <h3>v3 NitroGen-lite</h3>
+        <p>A visual encoder turns the frame into a 247-byte feature; a k-NN action head picks keyboard or mouse from the nearest stored transitions. Pixels to actions, learned online.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag amber">04</span><span class="tag">VLM + RL</span></div>
+        <h3>v4 Cradle-lite</h3>
+        <p>A 4×3 luma descriptor stands in for the VLM's caption; tabular Q-learning updates over those states. A stall detector deliberately confirms stuck screens.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag lime">05</span><span class="tag">memory</span></div>
+        <h3>v5 Gamer-lite</h3>
+        <p>Short-term history and long-term memory, loop-breaking, and Watkins' Q(λ) with eligibility traces. One descriptor per step keeps inference streaming.</p>
+      </div>
     </div>
   </section>
 
@@ -109,6 +125,34 @@
       <p class="section-note">Published briefs and references. These are the regression set — the private split is the competition.</p>
     </div>
     <div id="games-grid" class="grid cols-3"></div>
+  </section>
+
+  <section id="lineage" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Lineage</div>
+        <h2 class="h2">Three open recipes, three small backbones</h2>
+      </div>
+      <p class="section-note">The models are too big and the harness has no internet. We keep the training and inference recipes and shrink the backbone until it fits 200 ms.</p>
+    </div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/MineDojo/NitroGen" target="_blank" rel="noopener">
+        <div class="top"><span class="tag lime">v3</span><span class="tag">vision-action</span></div>
+        <h3>NitroGen ↗</h3>
+        <p>An open vision-action foundation model trained on ~40,000 hours of gameplay: pixels in, actions out, ViT + diffusion-matching transformer, ~493M parameters. v3 keeps the pixels-to-action loop and learns the head online.</p>
+      </a>
+      <a class="card" href="https://github.com/BAAI-Agents/Cradle" target="_blank" rel="noopener">
+        <div class="top"><span class="tag amber">v4</span><span class="tag">VLM + RL</span></div>
+        <h3>Cradle ↗ · DreamerV3 ↗</h3>
+        <p><a href="https://github.com/BAAI-Agents/Cradle" target="_blank" rel="noopener">Cradle</a> puts a VLM in a screenshot → keyboard/mouse loop; <a href="https://github.com/danijar/dreamerv3" target="_blank" rel="noopener">DreamerV3</a> learns from pixels with RL. v4 keeps the loop and replaces the caption with a 12-bit scene descriptor.</p>
+      </a>
+      <a class="card" href="https://github.com/RainBowLuoCS/Gamer" target="_blank" rel="noopener">
+        <div class="top"><span class="tag cyan">v5</span><span class="tag">memory + streaming</span></div>
+        <h3>Gamer ↗</h3>
+        <p>miHoYo's generalist VLA for long-horizon games: observations, short- and long-term memory, reasoning, online RL, and a streaming engine that cut latency ~20×. v5 keeps the recipe on a tabular backbone.</p>
+      </a>
+    </div>
+    <p class="chart-note">No released weights are shipped or downloaded: internet is disabled during scoring, and a forward pass would miss the action grid. These are re-implementations of the published recipes, not the checkpoints.</p>
   </section>
 
   <section id="plan" class="wrap section">

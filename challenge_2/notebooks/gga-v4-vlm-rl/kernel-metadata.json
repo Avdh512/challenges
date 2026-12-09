@@ -1,0 +1,15 @@
+{
+ "id": "demonislive/gga-v4-vlm-rl",
+ "title": "GGA v4 vlm rl",
+ "code_file": "gga-v4-vlm-rl.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}

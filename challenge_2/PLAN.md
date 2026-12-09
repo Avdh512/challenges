@@ -67,9 +67,13 @@ sample games reported **0.196**; transfer-oriented agents reported
 | `sample_baseline` | `agents/sample_baseline/agent.py` | Organisers' sample, verbatim | **submitted** 59585614 |
 | `v1_generalist` | `agents/v1_generalist/agent.py` | Control profile, direction rotation, fire+aim, freeze recovery | held |
 | `v2_greedy` | `agents/v2_greedy/agent.py` | ε-greedy bandit over macros, reward = frame delta | **submitted** 59585986 |
+| `v3_nitrogen` | `agents/v3_nitrogen/agent.py` | Pixels → 247-byte feature → k-NN actions (NitroGen-lite) | **queued**, kernel COMPLETE |
+| `v4_vlm_rl` | `agents/v4_vlm_rl/agent.py` | 12-bit scene descriptor + tabular Q-learning (Cradle-lite) | **queued**, kernel COMPLETE |
+| `v5_gamer` | `agents/v5_gamer/agent.py` | Memory + reasoning + streaming Q(λ) (Gamer-lite) | **queued**, kernel COMPLETE |
 
 The design order is deliberate: correctness first, then a control prior, then a
-cheap reward signal. A model comes only after we know where the prior is blind.
+cheap reward signal, then three published recipes shrunk to fit the grid. A model
+comes only after we know where the prior is blind.
 
 ## 5. Phases
 
@@ -81,8 +85,11 @@ cheap reward signal. A model comes only after we know where the prior is blind.
    Unit-tested; held.
 4. **Make it greedy.** v2: frame delta as immediate reward, ε-greedy over a
    seven-macro library. Submitted (59585986).
-5. **Measure, then model.** Score both, compare per game, then spend a model
-   call only where the prior is blind (dungeon map, build order).
+5. **Try three published recipes, shrunk.** v3 NitroGen-lite (pixels → actions),
+   v4 Cradle-lite (descriptor + RL), v5 Gamer-lite (memory + streaming Q(λ)).
+   Kernels COMPLETE; queued behind the 2-pending cap.
+6. **Measure, then model for real.** Score all five, compare per game, then spend
+   compute only where the prior is blind (dungeon map, build order).
 
 ## 6. Decision log
 
@@ -92,6 +99,8 @@ cheap reward signal. A model comes only after we know where the prior is blind.
 | 2026-12-09 | Do not submit v1 yet | v2 supersedes it; the daily budget is five |
 | 2026-12-09 | Submit v2 greedy | User approved one more run; greedy is the first algorithmic step |
 | 2026-12-09 | No VLM in v1/v2 | Latency and failure modes; the prior must be measured first |
+| 2026-12-09 | Ship v3/v4/v5 as small-backbone re-implementations | Weights and internet are unavailable at scoring time; the recipes and the per-game comparison still carry information |
+| 2026-12-09 | Queue the last three instead of retrying | Kaggle hard-caps a team at 2 pending submissions; 400 "Submission not allowed" is the cap, not a daily limit |
 
 ## 7. Guardrails
 

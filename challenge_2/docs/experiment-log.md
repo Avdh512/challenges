@@ -46,6 +46,61 @@ notebook's Save & Run All.
   when comparing greedy vs a fixed prior.
 - **Local:** passes all seven `tools/smoke_test.py` scenarios.
 
+### Submission 3 — v3 NitroGen-lite (vision → action)
+
+- **Kernel:** `demonislive/gga-v3-nitrogen` v1 (COMPLETE)
+- **Agent:** `agents/v3_nitrogen/agent.py`
+- **Change:** raw pixels → 247-byte visual feature (20×12 thumbnail + quadrant
+  means + motion scalars) → k-NN action head over stored transitions, with a UCB
+  bonus. Mouse games hold LMB and sweep the aim. Black-box version of the
+  [NitroGen](https://github.com/MineDojo/NitroGen) recipe on a CPU backbone.
+- **Why:** test whether pixels-to-actions survives without pretraining weights.
+- **Notebook:** `notebooks/gga-v3-nitrogen/`
+- **Status:** queued behind the 2-pending cap; auto-submits when a slot frees
+- **Public score:** pending
+- **Slots:** 3 of 5 (when accepted)
+
+### Submission 4 — v4 Cradle-lite (descriptor + RL)
+
+- **Kernel:** `demonislive/gga-v4-vlm-rl` v1 (COMPLETE)
+- **Agent:** `agents/v4_vlm_rl/agent.py`
+- **Change:** a 12-bit luma scene descriptor replaces the VLM caption; tabular
+  Q-learning over descriptor states with optimistic init; stall detector does a
+  deliberate `Space`/click intervention. [Cradle](https://github.com/BAAI-Agents/Cradle)
+  loop + [DreamerV3](https://github.com/danijar/dreamerv3) RL, shrunk.
+- **Notebook:** `notebooks/gga-v4-vlm-rl/`
+- **Status:** queued behind the 2-pending cap
+- **Public score:** pending
+- **Slots:** 4 of 5 (when accepted)
+
+### Submission 5 — v5 Gamer-lite (memory + streaming RL)
+
+- **Kernel:** `demonislive/gga-v5-gamer` v1 (COMPLETE)
+- **Agent:** `agents/v5_gamer/agent.py`
+- **Change:** short-term history + loop detection, bounded long-term Q/visit
+  memory, reasoning planner, Watkins' Q(λ) with eligibility traces, one
+  descriptor per step. [Gamer](https://github.com/RainBowLuoCS/Gamer) recipe on a
+  tabular backbone.
+- **Notebook:** `notebooks/gga-v5-gamer/`
+- **Status:** queued behind the 2-pending cap
+- **Public score:** pending
+- **Slots:** 5 of 5 (when accepted)
+
+### Why the Kaggle page still shows two
+
+Kaggle rejects a third submission while two are pending:
+
+```
+Submission not allowed: Your team already has 2 pending submissions;
+please wait for one to finish scoring.
+```
+
+This is a **pending cap, not the daily limit** and not a kernel failure. All three
+kernels finished their Save & Run All pass (`COMPLETE`) and wrote
+`submission.parquet`. `challenge_2/tools/submit_queue.py` polls every four
+minutes and submits v3 → v4 → v5 as slots free, recording each ref in
+`tools/submit_state.json`. The queue stops on a real daily/limit error.
+
 ---
 
 ## Notes

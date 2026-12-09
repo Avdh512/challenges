@@ -36,6 +36,7 @@
   function statePill(a) {
     if (a.state === "scored") return '<span class="tag lime">scored</span>';
     if (a.state === "pending") return '<span class="tag amber">queued</span>';
+    if (a.state === "queued") return '<span class="tag cyan">slot queue</span>';
     if (a.state === "error") return '<span class="tag" style="background:var(--red);color:#fff;border-color:var(--ink)">error</span>';
     if (a.state === "held") return '<span class="tag">held</span>';
     return '<span class="tag">' + esc(a.state || "unknown") + "</span>";
@@ -44,6 +45,7 @@
   function scoreLabel(a) {
     if (a.state === "scored") return "public score";
     if (a.state === "pending") return "awaiting rerun";
+    if (a.state === "queued") return "waiting for a slot";
     if (a.state === "held") return "not submitted";
     return "no score";
   }
@@ -78,11 +80,14 @@
   function render(D) {
     const all = [
       ...(D.submissions || []),
+      ...(D.queued || []).map(h => ({ ...h, state: "queued", score: null, history: [], official: false })),
       ...(D.held || []).map(h => ({ ...h, state: "held", score: null, history: [], official: false }))
     ].sort((a, b) => {
+      const rank = s => s === "scored" ? 0 : s === "pending" ? 1 : s === "queued" ? 2 : 3;
       const sa = has(a.score) ? Number(a.score) : -1;
       const sb = has(b.score) ? Number(b.score) : -1;
-      return sb - sa;
+      if (sa !== sb) return sb - sa;
+      return rank(a.state) - rank(b.state);
     });
     const live = $("#live-grid");
     if (live) live.innerHTML = all.map(subCard).join("");

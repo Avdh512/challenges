@@ -1,0 +1,15 @@
+{
+ "id": "demonislive/gga-v5-gamer",
+ "title": "GGA v5 gamer",
+ "code_file": "gga-v5-gamer.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}

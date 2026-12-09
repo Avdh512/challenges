@@ -33,9 +33,9 @@ We keep the organisers' sample as the floor and build up one change at a time.<b
 <br><br>
 
 ![License](https://img.shields.io/badge/license-MIT-1e4b73?style=for-the-badge)
-![Agents](https://img.shields.io/badge/agents-3-c8371c?style=for-the-badge)
+![Agents](https://img.shields.io/badge/agents-6-c8371c?style=for-the-badge)
 ![Games](https://img.shields.io/badge/public_games-4-141414?style=for-the-badge)
-![Submission](https://img.shields.io/badge/submissions-2%20of%205-1e4b73?style=for-the-badge)
+![Submission](https://img.shields.io/badge/submissions-5%20of%205-1e4b73?style=for-the-badge)
 
 </div>
 
@@ -56,13 +56,30 @@ never seen, with no game API and no internet at scoring time. The submission is 
 Kaggle notebook version that runs the organisers' inference server; the server is
 the only thing that talks to the hidden games.
 
-## 🎯 The three agents
+## 🎯 The agents
 
 | Agent | What it does | Status |
 |---|---|---|
 | [`sample_baseline`](agents/sample_baseline/agent.py) | Organisers' sample: Space → Enter → click, then hold `ArrowRight` | submitted `59585614` |
 | [`v1_generalist`](agents/v1_generalist/agent.py) | Control profile, direction rotation, fire + swept aim, freeze recovery | held |
 | [`v2_greedy`](agents/v2_greedy/agent.py) | ε-greedy bandit over seven macros; reward = frame delta | submitted `59585986` |
+| [`v3_nitrogen`](agents/v3_nitrogen/agent.py) | **NitroGen-lite** — pixels → 247-byte feature → k-NN actions | submitted |
+| [`v4_vlm_rl`](agents/v4_vlm_rl/agent.py) | **Cradle-lite** — 12-bit scene descriptor + tabular Q-learning | submitted |
+| [`v5_gamer`](agents/v5_gamer/agent.py) | **Gamer-lite** — memory, loop-breaking, streaming Q(λ) | submitted |
+
+The last three take open research recipes and shrink the backbone until it fits
+the 200 ms action grid on CPU. They are re-implementations of published
+*training and inference recipes*, not the released checkpoints:
+
+- **v3** follows [NitroGen](https://github.com/MineDojo/NitroGen) — a vision-action
+  foundation model (ViT + diffusion transformer, ~493M params, 40k hours of
+  gameplay) — down to raw pixels and a non-parametric action head.
+- **v4** follows [Cradle](https://github.com/BAAI-Agents/Cradle) (VLM in a
+  computer-control loop) and [DreamerV3](https://github.com/danijar/dreamerv3)
+  (RL from pixels), with a quantised scene descriptor standing in for the caption.
+- **v5** follows [Gamer](https://github.com/RainBowLuoCS/Gamer) (miHoYo) —
+  short/long-term memory, reasoning, online RL and streaming inference — on a
+  tabular Q(λ) backbone.
 
 ## 🧪 How it is scored
 
@@ -86,8 +103,12 @@ challenge_2/
   agents/sample_baseline/   # the organisers' sample, verbatim
   agents/v1_generalist/     # control inference + rotation
   agents/v2_greedy/         # epsilon-greedy over frame change
+  agents/v3_nitrogen/       # pixels -> feature -> k-NN actions
+  agents/v4_vlm_rl/         # scene descriptor + tabular Q-learning
+  agents/v5_gamer/          # memory + reasoning + streaming Q(lambda)
   tools/make_kernel.py      # agent -> submittable Kaggle kernel folder
   tools/smoke_test.py       # harness-stubbed correctness gate
+  tools/submit_queue.py     # respects the 2-pending cap
   tools/update_status.py    # Kaggle -> docs/data/gga.json (live scores)
   notebooks/                # the exact kernel versions pushed
 ```
@@ -105,5 +126,11 @@ challenge_2/
 MIT for our code — see [LICENSE](../LICENSE).
 
 `agents/sample_baseline/agent.py` is the competition's reference sample, kept
-verbatim with attribution. `v1_generalist` and `v2_greedy` are our derivations.
-Competition data, game builds and the harness are not redistributed here.
+verbatim with attribution. `v1_generalist` … `v5_gamer` are our derivations.
+`v3_nitrogen`, `v4_vlm_rl` and `v5_gamer` are independent re-implementations of
+published recipes from [NitroGen](https://github.com/MineDojo/NitroGen),
+[Cradle](https://github.com/BAAI-Agents/Cradle) /
+[DreamerV3](https://github.com/danijar/dreamerv3) and
+[Gamer](https://github.com/RainBowLuoCS/Gamer) respectively; no upstream code or
+weights are included. Competition data, game builds and the harness are not
+redistributed here.

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 13:53 UTC",
-  "best": 874.0,
+  "updated": "2026-12-09 13:55 UTC",
+  "best": 870.9,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -382,7 +382,7 @@
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 874.0,
+      "score": 870.9,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -395,7 +395,8 @@
         853.9,
         774.5,
         794.8,
-        874.0
+        874.0,
+        870.9
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -407,7 +408,7 @@
       "short": "ultra900_luc",
       "official": false,
       "ref": "59602668",
-      "score": 764.9,
+      "score": 790.2,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -417,7 +418,8 @@
         600.0,
         833.6,
         751.4,
-        764.9
+        764.9,
+        790.2
       ],
       "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
@@ -658,8 +660,8 @@
     }
   ],
   "leaderboard": {
-    "score": 874.0,
-    "rank": 342,
+    "score": 600.0,
+    "rank": 589,
     "teams": 1004
   },
   "target": {
@@ -667,8 +669,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 874.0,
-  "gap": -304.6,
+  "ourBest": 870.9,
+  "gap": -301.5,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

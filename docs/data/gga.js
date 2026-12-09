@@ -1,10 +1,10 @@
 window.GGA_DATA = {
-  "updated": "2026-12-09 06:24 UTC",
+  "updated": "2026-12-09 12:18 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": null,
   "rank": null,
-  "teams": 2132,
+  "teams": 2155,
   "topPublic": 0.588,
   "slotsUsed": 2,
   "slotsTotal": 5,
@@ -37,6 +37,32 @@ window.GGA_DATA = {
       "note": "The organisers' reference sample, verbatim. The floor and the correctness proof.",
       "kaggle": "https://www.kaggle.com/code/demonislive/gga-sample-baseline",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/sample_baseline/agent.py"
+    }
+  ],
+  "queued": [
+    {
+      "id": "v3_nitrogen",
+      "name": "v3 NitroGen-lite",
+      "policy": "vision-action · k-NN over pixels",
+      "note": "Pixels to actions, learned online from its own rollouts. Small-backbone version of the NitroGen recipe.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v3_nitrogen/agent.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v3-nitrogen"
+    },
+    {
+      "id": "v4_vlm_rl",
+      "name": "v4 Cradle-lite",
+      "policy": "scene descriptor · tabular Q-learning",
+      "note": "A visual descriptor stands in for the VLM caption; Q-learning over descriptor states is the RL loop.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v4_vlm_rl/agent.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v4-vlm-rl"
+    },
+    {
+      "id": "v5_gamer",
+      "name": "v5 Gamer-lite",
+      "policy": "memory · reasoning · streaming Q(λ)",
+      "note": "Short-term history, long-term memory, loop-breaking and eligibility traces on a tiny backbone.",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v5_gamer/agent.py",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v5-gamer"
     }
   ],
   "held": [

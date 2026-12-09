@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 13:21 UTC",
-  "best": 774.5,
+  "updated": "2026-12-09 13:23 UTC",
+  "best": 794.8,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -382,7 +382,7 @@ window.PTCG_DATA = {
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 774.5,
+      "score": 794.8,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -393,7 +393,8 @@ window.PTCG_DATA = {
         1152.6,
         923.7,
         853.9,
-        774.5
+        774.5,
+        794.8
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -612,8 +613,8 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 774.5,
-    "rank": 444,
+    "score": 794.8,
+    "rank": 430,
     "teams": 1003
   },
   "target": {
@@ -621,8 +622,8 @@ window.PTCG_DATA = {
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 774.5,
-  "gap": -205.1,
+  "ourBest": 794.8,
+  "gap": -225.4,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

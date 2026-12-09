@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 12:56 UTC",
+  "updated": "2026-12-09 13:03 UTC",
   "best": 853.9,
   "teams": 988,
   "rank": 583,
@@ -359,7 +359,7 @@
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 426.8,
+      "score": 481.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -368,7 +368,8 @@
       "history": [
         600.0,
         537.2,
-        426.8
+        426.8,
+        481.7
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -579,7 +580,7 @@
   ],
   "leaderboard": {
     "score": 853.9,
-    "rank": 358,
+    "rank": 357,
     "teams": 1003
   },
   "target": {

@@ -63,6 +63,18 @@ It is still above the public notebook's own 1015 on the same policy family.
 0.35 and 0.55 against Iono in three runs). The cause and the fixed harness are written up in
 [`reports/measurement.md`](../../reports/measurement.md). We only trust ≥100-game paired runs now.
 
+## Code fixes carried into the next build (`v2`)
+
+Neither changes the policy, both remove a way to lose for free:
+
+1. **UTF-8 everywhere.** `ptcg/effects.py` and two reads in `ptcg/rl/search_agent.py` opened files
+   with the platform default encoding. `lingering_effects.json` contains non-ASCII, so on any
+   non-UTF-8 locale (Windows) the import path raised `UnicodeDecodeError` and the agent fell back to
+   its legal-random answer. All reads are now `encoding="utf-8"`.
+2. **The panic valve no longer plays at random.** Below 30 s of overage the wrapper used to answer
+   with `_legal_random(sel)`. It now plays the normal policy with a zero search budget, keeping only
+   the reject-recovery path for genuine rejection loops. Strictly better when the clock is tight.
+
 **Measurement bug found on the way:** the agent resets its overage-clock estimate only on the
 episode-opening deck request (`select is None`). The local engine never sends that request, so in a
 single long process the estimate decayed into panic mode and the agent degraded to random moves —

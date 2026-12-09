@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 13:06 UTC",
-  "best": 853.9,
+  "updated": "2026-12-09 13:13 UTC",
+  "best": 742.3,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 10,
@@ -359,7 +359,7 @@
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 506.7,
+      "score": 528.2,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -369,7 +369,8 @@
         600.0,
         537.2,
         426.8,
-        506.7
+        506.7,
+        528.2
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -381,7 +382,7 @@
       "short": "ultra900",
       "official": false,
       "ref": "59600458",
-      "score": 853.9,
+      "score": 742.3,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -391,7 +392,8 @@
         600.0,
         1152.6,
         923.7,
-        853.9
+        853.9,
+        742.3
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
@@ -403,14 +405,15 @@
       "short": "ultra900_luc",
       "official": false,
       "ref": "59602668",
-      "score": 600.0,
-      "state": "pending",
+      "score": 707.1,
+      "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        600.0
+        600.0,
+        707.1
       ],
       "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
@@ -603,8 +606,8 @@
     }
   ],
   "leaderboard": {
-    "score": 853.9,
-    "rank": 357,
+    "score": 742.3,
+    "rank": 469,
     "teams": 1003
   },
   "target": {
@@ -612,8 +615,8 @@
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 853.9,
-  "gap": -284.5,
+  "ourBest": 742.3,
+  "gap": -172.9,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

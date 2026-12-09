@@ -43,8 +43,8 @@ QUEUE = [
      "GGA v5 gamer - memory + reasoning + streaming Q(lambda) (Gamer recipe, small backbone)"),
 ]
 
-CHECK_EVERY = 900          # seconds between passes in loop mode
-MAX_HOURS = 12
+CHECK_EVERY = int(os.environ.get("SUBMIT_CHECK_EVERY", "900"))
+MAX_HOURS = float(os.environ.get("SUBMIT_MAX_HOURS", "12"))
 
 
 def log(msg: str) -> None:

@@ -4,17 +4,26 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      watch:
+        description: "Hold a runner and poll until the queue is empty (up to 6h)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+# One submitter at a time. Queued jobs wait for the running one, so two watch
+# jobs give ~12h of continuous coverage without overlapping submissions.
 concurrency:
   group: submit-gga-queue
   cancel-in-progress: false
 
 jobs:
-  submit:
+  once:
+    if: ${{ !inputs.watch }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +34,6 @@ jobs:
       - name: Install Kaggle CLI
         run: |
           pip install --quiet 'kaggle==2.2.5' 'kagglesdk>=0.1.38,<1.0' six
-          python -c "import kaggle; print('kaggle', kaggle.__version__)"
 
       - name: Write Kaggle credentials
         env:
@@ -36,6 +44,8 @@ jobs:
           chmod 600 ~/.kaggle/kaggle.json
 
       - name: Submit if a pending slot is free
+        env:
+          PYTHONUNBUFFERED: "1"
         run: python challenge_2/tools/submit_queue.py --once
 
       - name: Commit submission state
@@ -47,7 +57,38 @@ jobs:
           fi
           if git diff --cached --quiet; then
             echo "no new submission"
-          else
-            git commit -m "live: queue submission"
-            git push
+            exit 0
           fi
+          git commit -m "live: queue submission"
+          git pull --rebase --autostash origin main || true
+          git push || true
+
+  watch:
+    if: ${{ inputs.watch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: |
+          pip install --quiet 'kaggle==2.2.5' 'kagglesdk>=0.1.38,<1.0' six
+
+      - name: Write Kaggle credentials
+        env:
+          KAGGLE_JSON: ${{ secrets.KAGGLE_JSON }}
+        run: |
+          mkdir -p ~/.kaggle
+          printf '%s\n' "$KAGGLE_JSON" > ~/.kaggle/kaggle.json
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Poll every 3 minutes until the queue clears
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUBMIT_CHECK_EVERY: "180"
+          SUBMIT_MAX_HOURS: "5.5"
+        run: python challenge_2/tools/submit_queue.py

@@ -58,4 +58,10 @@ notebook's Save & Run All.
 - The scored submission rows are written by the gateway during the rerun. The
   notebook's own run writes a placeholder `submission.parquet` only so the
   version can be submitted at all.
+- **Live data.** `challenge_2/tools/update_status.py` reads the submissions CSV
+  and the public leaderboard, then writes `docs/data/gga.json` and
+  `docs/data/gga.js`. The `update-status` workflow runs it every 15 minutes,
+  commits the data when a score changes, and redeploys `docs/` to Surge. The
+  page polls `data/gga.json` once a minute, so a settled score appears without a
+  manual edit. Pending stays `null`, never a guessed number.
 - No further submissions without explicit approval.

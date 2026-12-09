@@ -36,13 +36,15 @@ jobs:
           chmod 600 ~/.kaggle/kaggle.json
 
       - name: Update site data
-        run: python challenge_1/tools/update_status.py
+        run: |
+          python challenge_1/tools/update_status.py
+          python challenge_2/tools/update_status.py
 
       - name: Commit if scores changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/status.json docs/data/status.js
+          git add docs/data/status.json docs/data/status.js docs/data/gga.json docs/data/gga.js
           if git diff --cached --quiet; then
             echo "no score change"
           else

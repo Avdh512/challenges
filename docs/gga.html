@@ -45,13 +45,13 @@
     </div>
 
     <div class="status-strip">
-      <div class="item"><span class="k">Public score</span><span class="v lime" id="stat-public">pending</span></div>
-      <div class="item"><span class="k">Teams</span><span class="v cyan">2,130</span></div>
-      <div class="item"><span class="k">Best public agent</span><span class="v">~0.47</span></div>
-      <div class="item"><span class="k">Submissions today</span><span class="v" id="stat-subs">2 / 5</span></div>
+      <div class="item"><span class="k">Our best</span><span class="v lime" id="stat-best">pending</span></div>
+      <div class="item"><span class="k">Rank</span><span class="v cyan" id="stat-rank">— / 2,132</span></div>
+      <div class="item"><span class="k">Best public agent</span><span class="v" id="stat-top">0.588</span></div>
+      <div class="item"><span class="k">Submissions today</span><span class="v" id="stat-slots">2 / 5</span></div>
       <div class="item"><span class="k">Deadline</span><span class="v">2027-03-01</span></div>
     </div>
-    <p class="status-foot">GPU not required · decisions under 10 ms · 200 ms action grid · one agent plays every game.</p>
+    <p class="status-foot">Updated <span id="updated">—</span> · GPU not required · decisions under 10 ms · 200 ms action grid · one agent plays every game.</p>
 
     <div class="notice">
       <span class="k">Disclosure</span>
@@ -67,39 +67,10 @@
         <div class="kicker">Live board</div>
         <h2 class="h2">Sample floor vs our code</h2>
       </div>
-      <p class="section-note">Public leaderboard, highest first. The sample is the target we start from; v1 and v2 are ours. Scores settle after the gateway rerun.</p>
+      <p class="section-note">Public leaderboard, highest first. The sample is the floor; v1 and v2 are ours. Scores settle after the gateway rerun, so a queued run shows a dash, never a guess.</p>
     </div>
-    <div class="card">
-      <div class="run-table-wrap">
-        <table class="run-table">
-          <thead><tr><th>Entry</th><th>Policy</th><th>Status</th><th>Public</th><th>Note</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><b>v2 greedy</b> <span class="tag lime">ours</span></td>
-              <td>ε-greedy over frame delta</td>
-              <td>running</td>
-              <td class="num">—</td>
-              <td>Exploits the macro action that moved the screen most; explores one turn in five.</td>
-            </tr>
-            <tr>
-              <td><b>v1 generalist</b> <span class="tag cyan">ours</span></td>
-              <td>control inference + rotation</td>
-              <td>held</td>
-              <td class="num">—</td>
-              <td>Keyboard/mouse profile from the brief, directions rotate, fire held in mouse games.</td>
-            </tr>
-            <tr>
-              <td><b>sample baseline</b> <span class="tag amber">official</span></td>
-              <td>Space · Enter · click · hold Right</td>
-              <td>scored</td>
-              <td class="num" id="baseline-score">pending</td>
-              <td>Reference sample shipped with the competition. The floor.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="chart-note">Mean of per-game normalised scores, 0–1. Unrun games count as zero, exactly as on the leaderboard.</p>
-    </div>
+    <div id="live-grid" class="grid cols-3"></div>
+    <p class="chart-note">Mean of per-game normalised scores, 0–1. Unrun games count as zero, exactly as on the leaderboard.</p>
   </section>
 
   <section id="lab" class="wrap section">
@@ -137,38 +108,7 @@
       </div>
       <p class="section-note">Published briefs and references. These are the regression set — the private split is the competition.</p>
     </div>
-    <div class="grid cols-3">
-      <div class="card">
-        <div class="top"><span class="tag lime">Action</span><span class="tag">ref 5,760</span></div>
-        <h3>Asteroid Capitalist</h3>
-        <p>Fly, aim with the mouse, hold fire. Score is dollars from kills. The sample never fires; the greedy agent learns that the button changes the frame.</p>
-      </div>
-      <div class="card">
-        <div class="top"><span class="tag cyan">Adventure</span><span class="tag">ref 902</span></div>
-        <h3>Blarglike</h3>
-        <p>Turn-based dungeon. Every press is one grid step and every step costs battery. A held key is a mistake here; fresh key-downs are the only way to move.</p>
-      </div>
-      <div class="card">
-        <div class="top"><span class="tag violet">Strategy</span><span class="tag">ref 600</span></div>
-        <h3>Cavebots</h3>
-        <p>Dig, build, defend. Score is seconds survived. Click-heavy, modal, and the hardest game for a control prior without a map.</p>
-      </div>
-      <div class="card">
-        <div class="top"><span class="tag amber">Racing</span><span class="tag">ref 781</span></div>
-        <h3>Off Line</h3>
-        <p>Stay on the green line. Space starts and restarts; arrows steer. Acceleration is the difference between a run and a stall.</p>
-      </div>
-      <div class="card">
-        <div class="top"><span class="tag">Metric</span><span class="tag">0–1</span></div>
-        <h3>How it is scored</h3>
-        <p><code>(raw − floor) / (reference − floor)</code>, clamped. The idle agent sets the floor, so doing nothing earns zero. The mean over games is the leaderboard.</p>
-      </div>
-      <div class="card">
-        <div class="top"><span class="tag">Budget</span><span class="tag">5 / day</span></div>
-        <h3>The rule we keep</h3>
-        <p>One approved submission at a time. Kernel-only, two scored, 540 minutes of runtime. The log records every spend.</p>
-      </div>
-    </div>
+    <div id="games-grid" class="grid cols-3"></div>
   </section>
 
   <section id="plan" class="wrap section">
@@ -179,13 +119,7 @@
       </div>
       <p class="section-note">Diagnose, validate, ship, settle, iterate. One change at a time.</p>
     </div>
-    <div class="phases">
-      <div class="card"><div class="top"><span class="tag lime">01</span></div><h3>Read the harness</h3><p>Contract, timing grid, tool schemas, the real scoring code.</p></div>
-      <div class="card"><div class="top"><span class="tag cyan">02</span></div><h3>Keep the sample</h3><p>Run the official agent verbatim. It is the floor and the correctness proof.</p></div>
-      <div class="card"><div class="top"><span class="tag violet">03</span></div><h3>Add a prior</h3><p>Control profile, rotation, fire, freeze recovery: v1.</p></div>
-      <div class="card"><div class="top"><span class="tag amber">04</span></div><h3>Make it greedy</h3><p>Frame change as immediate reward; ε-greedy over macros: v2.</p></div>
-      <div class="card"><div class="top"><span class="tag">05</span></div><h3>Measure, then model</h3><p>Score v2, find where the prior is blind, then spend the model budget there.</p></div>
-    </div>
+    <div id="phases" class="phases"></div>
   </section>
 
   <section id="log" class="wrap section">
@@ -196,23 +130,7 @@
       </div>
       <p class="section-note">Short entries. What changed, what broke, what we learned.</p>
     </div>
-    <div class="timeline">
-      <div class="card" style="margin:0 0 12px 26px">
-        <div class="top"><span class="tag lime">2026-12-09</span><span class="tag">submission 59585614</span></div>
-        <h3>Baseline in flight</h3>
-        <p>The organisers' sample was packaged as a kernel and submitted once. The gateway rerun writes the real per-game rows; the notebook's own run only writes the placeholder parquet that makes the version submittable.</p>
-      </div>
-      <div class="card" style="margin:0 0 12px 26px">
-        <div class="top"><span class="tag cyan">2026-12-09</span><span class="tag">v2 greedy</span></div>
-        <h3>Frame change as reward</h3>
-        <p>v2 replaces the fixed key with an ε-greedy bandit over movement, fire, Space and a centre click. The reward is the mean absolute difference of a 32×24 grayscale thumbnail. Frozen frames still replay the opener.</p>
-      </div>
-      <div class="card" style="margin:0 0 12px 26px">
-        <div class="top"><span class="tag amber">2026-12-09</span><span class="tag">guardrail</span></div>
-        <h3>One submission per approval</h3>
-        <p>The daily budget is five. The entry rule is simple: no submission without an explicit go-ahead, and every spend gets a dated line in the experiment log.</p>
-      </div>
-    </div>
+    <div id="timeline" class="timeline"></div>
   </section>
 
   <section class="wrap section">
@@ -258,12 +176,7 @@
   </div>
 </footer>
 
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 1400);
-</script>
+<script src="data/gga.js"></script>
+<script src="assets/gga.js"></script>
 </body>
 </html>

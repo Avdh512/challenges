@@ -88,6 +88,7 @@ challenge_2/
   agents/v2_greedy/         # epsilon-greedy over frame change
   tools/make_kernel.py      # agent -> submittable Kaggle kernel folder
   tools/smoke_test.py       # harness-stubbed correctness gate
+  tools/update_status.py    # Kaggle -> docs/data/gga.json (live scores)
   notebooks/                # the exact kernel versions pushed
 ```
 

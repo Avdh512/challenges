@@ -1,35 +1,38 @@
-"""Submit queued GGA kernels as pending slots free up.
+"""Submit the queued GGA kernels as pending slots free up.
 
 Kaggle code competitions allow at most **2 pending submissions per team**. This
-script keeps a queue of (kernel, version) pairs, polls the submission list, and
-submits the next one whenever `pending < 2`. It never exceeds the daily cap: on a
-"submission limit" error it stops instead of retrying.
+script keeps a queue of (kernel, version, message) triples, checks how many of
+our submissions are still pending, and submits only as many as fit.
 
-State is written to `challenge_2/tools/submit_state.json` so a restart does not
-double-submit.
+Two modes:
 
-Usage:
-    python challenge_2/tools/submit_queue.py
+    python challenge_2/tools/submit_queue.py          # loop every 15 min
+    python challenge_2/tools/submit_queue.py --once   # one pass, for CI
 
-The queue is the three v3/v4/v5 kernels. Run it in the background; it prints a
-timestamped line per check and per submission.
+The CI workflow (`.github/workflows/submit-queue.yml`) runs `--once` every 15
+minutes, so the handoff continues when the laptop is closed. Deduplication is
+derived from the submissions list itself: if a message is already there, that
+kernel is treated as submitted. No local state is required.
+
+A "Submission not allowed ... pending submissions" or daily-limit error is
+treated as "come back later"; the script never retries in a tight loop.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import datetime
 import io
 import json
 import os
-import shutil
 import subprocess
 import sys
-import time
 
 COMP = "generalist-gaming-agent"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STATE = os.path.join(ROOT, "challenge_2", "tools", "submit_state.json")
 KAGGLE = [sys.executable, "-m", "kaggle"]
+MAX_PENDING = 2
 
 QUEUE = [
     ("demonislive/gga-v3-nitrogen", 1,
@@ -40,22 +43,22 @@ QUEUE = [
      "GGA v5 gamer - memory + reasoning + streaming Q(lambda) (Gamer recipe, small backbone)"),
 ]
 
-CHECK_EVERY = 240          # seconds between pending checks
+CHECK_EVERY = 900          # seconds between passes in loop mode
 MAX_HOURS = 12
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+    print(f"[{datetime.datetime.now(datetime.timezone.utc).strftime('%H:%M:%SZ')}] {msg}", flush=True)
 
 
-def rows():
+def rows() -> dict[str, dict]:
     proc = subprocess.run(
         KAGGLE + ["competitions", "submissions", "-c", COMP, "--format", "csv"],
         capture_output=True, text=True,
     )
     if proc.returncode != 0:
-        log("submissions query failed: " + proc.stderr.strip()[:200])
-        return None
+        log("submissions query failed: " + (proc.stderr or proc.stdout).strip()[:300])
+        return {}
     out = {}
     for row in csv.DictReader(io.StringIO(proc.stdout.lstrip("\ufeff"))):
         clean = {(k or "").replace("\ufeff", "").strip(): (v or "").strip() for k, v in row.items()}
@@ -64,81 +67,91 @@ def rows():
     return out
 
 
-def pending_count():
-    data = rows()
-    if data is None:
-        return None
+def pending_count(data: dict[str, dict]) -> int:
     return sum(1 for r in data.values() if "PENDING" in (r.get("status") or "").upper())
 
 
-def submit(kernel: str, version: int, message: str):
-    """Return (ok, info). Uses the CLI so the auth path matches the competition."""
+def submit(kernel: str, version: int, message: str) -> tuple[bool, str]:
     proc = subprocess.run(
         KAGGLE + ["competitions", "submit", "-c", COMP, "-k", kernel,
                   "-v", str(version), "-f", "submission.parquet", "-m", message],
         capture_output=True, text=True,
     )
-    text = (proc.stdout + proc.stderr).strip()
-    if proc.returncode == 0:
-        return True, text
-    return False, text
+    return proc.returncode == 0, (proc.stdout + proc.stderr).strip()
 
 
-def load_state():
+def _save_state(entry: dict) -> None:
+    state = {}
     if os.path.exists(STATE):
-        with open(STATE, encoding="utf-8") as f:
-            return json.load(f)
-    return {"submitted": {}, "failed": {}}
-
-
-def save_state(state):
+        try:
+            with open(STATE, encoding="utf-8") as f:
+                state = json.load(f)
+        except Exception:
+            state = {}
+    state.setdefault("submitted", {}).update(entry)
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)
         f.write("\n")
 
 
-def main() -> None:
-    state = load_state()
-    started = time.time()
-    queue = list(QUEUE)
-    while queue and time.time() - started < MAX_HOURS * 3600:
-        kernel, version, message = queue[0]
-        if kernel in state["submitted"]:
-            queue.pop(0)
-            continue
-        pending = pending_count()
-        if pending is None:
-            time.sleep(CHECK_EVERY)
-            continue
-        log(f"pending={pending} next={kernel}")
-        if pending >= 2:
-            time.sleep(CHECK_EVERY)
-            continue
+def run_once() -> int:
+    """One pass. Returns 0 on success (including nothing to do)."""
+    data = rows()
+    if not data:
+        return 0
+    pending = pending_count(data)
+    seen = {(r.get("description") or "").strip() for r in data.values()}
+    todo = [q for q in QUEUE if q[2] not in seen]
+    log(f"pending={pending}/{MAX_PENDING} todo={len(todo)}")
+    if pending >= MAX_PENDING or not todo:
+        return 0
+
+    capacity = MAX_PENDING - pending
+    for kernel, version, message in todo[:capacity]:
         ok, info = submit(kernel, version, message)
-        if ok:
-            ref = ""
-            for line in info.splitlines():
-                if "Submission ref:" in line:
-                    ref = line.split(":", 1)[1].strip()
-            state["submitted"][kernel] = {"ref": ref, "at": datetime.datetime.now().isoformat(timespec="seconds")}
-            save_state(state)
-            log(f"submitted {kernel} ref={ref or '?'}")
-            queue.pop(0)
-            time.sleep(30)
-        else:
+        if not ok:
             low = info.lower()
-            state["failed"][kernel] = {"info": info[-800:], "at": datetime.datetime.now().isoformat(timespec="seconds")}
-            save_state(state)
-            log(f"submit failed for {kernel}: {info[-300:]}")
-            if "limit" in low and "pending" not in low:
-                log("daily or scored limit reached; stopping")
-                return
-            time.sleep(CHECK_EVERY)
-    if queue:
-        log("queue remains: " + ", ".join(k for k, _, _ in queue))
-    else:
-        log("queue empty; all queued kernels submitted")
+            if "pending submissions" in low:
+                log("slot filled by another run; stopping")
+                return 0
+            if "limit" in low:
+                log("daily/scored limit reached; stopping")
+                return 0
+            log(f"submit failed for {kernel}: {info[-400:]}")
+            return 1
+        ref = ""
+        for line in info.splitlines():
+            if "Submission ref:" in line:
+                ref = line.split(":", 1)[1].strip()
+        _save_state({kernel: {"ref": ref, "at": datetime.datetime.now(datetime.timezone.utc)
+                              .isoformat(timespec="seconds")}})
+        log(f"submitted {kernel} ref={ref or '?'}")
+    return 0
+
+
+def loop() -> int:
+    started = datetime.datetime.now(datetime.timezone.utc)
+    while True:
+        run_once()
+        data = rows()
+        if data:
+            seen = {(r.get("description") or "").strip() for r in data.values()}
+            if all(q[2] in seen for q in QUEUE):
+                log("queue empty; all kernels submitted")
+                return 0
+        if (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds() > MAX_HOURS * 3600:
+            log("time budget exhausted; remaining queue stays for the next run")
+            return 0
+        import time
+        time.sleep(CHECK_EVERY)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true", help="one pass, then exit (CI mode)")
+    args = ap.parse_args()
+    return run_once() if args.once else loop()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

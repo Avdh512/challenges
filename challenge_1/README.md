@@ -132,8 +132,9 @@ We keep it as a labelled reference point: it shows the gap is the **policy class
 
 | Entry | What it is | Ref | Rating |
 |---|---|---|---|
-| `v5` | our rule core, crash-free | **59600446** | **537.2** (our best rule agent) |
+| `v5` | our rule core, crash-free | **59600446** | **537.2** peak · 506.7 now (our best rule agent) |
 | `ultra900` | public PPO baseline, labelled | **59600458** | **923.7 now** — peaked **1152.6, rank 42 / 1003** |
+| `ultra900-lucario` | same policy, Lucario deck | **59602668** | settling (600 seed) |
 
 **Provenance of `ultra900`** (nobody should have to guess): PPO checkpoint by **Dipam Chakraborty**
 (MIT) → Playground port by **Cristobal Tudela** (MIT) → BO3 fix + R2 new-card embeddings by

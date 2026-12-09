@@ -1,9 +1,9 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 13:03 UTC",
+  "updated": "2026-12-09 13:05 UTC",
   "best": 853.9,
   "teams": 988,
   "rank": 583,
-  "totalSubmissions": 9,
+  "totalSubmissions": 10,
   "validationGames": 1600,
   "crashes": 0,
   "submissions": [
@@ -359,7 +359,7 @@ window.PTCG_DATA = {
       "short": "v5",
       "official": false,
       "ref": "59600446",
-      "score": 481.7,
+      "score": 506.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -369,7 +369,7 @@ window.PTCG_DATA = {
         600.0,
         537.2,
         426.8,
-        481.7
+        506.7
       ],
       "note": "v9 core + ATTACH_FROM crash fix (the bug that killed a decision in most games) + guarded card lookups + legal-action safety. 22-18 vs testrun_3, 0 fails, 0.28 ms/decision. Lookahead ships disabled. Submitted 2026-12-09 (ref 59600446).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/v5_search_2026-12-09_1735/main.py",
@@ -395,6 +395,25 @@ window.PTCG_DATA = {
       ],
       "note": "Not our policy: public PPO token-transformer baseline (Dipam Chakraborty / Cristobal Tudela / Akmal Xodarev), newcard_extended. 21.9 MB bundle, preflight 2-0 in both seats, 0 fallback errors. Reference point for how far a learned policy is ahead of rules. Submitted 2026-12-09 (ref 59600458).",
       "code": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle",
+      "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
+    },
+    {
+      "id": "ultra900_luc",
+      "name": "ultra900-lucario",
+      "short": "ultra900_luc",
+      "official": false,
+      "ref": "59602668",
+      "score": 600.0,
+      "state": "pending",
+      "composite": null,
+      "meta": null,
+      "rr": null,
+      "vsv4": null,
+      "history": [
+        600.0
+      ],
+      "note": "Same public PPO policy as ultra900, deck swapped to the official Mega Lucario list. 0.650 vs official Iono over 100 paired games vs 0.420 for the shipped deck (+0.23). Submitted 2026-12-09 (ref 59602668).",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_lucario_2026-12-09/main.py",
       "kaggle": "https://www.kaggle.com/code/demonislive/ptcg-ultra900-bundle"
     }
   ],
@@ -565,7 +584,10 @@ window.PTCG_DATA = {
         "Tried the bundle's own <code>search_agent</code> (turn mode, value-head leaves): <b>29–31</b> vs the shipped policy in 60 games, 4× slower. The author ships it disabled for a reason.",
         "<b>Measurement bug:</b> the PPO agent resets its clock only on the episode-opening deck request, which the local engine never sends — long local batches decayed into panic mode. 80 “games” said 0.025 vs Iono; with the fix it is <b>0.55</b>. Harness fixed, old numbers discarded.",
         "Remaining: 3 slots. Nothing on the PPO side beats its own policy; deck variants are being measured under the fixed harness.",
-        "So far today the ladder took <b>ultra900</b> from 600 seed → 1064 → <b>1152.6 (rank 42)</b> → 923.7. Best-of-day rank <b>42 / 1003</b>."
+        "So far today the ladder took <b>ultra900</b> from 600 seed → 1064 → <b>1152.6 (rank 42)</b> → 923.7. Best-of-day rank <b>42 / 1003</b>.",
+        "Deck test under the fixed harness: the public model with the <b>Lucario list</b> beats official Iono <b>0.650</b> (65-35, 100 games) vs <b>0.420</b> for the shipped Ogerpon deck — +0.23, twice the noise floor.",
+        "Choice test: forcing \"go first\" 0.350, model-decides 0.367, forcing \"go second\" 0.350 over 60 games each — <b>no signal</b>, so the shipped behaviour stays.",
+        "Submitted <b>ultra900-lucario</b> (ref <b>59602668</b>) as slot 3: same policy, only <code>deck.csv</code> changed."
       ],
       "tags": [
         "crash fix",
@@ -574,13 +596,15 @@ window.PTCG_DATA = {
         "ultra900",
         "1064.1 → 1152.6",
         "rank 42",
-        "harness fix"
+        "harness fix",
+        "Lucario deck",
+        "ultra900-lucario"
       ]
     }
   ],
   "leaderboard": {
     "score": 853.9,
-    "rank": 357,
+    "rank": 356,
     "teams": 1003
   },
   "target": {

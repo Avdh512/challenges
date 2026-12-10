@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-09 14:23 UTC",
-  "best": 870.9,
+  "updated": "2026-12-10 05:11 UTC",
+  "best": 879.7,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,7 +431,7 @@ window.PTCG_DATA = {
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 783.6,
+      "score": 879.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -439,7 +439,8 @@ window.PTCG_DATA = {
       "vsv4": null,
       "history": [
         600.0,
-        783.6
+        783.6,
+        879.7
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -451,7 +452,7 @@ window.PTCG_DATA = {
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 762.1,
+      "score": 871.7,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -459,7 +460,8 @@ window.PTCG_DATA = {
       "vsv4": null,
       "history": [
         600.0,
-        762.1
+        762.1,
+        871.7
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -662,17 +664,17 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 783.6,
-    "rank": 441,
-    "teams": 1004
+    "score": 879.7,
+    "rank": 336,
+    "teams": 1009
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 870.9,
-  "gap": -301.5,
+  "ourBest": 879.7,
+  "gap": -310.3,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

@@ -5,7 +5,8 @@
 **Author:** Avdhesh Kumar Sharma (`demonislive` on Kaggle, `Avdh512` on GitHub)
 **Entry:** Challenge 2 — Generalist Gaming Agent (GARC), Kaggle Research competition
 **Date:** 2026-12-09
-**Status:** five runs on 2026-12-09 — sample baseline, v2 greedy, and three lineage agents (v3 NitroGen-lite, v4 Cradle-lite, v5 Gamer-lite); scores pending
+**Status:** five runs submitted and settled on 2026-12-09–10 — sample 0.001,
+v3 0.014, v2 0.018, v4 0.019, v5 0.023; public rank 2,096 of 2,239
 **Code:** [`agents/`](agents) · **Plan:** [`PLAN.md`](PLAN.md) · **Log:** [`docs/experiment-log.md`](docs/experiment-log.md)
 
 ---
@@ -32,8 +33,11 @@ backbone until it fits the 200 ms action grid on a CPU, so the published ideas
 can be tested inside the harness rather than described outside it. We report the
 baseline's leaderboard result, the design constraints imposed by the harness, and
 the measurement protocol we will use for the next iteration. The central claim is
-modest and testable: **on an unseen-game benchmark, a cheap control prior buys
-more than a large model used badly, and a held key is a bug, not a policy.**
+modest and testable, and the measurement is now in: **a cheap control prior beats
+the organisers' sample by 14–23×, but every variant we built lands inside a 0.009
+band (0.014–0.023) while the leaderboard median is 0.314 and the leader is 0.588.
+On this benchmark the binding constraint is perception, not scheduling, and a held
+key is still a bug.**
 
 ---
 
@@ -343,59 +347,77 @@ over the games in the run'S split, with unrun games counting as zero.
 
 ## 6. Results
 
-### 6.1 Baseline
+All five runs are scored. The public leaderboard is the only number we report.
 
-| Item | Value |
-|---|---|
-| Submission ref | 59585614 |
-| Kernel | `demonislive/gga-sample-baseline` v1 |
-| Policy | sample: Space, Enter, click, hold `ArrowRight` |
-| Public score | **pending at the time of writing** (gateway rerun) |
-| Submission slots used | 1 of 5 (2026-12-09) |
+### 6.1 The ladder
 
-The baseline's score is the floor for every later entry. It should be low. The
-sample never aims, never fires in the Action game, never reads a brief, and
-never restarts after a death; on three of the four public games the held right
-arrow is either a wall bump or a steering input with no throttle.
+| Run | Ref | Policy | Public score | Δ vs sample |
+|---|---|---|---:|---:|
+| sample baseline | 59585614 | Space, Enter, click, hold `ArrowRight` | **0.001** | — |
+| v3 NitroGen-lite | 59601858 | pixels → 247-byte feature → k-NN actions | **0.014** | 14× |
+| v2 greedy | 59585986 | ε-greedy over frame-delta reward | **0.018** | 18× |
+| v4 Cradle-lite | 59602680 | 12-bit descriptor + tabular Q-learning | **0.019** | 19× |
+| v5 Gamer-lite | 59622142 | memory + reasoning + streaming Q(λ) | **0.023** | 23× |
 
-### 6.2 v2 greedy
+**Our best is 0.023, rank 2,096 of 2,239 teams.** The leader is 0.588, the
+median team is 0.314, and 1,612 teams are above 0.1. A public notebook tuned only
+on the sample games reports 0.196 — more than eight times our best.
 
-| Item | Value |
-|---|---|
-| Submission ref | 59585986 |
-| Kernel | `demonislive/gga-v2-greedy` v1 |
-| Policy | ε-greedy over frame-change reward |
-| Public score | **pending at the time of writing** (gateway rerun) |
-| Submission slots used | 2 of 5 (2026-12-09) |
+### 6.2 What the spread says
 
-The comparison that matters is per game, not in the mean: does the greedy
-bandit beat the held-right sample on the Action game (where firing matters) and
-on Racing (where throttle matters), and does it lose on the turn-based dungeon
-(where a changing screen is not the same as progress)? That is the measurement
-the next iteration starts from.
+The four non-sample agents occupy a **0.009 band** (0.014–0.023) on a benchmark
+whose leaderboard spans 0.588. That is not four different ideas; statistically it
+is one idea measured four times. The ordering — v5 > v4 ≈ v2 > v3 — is weak
+evidence at best, and we do not claim it is significant.
 
-### 6.3 v3 / v4 / v5 — the lineage batch
+Two things do survive the noise:
 
-| Item | Value |
-|---|---|
-| Kernels | `demonislive/gga-v3-nitrogen`, `-v4-vlm-rl`, `-v5-gamer` (all v1, COMPLETE) |
-| Policies | pixels→k-NN actions · descriptor + Q-learning · memory + Q(λ) |
-| Public score | **pending at the time of writing** (gateway rerun) |
-| Submission slots used | 5 of 5 (2026-12-09) |
+1. **The sample is a true floor.** 0.001 is what "press Space and hold Right"
+   earns: essentially nothing. Any agent that moves at all beats it, which means
+   the baseline's only job — proving the packaging — is done.
+2. **Every cheap prior we tried hits the same ceiling.** Adding memory, eligibility
+   traces, a scene descriptor, or pixel features changes the score by less than
+   one hundredth. The bottleneck is not the scheduler, the reward signal, or the
+   action library. It is that none of these agents can *see*: no object detection,
+   no score reading, no map, no understanding of the brief beyond a keyword scan.
 
-All three kernels compiled and finished their Save & Run All pass, writing the
-placeholder parquet. Kaggle enforces **at most two pending submissions per
-team**, so the last three enter as the earlier runs settle; the queue is
-automated in `tools/submit_queue.py` and never exceeds the daily cap. The honest
-read is that this is a breadth-first day: five distinct hypotheses, one shared
-harness, and a per-game comparison once the gateway returns. No score is claimed
-before it is seen.
+### 6.3 The honest negative result
+
+Frame change is not reward. A screen that moves can be a wall bump, an animation,
+or a menu transition, and a screen that is static can be a turn-based game waiting
+for input. Both v2 (direct bandit on delta) and v4/v5 (Q-learning on delta plus
+novelty) learned this the hard way, and they all converged to the same score.
+
+A 12-bit luma descriptor is not perception. Two completely different game states
+quantise to the same 12 bits routinely, so the Q-table aliases and the policy
+cannot distinguish "in the menu" from "dead" from "mid-level". Increasing memory
+(v5) does not fix aliasing; it only remembers aliased states longer.
+
+The three lineage variants are therefore best read as **infrastructure
+validations**, not as competitive entries: the NitroGen, Cradle/DreamerV3 and
+Gamer recipes all fit inside the 200 ms grid on CPU, all pass the contract, and
+all beat the sample — while scoring far below anything that perceives the screen.
+
+### 6.4 Cost
+
+Five submissions, the full daily budget, on day one. Total wall clock from first
+kernel push to last scored run: about 16 hours, of which ~9 was Kaggle's rerun
+queue. No run errored, no submission was wasted on a bad package, and the
+two-pending cap was respected by an automated watcher rather than by hand.
 
 ---
 
 ## 7. Discussion
 
-Three things are already clear from the harness, independent of the score.
+Four things are now measured rather than assumed.
+
+**Perception is the whole game.** Our scores span 0.001–0.023; the leaderboard
+median is 0.314 and the leader is 0.588. Every architectural difference we tried —
+k-NN over pixels, Q-learning over a descriptor, eligibility traces, memory — moved
+the score by less than 0.01. What separates the top of that board from us is not
+a better action scheduler. It is an agent that can read the screen: find the
+player, find the target, read the score, recognise a menu. Until the agent can do
+that, extra policy machinery is rearranging deck chairs.
 
 **Latency is a first-class part of the policy.** A 300 ms decision does not just
 cost 300 ms; it moves the reply to a later grid point and hands the game a free
@@ -412,14 +434,15 @@ thinks in single clicks cannot.
 published briefs and references. It is easy to write four scripts and call it a
 generalist. The private split is the point of the competition, and the public
 notebooks that report a large gap between sample-game scores and transfer scores
-are the warning.
+are the warning. Our 0.023 is a public score; we expect it to move, and not
+necessarily up.
 
 ---
 
 ## 8. Limitations
 
-- v1 is a heuristic. It has no memory of the map, no object detection, and no
-  notion of a goal beyond "keep moving and keep firing."
+- All five agents are blind in the sense that matters: no object detection, no
+  OCR, no map, no target. They act on global image statistics.
 - The freeze detector uses exact JPEG equality; a game that re-renders a
   timestamp or a blinking cursor will never look frozen.
 - The mouse sweep is blind. It does not aim at anything; it only guarantees that
@@ -428,20 +451,24 @@ are the warning.
   says "steer with A and D" but never says "mouse" will be treated as
   keyboard-first, which is correct, but a brief that says "click to move" will
   be treated as mouse-first even if holding the button is wrong.
-- One seed, one episode per game, one submission. The variance of the benchmark
-  is unmeasured here.
+- One episode per game, one submission per agent. The benchmark variance is
+  unmeasured, so the 0.009 spread between our four agents is not a ranking.
+- Per-game scores are not exposed by the Kaggle CLI, so we cannot say which game
+  each agent won. The mean is all we have.
 
 ---
 
 ## 9. Future work
 
-1. **Score v1** on the public split and compare it with the baseline,
-   game by game, not just in the mean.
-2. **Add a cheap visual state machine** — frame-difference regions, a "menu vs
-   play" classifier, and a death detector — before adding a model.
-3. **Spend the model where the prior is blind.** The turn-based dungeon and the
-   strategy game are the candidates; the Action and Racing games are mostly a
-   control problem.
+1. **Buy perception first.** A small object detector or a quantised VLM that
+   reports "player here, target there, HUD value N" is the single change most
+   likely to move the score. Everything else is downstream of it.
+2. **Use a real reward.** The game's own state — score, health, level — is the
+   signal to learn from, not frame differencing. The harness exposes it in the
+   episode result; an agent that reads the HUD can construct it online.
+3. **Then re-run the recipes.** NitroGen, Cradle and Gamer all assume a visual
+   encoder. Give them one and the comparison becomes meaningful; today it is
+   four schedulers arguing about a blank screen.
 4. **Measure latency directly.** Log `wall_latency_s` and the frame a reply took
    effect at, and treat the distribution as part of the policy's cost.
 5. **Keep the log.** Every submission gets a date, a change, and a settled

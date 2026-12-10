@@ -1,15 +1,47 @@
 {
-  "updated": "2026-12-10 05:11 UTC",
+  "updated": "2026-12-10 08:02 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
-  "best": 0.019,
-  "rank": 2109,
-  "teams": 2233,
+  "best": 0.023,
+  "rank": 2096,
+  "teams": 2239,
   "topPublic": 0.588,
   "slotsUsed": 0,
   "slotsTotal": 5,
   "scoredLimit": 2,
   "submissions": [
+    {
+      "id": "v5_gamer",
+      "name": "v5 Gamer-lite",
+      "short": "v5",
+      "ref": "59622142",
+      "official": false,
+      "policy": "memory · reasoning · streaming Q(λ)",
+      "state": "scored",
+      "score": 0.023,
+      "history": [
+        0.023
+      ],
+      "note": "Short-term history, long-term memory, loop-breaking and eligibility traces on a tiny backbone. Gamer's recipe, shrunk to tabular Q(λ).",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v5-gamer",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v5_gamer/agent.py"
+    },
+    {
+      "id": "v4_vlm_rl",
+      "name": "v4 Cradle-lite",
+      "short": "v4",
+      "ref": "59602680",
+      "official": false,
+      "policy": "scene descriptor · tabular Q-learning",
+      "state": "scored",
+      "score": 0.019,
+      "history": [
+        0.019
+      ],
+      "note": "A 12-bit luma descriptor stands in for the VLM caption; Q-learning over those states is the RL loop.",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v4-vlm-rl",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v4_vlm_rl/agent.py"
+    },
     {
       "id": "v2_greedy",
       "name": "v2 greedy",
@@ -25,6 +57,22 @@
       "note": "Exploits the macro action that moved the screen most; explores one turn in five.",
       "kaggle": "https://www.kaggle.com/code/demonislive/gga-v2-greedy",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v2_greedy/agent.py"
+    },
+    {
+      "id": "v3_nitrogen",
+      "name": "v3 NitroGen-lite",
+      "short": "v3",
+      "ref": "59601858",
+      "official": false,
+      "policy": "vision-action · k-NN over pixels",
+      "state": "scored",
+      "score": 0.014,
+      "history": [
+        0.014
+      ],
+      "note": "Pixels to actions, learned online from its own rollouts. NitroGen's loop on a 247-byte feature and a k-NN head.",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v3-nitrogen",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v3_nitrogen/agent.py"
     },
     {
       "id": "sample_baseline",
@@ -43,32 +91,7 @@
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/sample_baseline/agent.py"
     }
   ],
-  "queued": [
-    {
-      "id": "v3_nitrogen",
-      "name": "v3 NitroGen-lite",
-      "policy": "vision-action · k-NN over pixels",
-      "note": "Pixels to actions, learned online from its own rollouts. Small-backbone version of the NitroGen recipe.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v3_nitrogen/agent.py",
-      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v3-nitrogen"
-    },
-    {
-      "id": "v4_vlm_rl",
-      "name": "v4 Cradle-lite",
-      "policy": "scene descriptor · tabular Q-learning",
-      "note": "A visual descriptor stands in for the VLM caption; Q-learning over descriptor states is the RL loop.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v4_vlm_rl/agent.py",
-      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v4-vlm-rl"
-    },
-    {
-      "id": "v5_gamer",
-      "name": "v5 Gamer-lite",
-      "policy": "memory · reasoning · streaming Q(λ)",
-      "note": "Short-term history, long-term memory, loop-breaking and eligibility traces on a tiny backbone.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v5_gamer/agent.py",
-      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v5-gamer"
-    }
-  ],
+  "queued": [],
   "held": [
     {
       "id": "v1_generalist",
@@ -140,41 +163,63 @@
     {
       "n": "02",
       "title": "Keep the sample",
-      "text": "Run the official agent verbatim. It is the floor and the correctness proof.",
+      "text": "Official agent verbatim. Scored <b>0.001</b>: the floor, exactly as expected.",
       "state": "done"
     },
     {
       "n": "03",
       "title": "Add a prior",
-      "text": "Control profile, rotation, fire, freeze recovery: v1.",
+      "text": "Control profile, rotation, fire, freeze recovery: v1. Held for comparison.",
       "state": "done"
     },
     {
       "n": "04",
       "title": "Make it greedy",
-      "text": "Frame change as immediate reward; ε-greedy over macros: v2.",
-      "state": "now"
+      "text": "Frame change as reward; ε-greedy over macros: v2, scored <b>0.018</b>.",
+      "state": "done"
     },
     {
       "n": "05",
-      "title": "Measure, then model",
-      "text": "Score v2, find where the prior is blind, then spend the model budget there.",
-      "state": "next"
+      "title": "Borrow three recipes",
+      "text": "v3 pixels→actions <b>0.014</b>, v4 descriptor+RL <b>0.019</b>, v5 memory+Q(λ) <b>0.023</b>.",
+      "state": "done"
+    },
+    {
+      "n": "06",
+      "title": "Measure, then model for real",
+      "text": "Five scored runs span 0.001–0.023. The gap to 0.588 is perception, not scheduling: the next step is a real visual model, not another prior.",
+      "state": "now"
     }
   ],
   "days": [
     {
       "date": "2026-12-09",
-      "title": "Sample floor, then greedy",
+      "title": "Sample floor, then four agents",
       "points": [
         "Packaged the organisers' sample as a kernel and submitted it once (<b>59585614</b>).",
         "Pushed <b>v2 greedy</b>: frame delta as reward, ε-greedy over seven macros (<b>59585986</b>).",
-        "Both runs sit in Kaggle's scoring queue; the CLI reports pending until the gateway rerun writes the score."
+        "Kaggle caps a team at two pending submissions; an Actions watcher fed the last three in as slots freed (<b>59601858</b>, <b>59602680</b>, <b>59622142</b>)."
       ],
       "tags": [
         "baseline",
         "greedy",
-        "pending"
+        "vision-action",
+        "RL",
+        "memory"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "All five settled",
+      "points": [
+        "Sample <b>0.001</b> · v3 NitroGen-lite <b>0.014</b> · v2 greedy <b>0.018</b> · v4 Cradle-lite <b>0.019</b> · v5 Gamer-lite <b>0.023</b>.",
+        "Best public <b>0.023</b>, rank <b>2,096</b> of 2,239 teams. Leader <b>0.588</b>; a public-only notebook reports <b>0.196</b>.",
+        "The negative result is the useful one: frame change is not reward, and a 12-bit descriptor is not perception. Every variant sits inside one 0.009 band."
+      ],
+      "tags": [
+        "results",
+        "negative-result",
+        "next: perception"
       ]
     }
   ]

@@ -67,9 +67,13 @@ sample games reported **0.196**; transfer-oriented agents reported
 | `sample_baseline` | `agents/sample_baseline/agent.py` | Organisers' sample, verbatim | **submitted** 59585614 |
 | `v1_generalist` | `agents/v1_generalist/agent.py` | Control profile, direction rotation, fire+aim, freeze recovery | held |
 | `v2_greedy` | `agents/v2_greedy/agent.py` | ε-greedy bandit over macros, reward = frame delta | **submitted** 59585986 |
-| `v3_nitrogen` | `agents/v3_nitrogen/agent.py` | Pixels → 247-byte feature → k-NN actions (NitroGen-lite) | **queued**, kernel COMPLETE |
-| `v4_vlm_rl` | `agents/v4_vlm_rl/agent.py` | 12-bit scene descriptor + tabular Q-learning (Cradle-lite) | **queued**, kernel COMPLETE |
-| `v5_gamer` | `agents/v5_gamer/agent.py` | Memory + reasoning + streaming Q(λ) (Gamer-lite) | **queued**, kernel COMPLETE |
+| `v3_nitrogen` | `agents/v3_nitrogen/agent.py` | Pixels → 247-byte feature → k-NN actions (NitroGen-lite) | **scored 0.014** (59601858) |
+| `v4_vlm_rl` | `agents/v4_vlm_rl/agent.py` | 12-bit scene descriptor + tabular Q-learning (Cradle-lite) | **scored 0.019** (59602680) |
+| `v5_gamer` | `agents/v5_gamer/agent.py` | Memory + reasoning + streaming Q(λ) (Gamer-lite) | **scored 0.023** (59622142) |
+
+Best public **0.023**, rank **2,096 / 2,239**. The four non-sample agents occupy a
+0.009 band on a board spanning 0.588: the scheduler is not the bottleneck, the
+absence of perception is.
 
 The design order is deliberate: correctness first, then a control prior, then a
 cheap reward signal, then three published recipes shrunk to fit the grid. A model
@@ -85,11 +89,12 @@ comes only after we know where the prior is blind.
    Unit-tested; held.
 4. **Make it greedy.** v2: frame delta as immediate reward, ε-greedy over a
    seven-macro library. Submitted (59585986).
-5. **Try three published recipes, shrunk.** v3 NitroGen-lite (pixels → actions),
-   v4 Cradle-lite (descriptor + RL), v5 Gamer-lite (memory + streaming Q(λ)).
-   Kernels COMPLETE; queued behind the 2-pending cap.
-6. **Measure, then model for real.** Score all five, compare per game, then spend
-   compute only where the prior is blind (dungeon map, build order).
+5. **Try three published recipes, shrunk.** v3 NitroGen-lite (pixels → actions)
+   0.014, v4 Cradle-lite (descriptor + RL) 0.019, v5 Gamer-lite (memory +
+   streaming Q(λ)) 0.023. All scored.
+6. **Buy perception.** The five runs span 0.001–0.023 against a 0.314 median.
+   The scheduler is not the bottleneck; the blind agent is. Next: a small
+   detector or quantised VLM, then the game's own state as reward.
 
 ## 6. Decision log
 

@@ -35,7 +35,8 @@ We keep the organisers' sample as the floor and build up one change at a time.<b
 ![License](https://img.shields.io/badge/license-MIT-1e4b73?style=for-the-badge)
 ![Agents](https://img.shields.io/badge/agents-6-c8371c?style=for-the-badge)
 ![Games](https://img.shields.io/badge/public_games-4-141414?style=for-the-badge)
-![Submission](https://img.shields.io/badge/submissions-5%20of%205-1e4b73?style=for-the-badge)
+![Scored](https://img.shields.io/badge/scored-5%20of%205-1e4b73?style=for-the-badge)
+![Best](https://img.shields.io/badge/best_public-0.023-2f7d32?style=for-the-badge)
 
 </div>
 
@@ -58,14 +59,20 @@ the only thing that talks to the hidden games.
 
 ## 🎯 The agents
 
-| Agent | What it does | Status |
+| Agent | What it does | Score |
 |---|---|---|
-| [`sample_baseline`](agents/sample_baseline/agent.py) | Organisers' sample: Space → Enter → click, then hold `ArrowRight` | submitted `59585614` |
+| [`sample_baseline`](agents/sample_baseline/agent.py) | Organisers' sample: Space → Enter → click, then hold `ArrowRight` | **0.001** |
 | [`v1_generalist`](agents/v1_generalist/agent.py) | Control profile, direction rotation, fire + swept aim, freeze recovery | held |
-| [`v2_greedy`](agents/v2_greedy/agent.py) | ε-greedy bandit over seven macros; reward = frame delta | submitted `59585986` |
-| [`v3_nitrogen`](agents/v3_nitrogen/agent.py) | **NitroGen-lite** — pixels → 247-byte feature → k-NN actions | submitted |
-| [`v4_vlm_rl`](agents/v4_vlm_rl/agent.py) | **Cradle-lite** — 12-bit scene descriptor + tabular Q-learning | submitted |
-| [`v5_gamer`](agents/v5_gamer/agent.py) | **Gamer-lite** — memory, loop-breaking, streaming Q(λ) | submitted |
+| [`v2_greedy`](agents/v2_greedy/agent.py) | ε-greedy bandit over seven macros; reward = frame delta | **0.018** |
+| [`v3_nitrogen`](agents/v3_nitrogen/agent.py) | **NitroGen-lite** — pixels → 247-byte feature → k-NN actions | **0.014** |
+| [`v4_vlm_rl`](agents/v4_vlm_rl/agent.py) | **Cradle-lite** — 12-bit scene descriptor + tabular Q-learning | **0.019** |
+| [`v5_gamer`](agents/v5_gamer/agent.py) | **Gamer-lite** — memory, loop-breaking, streaming Q(λ) | **0.023** |
+
+**Best public 0.023 — rank 2,096 of 2,239 teams** (leader 0.588, median 0.314).
+The four non-sample agents land inside a 0.009 band: they beat the sample by
+14–23× but all fail the same way, because none of them perceives the screen.
+That is the measured result, and the next step is a visual encoder, not another
+scheduler.
 
 The last three take open research recipes and shrink the backbone until it fits
 the 200 ms action grid on CPU. They are re-implementations of published

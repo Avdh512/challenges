@@ -18,9 +18,9 @@ notebook's Save & Run All.
 - **Why:** the user asked for one submission using the provided sample. It is
   the floor and the correctness proof for the packaging.
 - **Notebook:** `notebooks/gga-sample-baseline/`
-- **Status:** PENDING (gateway rerun)
-- **Public score:** pending
-- **Slots:** 1 of 5 used
+- **Status:** COMPLETE — **0.001**
+- **Public score:** 0.001
+- **Slots:** 1 of 5 used (2026-12-09)
 
 ### Submission 2 — `59585986` — v2 greedy
 
@@ -33,9 +33,9 @@ notebook's Save & Run All.
 - **Why:** the first algorithmic step above the sample. Frame change is the only
   immediate reward visible before the episode score.
 - **Notebook:** `notebooks/gga-v2-greedy/`
-- **Status:** PENDING (gateway rerun)
-- **Public score:** pending
-- **Slots:** 2 of 5 used
+- **Status:** COMPLETE — **0.018**
+- **Public score:** 0.018
+- **Slots:** 2 of 5 used (2026-12-09)
 
 ### Held — v1 generalist (not submitted)
 
@@ -56,9 +56,9 @@ notebook's Save & Run All.
   [NitroGen](https://github.com/MineDojo/NitroGen) recipe on a CPU backbone.
 - **Why:** test whether pixels-to-actions survives without pretraining weights.
 - **Notebook:** `notebooks/gga-v3-nitrogen/`
-- **Status:** queued behind the 2-pending cap; auto-submits when a slot frees
-- **Public score:** pending
-- **Slots:** 3 of 5 (when accepted)
+- **Status:** COMPLETE — ref **59601858**, **0.014**
+- **Public score:** 0.014
+- **Slots:** 3 of 5 (2026-12-09, 12:46 UTC)
 
 ### Submission 4 — v4 Cradle-lite (descriptor + RL)
 
@@ -69,9 +69,9 @@ notebook's Save & Run All.
   deliberate `Space`/click intervention. [Cradle](https://github.com/BAAI-Agents/Cradle)
   loop + [DreamerV3](https://github.com/danijar/dreamerv3) RL, shrunk.
 - **Notebook:** `notebooks/gga-v4-vlm-rl/`
-- **Status:** queued behind the 2-pending cap
-- **Public score:** pending
-- **Slots:** 4 of 5 (when accepted)
+- **Status:** COMPLETE — ref **59602680**, **0.019**
+- **Public score:** 0.019
+- **Slots:** 4 of 5 (2026-12-09, 13:04 UTC)
 
 ### Submission 5 — v5 Gamer-lite (memory + streaming RL)
 
@@ -82,9 +82,9 @@ notebook's Save & Run All.
   descriptor per step. [Gamer](https://github.com/RainBowLuoCS/Gamer) recipe on a
   tabular backbone.
 - **Notebook:** `notebooks/gga-v5-gamer/`
-- **Status:** queued behind the 2-pending cap
-- **Public score:** pending
-- **Slots:** 5 of 5 (when accepted)
+- **Status:** COMPLETE — ref **59622142**, **0.023**
+- **Public score:** 0.023
+- **Slots:** 5 of 5 (2026-12-09, 22:28 UTC)
 
 ### Why the Kaggle page still shows two
 
@@ -102,6 +102,41 @@ kernels finished their Save & Run All pass (`COMPLETE`) and wrote
 the handoff continues with the laptop closed. It dedupes against the live
 submissions list, submits v3 → v4 → v5 as slots free, and stops on a real
 daily/limit error or when two are already pending.
+
+---
+
+## 2026-12-10 — all five settled
+
+| Run | Ref | Policy | Score |
+|---|---|---|---:|
+| sample baseline | 59585614 | Space, Enter, click, hold Right | 0.001 |
+| v3 NitroGen-lite | 59601858 | pixels → 247-byte feature → k-NN | 0.014 |
+| v2 greedy | 59585986 | ε-greedy on frame delta | 0.018 |
+| v4 Cradle-lite | 59602680 | 12-bit descriptor + Q-learning | 0.019 |
+| v5 Gamer-lite | 59622142 | memory + reasoning + Q(λ) | 0.023 |
+
+**Leaderboard:** rank **2,096 / 2,239** teams, best **0.023**. Leader 0.588,
+median 0.314, 1,612 teams above 0.1. A public-only notebook reports 0.196.
+
+**Reading.** The four non-sample agents sit inside a 0.009 band on a board that
+spans 0.588 — that is one idea measured four times, not four ideas. Every variant
+beats the sample (14–23×), which validates the packaging and the contract, and
+none of them perceives the screen, which is the whole gap. Frame change is not a
+reward and a 12-bit descriptor is not perception; both were tested and both
+failed in the same direction. That is the useful result of day one.
+
+**Per-game scores:** not exposed by the CLI or the leaderboard download, so the
+table stops at the mean.
+
+**Delivery note.** Kaggle caps a team at two pending submissions. A GitHub
+Actions watcher (`submit-queue.yml`) fed v3 → v4 → v5 in as slots freed, and
+because GitHub throttles cron in this repo (~every 10 h), the watcher holds a
+runner for up to 6 h and polls every 3 min rather than relying on the schedule.
+All three landed without manual intervention.
+
+**Next.** Buy perception (a small detector or quantised VLM reporting player,
+target and HUD), use the game's own state as reward, then re-run the three
+recipes with a real visual encoder.
 
 ---
 

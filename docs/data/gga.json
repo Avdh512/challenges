@@ -11,6 +11,20 @@
   "scoredLimit": 2,
   "submissions": [
     {
+      "id": "v6_perceiver",
+      "name": "v6 Perceiver",
+      "short": "v6",
+      "ref": "59644296",
+      "official": false,
+      "policy": "blobs · aimed fire · scroll-verified steering",
+      "state": "pending",
+      "score": null,
+      "history": [],
+      "note": "The first agent that looks at the screen: connected-component sprites, pointer on the target, evidence-based direction changes.",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v6-perceiver",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v6_perceiver/agent.py"
+    },
+    {
       "id": "v5_gamer",
       "name": "v5 Gamer-lite",
       "short": "v5",

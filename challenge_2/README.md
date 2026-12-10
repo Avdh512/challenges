@@ -26,6 +26,7 @@ We keep the organisers' sample as the floor and build up one change at a time.<b
 
 <a href="https://avdh-challenges.surge.sh/gga.html"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="THESIS.md"><b>Thesis</b></a> &nbsp;·&nbsp;
+<a href="paper/main.pdf"><b>Paper (PDF)</b></a> &nbsp;·&nbsp;
 <a href="PLAN.md"><b>Plan</b></a> &nbsp;·&nbsp;
 <a href="docs/experiment-log.md"><b>Experiment log</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/challenges/tree/main/challenge_2"><b>Source</b></a>
@@ -106,6 +107,7 @@ Asteroid Capitalist 5,760 · Blarglike 902 · Cavebots 600 · Off Line 781.
 challenge_2/
   THESIS.md                 # the write-up: benchmark, method, limits
   PLAN.md                   # rules, constraints, phases, decision log
+  paper/                    # arXiv preprint source + compiled PDF
   docs/experiment-log.md    # every submission and its settled score
   agents/sample_baseline/   # the organisers' sample, verbatim
   agents/v1_generalist/     # control inference + rotation

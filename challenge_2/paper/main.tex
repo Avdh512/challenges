@@ -1,0 +1,512 @@
+%% Six Blind Agents and One That Looks
+%% arXiv preprint source. Build: pdflatex main.tex (twice).
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\bench}{\textsc{gga}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\title{\bfseries Six Blind Agents and One That Looks:\\ A Negative Result on the Generalist Gaming Agent Benchmark}
+
+\author{Avdhesh Kumar Sharma\\
+\small Independent researcher\\
+\small \texttt{github.com/Avdh512/challenges}}
+
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Generalist Gaming Agent benchmark asks for a single program that plays
+unfamiliar browser games from pixels, a written brief and a generic
+mouse-and-keyboard tool list, with no game-specific API and no internet at
+scoring time. We report six submissions made on the first day of the
+competition: the organisers' reference sample, four agents built from distinct
+published recipes, and one perception-first agent. The sample scores 0.001. The
+four learned or adaptive agents score 0.014, 0.018, 0.019 and 0.023 --- a spread
+of 0.009 on a leaderboard whose median is 0.314 and whose leader is 0.588. We
+argue that this flatness is the result, not noise around a weak number: every
+one of those agents acts on global image statistics and none can locate an
+object, read a value, or build a map, so changes to memory, reward shape or
+action selection cannot matter. We release the harness-faithful local gates, the
+kernel packaging, and an automated submission queue that respects the
+competition's two-pending cap. Our contribution is a measured negative result
+and a reusable measurement harness, not a leaderboard position.
+\end{abstract}
+
+\section{Introduction}
+
+Most game-playing agents are specialists: one environment, a known action set, a
+dense reward and thousands of episodes. The Generalist Gaming Agent benchmark
+removes all four. Games are hidden, the action space is a generic input schema,
+the only reward is the game's own state after the episode, and a single episode
+of ten minutes must suffice. The agent receives a JPEG frame, the previous
+frames, an episode clock, a natural-language brief and a tool list; it replies
+with one action, every 200\,ms, for every game in the split.
+
+This paper is an empirical report from the first day of that benchmark. We did
+not set out to win it. We set out to establish, cheaply and honestly, \emph{where
+the difficulty lives}: in the policy, in the reward signal, in the action
+scheduler, or in perception. The answer we obtained is unambiguous, and it is
+negative for a large class of plausible designs.
+
+We submitted six kernels in one day (Table~\ref{tab:ladder}). One is the
+organisers' sample. Four are re-implementations at small scale of published
+recipes: a vision--action model in the style of NitroGen~\cite{nitrogen}, a
+vision-language-model control loop in the style of Cradle~\cite{cradle} combined
+with value-based learning in the style of DreamerV3~\cite{dreamerv3}, and a
+memory-and-streaming agent in the style of Gamer~\cite{gamer}. The sixth is a
+perception-first agent built after the first five results were known.
+
+The outcome is that the four non-sample agents fall inside a band of 0.009 on a
+metric that spans roughly 0.59, while the median team scores 0.314. We show that
+this is what one expects when the agents are blind: all of them reduce a frame
+to a thumbnail, a histogram or a coarse descriptor, so none can distinguish a
+wall from a target, a menu from a level, or a score from a timer. The lesson is
+not that the recipes are wrong. It is that they presuppose a visual encoder, and
+that removing the encoder while keeping the recipe removes the only part that
+mattered.
+
+Our contributions are:
+\begin{enumerate}
+\item a controlled ladder of six submissions on the same harness, with the
+      organisers' sample as the measured floor;
+\item a negative result showing that adaptive scheduling, reward shaping and
+      memory do not move the score when perception is absent;
+\item harness-faithful local tests --- a contract gate and a perception gate ---
+      that catch the failure modes we actually hit, including a scroll estimator
+      that invents motion and a menu detector that interrupts play;
+\item an automated submission queue for a competition that caps a team at two
+      pending submissions, which turns a nine-hour scoring backlog into an
+      unattended process.
+\end{enumerate}
+
+\section{The benchmark}
+
+\subsection{Contract and timing}
+
+The evaluation service constructs one \code{Agent} and hands it game after game.
+Each call is
+\begin{center}
+\code{step(obs: Observation, tools: list[ToolSpec]) -> Action}.
+\end{center}
+\code{obs} carries the current JPEG, the last four frames, up to eight frames
+since the previous reply, the episode clock, the currently held inputs and an
+\code{info} dictionary with the brief. \code{tools} is a generic schema: single
+inputs (\code{click}, \code{move}, \code{drag}, \code{scroll}, \code{press_key},
+\code{hold_keys}, \code{key_down}, \code{key_up}, \code{wait}), a timed
+\code{sequence} of desired input states, and \code{skip}.
+
+Timing dominates design. The game runs at 20\,fps and accepts one reply per
+four frames. A reply that arrives within about 130\,ms takes effect at the next
+grid point; a slower reply slips one grid point and hands the game a free turn.
+The practical rule is to answer in milliseconds and to make the reply a
+\emph{program}: a \code{sequence} step with \code{duration_ms = 0} holds its
+inputs until the next reply, so the agent can spend its thinking time on
+perception while the installed program keeps playing.
+
+\subsection{Scoring}
+
+For each game the raw score is normalised to $[0,1]$,
+\begin{equation}
+\text{score} =
+\begin{cases}
+\operatorname{clamp}\!\left(\dfrac{\text{raw}-\text{floor}}{\text{ref}-\text{floor}},0,1\right) & \text{maximise},\\[2mm]
+\operatorname{clamp}\!\left(\dfrac{\text{ref}}{\text{raw}},0,1\right) & \text{minimise (times)},
+\end{cases}
+\end{equation}
+where \text{floor} is at least the idle agent's best raw score, so inaction earns
+zero. The leaderboard is the unweighted mean over games, with unrun games
+counting as zero.
+
+\subsection{Budget and submission mechanics}
+
+The competition is kernel-only: a submission is a notebook version that runs the
+organisers' inference server. Each team has five submissions per day, of which
+two count on the private leaderboard, and --- a constraint absent from the
+written rules --- \textbf{at most two submissions may be pending at once}. A
+third is rejected with a \code{FAILED_PRECONDITION} error. Because the hidden
+rerun budget is 540 minutes per submission, a pending submission can occupy a
+slot for hours (Table~\ref{tab:constraints}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Benchmark constraints and their design consequences.}
+\label{tab:constraints}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constraint & Value & Consequence \\
+\midrule
+Action grid & 200\,ms (4 frames @ 20\,fps) & reply in ms; install a program \\
+Transport budget & $\approx$130\,ms & a slow reply loses a turn \\
+Held inputs & $\le 8$ keys & keep macros small \\
+Decision deadline & 90\,s & never block on the network \\
+Internet at scoring & disabled & no hosted model calls \\
+Rerun budget & 540\,min & slots free slowly \\
+Submissions & 5/day, 2 scored & plan the ladder \\
+Pending submissions & 2 & queue, do not retry \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related work}
+
+\paragraph{Vision--action models.}
+NitroGen~\cite{nitrogen} is an open vision--action foundation model trained by
+behaviour cloning on roughly 40{,}000 hours of gameplay, with a ViT encoder and a
+diffusion-matching transformer head. It maps raw frames to actions and is the
+closest published relative of the family we test. Its scale is far outside a
+200\,ms CPU budget, but its \emph{loop} --- pixels in, action out, learned from
+rollouts --- fits, and we test whether the loop survives without the encoder.
+
+\paragraph{VLM control loops and model-based RL.}
+Cradle~\cite{cradle} places a vision-language model in a general computer-control
+loop: screenshot, reasoning, keyboard and mouse. DreamerV3~\cite{dreamerv3}
+learns a policy from pixels through a world model and reinforcement learning.
+Both assume a learned visual representation; we keep their control structure and
+replace the representation with a quantised descriptor, which isolates the cost
+of removing perception.
+
+\paragraph{Long-horizon game agents.}
+Gamer~\cite{gamer} is a generalist vision-language-action model for long-horizon,
+real-time games, combining short- and long-term memory, reasoning, online RL and
+a streaming inference engine. Its recipe --- remember, reason, act fast, improve
+online --- is testable at tabular scale, so we test it there.
+
+\paragraph{Benchmark methodology.}
+Negative results are under-reported in agent research, and benchmark papers
+usually publish a best run rather than a ladder. We follow the opposite
+convention: every submission is reported, including the ones that failed to
+separate from each other.
+
+\section{Agents}
+
+All agents share the sample's opening --- \code{Space}, then \code{Enter}, then a
+centre click --- the dropped-input recovery for \code{reload}/\code{relaunch},
+click bounds read from the tool schema, and a guarantee that \code{step} never
+raises. They differ only in what they do after the opening.
+
+\paragraph{Sample (floor).}
+The organisers' reference: three opening inputs, then a \code{sequence} holding
+\code{ArrowRight} forever. It never reads the brief and never inspects a frame.
+
+\paragraph{v1: control prior (held).}
+A keyword profile of the brief selects mouse-first or keyboard-first play; held
+directions rotate every 2.4\,s; mouse games hold the left button and sweep the
+aim; a frozen frame replays the opener. Implemented and unit-tested, but held
+back because v2 supersedes it.
+
+\paragraph{v2: greedy bandit.}
+Frame change becomes a reward. After each macro the agent computes the mean
+absolute difference between 32$\times$24 grayscale thumbnails and credits the
+macro that was running. An $\varepsilon$-greedy bandit over seven macros
+(four directions, fire, \code{Space}, centre click) exploits the largest mean
+delta with optimistic initialisation.
+
+\paragraph{v3: NitroGen-lite.}
+The frame becomes a 247-byte visual feature (20$\times$12 thumbnail, four
+quadrant means, two motion scalars). A $k$-nearest-neighbour regressor over
+(feature, action, observed change) transitions with a UCB bonus selects the
+action: the same pixels lead to the same action unless the evidence says
+otherwise. This is a non-parametric vision--action head in place of a trained
+network.
+
+\paragraph{v4: Cradle-lite.}
+A 12-bit scene descriptor --- a 4$\times$3 luma grid thresholded at its mean,
+plus a uniform-screen flag --- stands in for the VLM caption. Tabular
+$Q$-learning with optimistic initialisation runs over descriptor states, with
+reward equal to normalised frame change plus a novelty bonus. A stall detector
+performs a deliberate confirmation input (\code{Space} or a click) when the
+screen stops changing.
+
+\paragraph{v5: Gamer-lite.}
+The same descriptor with the full recipe: short-term history (last 12 states) for
+loop detection, bounded long-term memory of $Q(s,a)$ and visit counts, a planner
+that breaks loops and confirms stalled screens, and Watkins' $Q(\lambda)$ with
+eligibility traces updated from the frame-change signal. Inference is streaming
+in the only sense available here: one descriptor per step, a bounded trace set,
+and an immediate reply while the installed program continues.
+
+\paragraph{v6: Perceiver.}
+Built after the first five results, this agent replaces descriptors with three
+perceptual primitives:
+\begin{enumerate}
+\item \emph{salient-blob detection}: downscale to 80$\times$50 RGB, mask
+      saturated or locally bright pixels, and take connected components with
+      area and centroid;
+\item \emph{scroll estimation}: column and row projections of the luma image
+      matched against the previous frame by SAD over $\pm$10\,px, excluding edge
+      bands so fixed HUDs cannot pin the estimate to zero;
+\item \emph{menu and death heuristics}: mean saturation, blob count and frame
+      identity distinguish a grey title card or a static pause from gameplay.
+\end{enumerate}
+The policy aims the pointer at the best blob and holds the left button in mouse
+games; clicks the most button-like blob in click-heavy games; and holds the
+direction that measurably produces scroll, rotating on evidence rather than on a
+timer. All three primitives run in a few milliseconds on CPU.
+
+\begin{table}[t]
+\centering
+\small
+\caption{What was kept and what was removed when shrinking each recipe.}
+\label{tab:recipes}
+\begin{tabular}{@{}p{2.1cm}p{3.2cm}p{4.2cm}p{4.0cm}@{}}
+\toprule
+Recipe & Original & Kept & Backbone used here \\
+\midrule
+NitroGen & ViT + diffusion transformer, $\sim$493M, 40k hours & pixels $\to$ action, learned from interaction & 247-byte feature, $k$-NN head \\
+Cradle + DreamerV3 & VLM control loop; model-based RL & screenshot $\to$ state $\to$ input; value learning & 12-bit descriptor, tabular $Q$ \\
+Gamer & VLA with memory, reasoning, streaming, online RL & memory, loop-breaking, fast reply, online update & tabular $Q(\lambda)$ over descriptors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental setup}
+
+\paragraph{Packaging.}
+Each agent is packaged as a kernel folder by a small tool that writes the agent
+to \code{/kaggle/working}, puts the competition dataset on \code{sys.path}, and
+runs the organisers' inference server. The notebook's own run produces a
+placeholder submission file; the scored rows are written by the gateway rerun.
+
+\paragraph{Local gates.}
+Two tests run before any kernel is pushed. The \emph{contract gate} injects a
+faithful stub of the protocol and drives seven scenarios --- opening, keyboard,
+mouse, accelerated controls, frozen screen, dropped reload, clock reset ---
+asserting known tool names, one duration field per sequence step, paired
+$x/y$ coordinates and at most eight held keys. The \emph{perception gate}
+renders synthetic frames with a known sprite and a known world shift and asserts
+that the agent localises the sprite within three pixels, recovers the shift with
+the correct sign, and answers within 40\,ms.
+
+\paragraph{Submission protocol.}
+Every agent was submitted once, in order, with the sample first. Because of the
+two-pending cap, the last three entered through an automated queue that polls the
+submission list, submits only when a slot is free, deduplicates against the live
+description list, and stops on a genuine daily-limit error. The queue runs both
+locally and as a cloud job, because the platform's scheduled workflows proved to
+fire far less often than their cron expression suggests.
+
+\paragraph{Measurement.}
+We report the public leaderboard score from the gateway rerun. Per-game scores
+are not exposed by the public API, so all analysis is at the level of the mean.
+We also time one decision per agent on synthetic 160$\times$100 frames.
+
+\section{Results}
+
+\subsection{The ladder}
+
+Table~\ref{tab:ladder} and Figure~\ref{fig:ladder} give the submitted ladder.
+The sample scores 0.001: essentially the floor, as expected for an agent that
+holds one direction. Every subsequent agent beats it by a factor of 14 to 23.
+The best public score is 0.023, ranking 2{,}096 of 2{,}239 teams.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Submitted ladder. Latency is the mean of 60 decisions on synthetic
+frames (Figure~\ref{fig:latency}). v6 was submitted but had not been scored when
+this draft was written.}
+\label{tab:ladder}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Agent & Policy family & Ref. & Public score & Latency (ms) \\
+\midrule
+sample & three inputs, hold right & 59585614 & 0.001 & 0.00 \\
+v3 NitroGen-lite & pixels $\to$ feature $\to$ $k$-NN & 59601858 & 0.014 & 1.22 \\
+v2 greedy & $\varepsilon$-greedy on frame delta & 59585986 & 0.018 & 0.50 \\
+v4 Cradle-lite & descriptor + tabular $Q$ & 59602680 & 0.019 & 0.55 \\
+v5 Gamer-lite & memory + $Q(\lambda)$ & 59622142 & 0.023 & 0.71 \\
+v6 Perceiver & blobs, aimed fire, scroll & 59644296 & pending & 5.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/ladder.pdf}
+\caption{Public scores of the six submissions against the leaderboard median and
+leader. Four distinct architectures occupy a band of 0.009.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{Where we sit}
+
+Figure~\ref{fig:position} places the best score in the leaderboard distribution.
+The median team scores 0.314, the lower quartile 0.093, the upper quartile 0.365
+and the 90th percentile 0.388; 1{,}614 of 2{,}239 teams are above 0.1. Our 0.023
+is at the 6.5th percentile.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/position.pdf}
+\caption{Best public score against the distribution of 2{,}239 teams. The mass of
+the distribution sits near 0.31--0.39, far above every agent in this report.}
+\label{fig:position}
+\end{figure}
+
+\subsection{Latency}
+
+Figure~\ref{fig:latency} shows decision cost. The two perceptual primitives that
+matter --- blob detection and scroll matching --- cost about 5.7\,ms per
+decision, two orders of magnitude below the 200\,ms grid and more than twenty
+times inside the transport budget. Latency is not what limits us.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/latency.pdf}
+\caption{Decision latency on synthetic frames (log scale). Even the perception
+agent is far below the 130\,ms transport budget.}
+\label{fig:latency}
+\end{figure}
+
+\subsection{The negative result}
+
+The four non-sample agents span 0.009 (0.014--0.023). On a board whose median is
+0.314, that is not four results; it is one result measured four times. The
+variation we introduced --- reward shape (delta versus none), memory
+(none, short-term, $Q(\lambda)$ traces), representation (thumbnail, 12-bit
+descriptor), and policy class (bandit, $k$-NN, tabular value iteration) ---
+produced less movement than the difference between two neighbouring teams.
+
+Two mechanisms explain the flatness.
+
+\emph{Frame change is not reward.} A screen that changes may be a wall bump, an
+animation, a menu transition or a camera pan; a screen that is static may be a
+turn-based game waiting for input. Bandit and $Q$-learning agents both chase the
+change signal and both end up preferring whichever macro produces the most
+motion, which is rarely the macro that makes progress. Reward shaping cannot fix
+this because the signal itself is not correlated with the game's objective.
+
+\emph{A coarse descriptor is not perception.} Two different game states
+routinely quantise to the same 12 bits, so the value table aliases states and the
+policy cannot distinguish menu from death from mid-level. Adding memory does not
+help: it remembers aliased states longer.
+
+\subsection{Perception, measured}
+
+The perception agent is the only one whose behaviour differs qualitatively rather
+than quantitatively. On a synthetic shooter it places the pointer within 1.7
+pixels of a moving target and holds the trigger, where the earlier agents swept
+blindly. Its scroll estimate recovers a known five-pixel world shift with the
+correct sign, where the earlier agents could only observe that \emph{something}
+changed. Whether this converts into leaderboard score is, at the time of writing,
+unmeasured; we report the mechanism and the latency, not a claim about rank.
+
+\section{Discussion}
+
+\paragraph{Perception is the whole game.} The gap between our agents and the
+median team is roughly a factor of thirteen. That gap is not explained by action
+selection: our schedulers are as expressive as any, and our latency is far inside
+budget. It is explained by the fact that a median agent can locate the player,
+the target and the HUD, and ours cannot.
+
+\paragraph{Programs beat clicks.} \code{sequence} with \code{duration_ms = 0} is
+effectively ``keep doing this until I say otherwise''. An agent that thinks in
+programs can spend its latency on perception; an agent that thinks in single
+clicks cannot. Every agent here uses held programs for movement and aiming.
+
+\paragraph{Public scores are a regression test, not an objective.} Four public
+games with published briefs invite four scripts. We deliberately avoided
+game-specific tuning, which is why our numbers are low and also why we believe
+they transfer: an agent that scores by recognising a specific sprite will not
+survive the private split.
+
+\paragraph{Infrastructure is part of the method.} The two-pending cap silently
+converts a five-submission day into a nine-hour pipeline. Without an automated
+queue, three of six runs would have missed the day. We suspect this is true for
+most teams and is worth stating in benchmark documentation.
+
+\section{Limitations}
+
+\begin{itemize}
+\item All conclusions are at the level of the mean; per-game scores are not
+      exposed, so we cannot say which agent won which game.
+\item Each agent was run once. The benchmark variance is unmeasured, so the
+      0.009 spread should not be read as a ranking.
+\item The perception agent's score was pending at the time of writing; its
+      mechanism is verified locally, its leaderboard effect is not.
+\item Our agents are evaluated on the public split only. The private split may
+      reorder them, and we do not claim otherwise.
+\item The descriptor and blob thresholds were chosen from general priors, not
+      fitted to the public games; a fitted version would score higher and
+      transfer worse.
+\end{itemize}
+
+\section{Reproducibility and availability}
+
+All agent sources, the contract gate, the perception gate, the latency benchmark,
+the kernel packaging tool and the submission queue are public. The competition
+data, game builds and harness are not redistributed. Every number in this paper
+is reproducible from the public leaderboard and the included tools, with the
+exception of the pending v6 score.
+
+\section{Conclusion}
+
+We submitted six agents to the Generalist Gaming Agent benchmark on its first
+day. Four distinct published recipes, shrunk to fit a 200\,ms CPU budget,
+produced scores inside a 0.009 band, thirteen times below the leaderboard median.
+The uniformity is the finding: when an agent cannot see, the choice of reward,
+memory or policy class is irrelevant. Perception is the binding constraint, and
+the honest next experiment is to give these recipes a visual encoder rather than
+to add another scheduler.
+
+\section*{Acknowledgments}
+
+Experiments were run on Kaggle kernels and GitHub Actions. The author thanks the
+competition organisers for a harness that made a fair, fast ladder possible.
+
+\section*{Disclosure of AI assistance}
+
+An AI assistant was used for drafting and editing this manuscript, and for
+writing agent and tooling code under the author's direction. All experiments were
+executed by the author; all reported numbers were measured by the author from the
+competition's public leaderboard and locally run benchmarks; all claims were
+checked against those measurements. The author takes full responsibility for the
+content.
+
+\begin{thebibliography}{9}
+
+\bibitem{nitrogen}
+MineDojo and NVIDIA.
+\newblock NitroGen: an open foundation model for generalist gaming agents.
+\newblock \url{https://github.com/MineDojo/NitroGen}, 2025.
+
+\bibitem{cradle}
+BAAI-Agents.
+\newblock Cradle: empowering foundation agents towards general computer control.
+\newblock \url{https://github.com/BAAI-Agents/Cradle}, 2024.
+
+\bibitem{dreamerv3}
+D.~Hafner, J.~Pasukonis, J.~Ba, and T.~Lillicrap.
+\newblock Mastering diverse domains through world models.
+\newblock \url{https://github.com/danijar/dreamerv3}, 2023.
+
+\bibitem{gamer}
+RainBowLuoCS.
+\newblock Gamer: a generalist vision-language-action foundation model for
+long-horizon real-time game agents.
+\newblock \url{https://github.com/RainBowLuoCS/Gamer}, 2026.
+
+\bibitem{gga}
+GARC.
+\newblock Generalist Gaming Agent, Kaggle competition.
+\newblock \url{https://www.kaggle.com/competitions/generalist-gaming-agent}, 2026.
+
+\end{thebibliography}
+
+\end{document}

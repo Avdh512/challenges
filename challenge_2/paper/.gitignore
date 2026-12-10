@@ -1,0 +1,10 @@
+# build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+preview_p*.png
+arxiv.zip

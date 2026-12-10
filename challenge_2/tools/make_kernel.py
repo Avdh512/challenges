@@ -41,6 +41,15 @@ RUN_CELL = """from kaggle_evaluation.gga.gga_inference_server import GGAInferenc
 server = GGAInferenceServer()
 server.run()"""
 
+ENV_CELL = """# Perception needs an image decoder at scoring time. Print what is available so
+# the kernel log proves whether the vision path is real or on its byte fallback.
+for _mod in ("PIL", "numpy", "cv2"):
+    try:
+        _m = __import__(_mod)
+        print(f"{_mod}: {getattr(_m, '__version__', 'present')}")
+    except Exception as _exc:
+        print(f"{_mod}: MISSING ({_exc})")"""
+
 
 def cell(source: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": source}
@@ -59,6 +68,7 @@ def build(agent_path: Path, slug: str, title: str, out: Path, user: str = "demon
                           "The official GGA harness is the referee; this notebook only packages the policy.",
             },
             cell(PATH_CELL),
+            cell(ENV_CELL),
             cell("%%writefile /kaggle/working/agent.py\n" + agent),
             cell(RUN_CELL),
         ],

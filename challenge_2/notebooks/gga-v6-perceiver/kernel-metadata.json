@@ -1,0 +1,15 @@
+{
+ "id": "demonislive/gga-v6-perceiver",
+ "title": "GGA v6 perceiver",
+ "code_file": "gga-v6-perceiver.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}

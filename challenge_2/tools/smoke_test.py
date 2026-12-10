@@ -122,12 +122,14 @@ def main(path: Path) -> None:
         ("press_key", {"key": "Space"}), ("press_key", {"key": "Enter"}), ("click", {"x": 800, "y": 500})
     ], seq
 
-    # keyboard policy: directions rotate
+    # keyboard policy: directions rotate (held program or discrete press)
     seen = set()
     for i in range(60):
         act = check(a.step(obs(b"k%d" % i, 0.6 + 0.2 * i, KEYBOARD), specs), "keyboard")
         if act.tool == "sequence":
             seen.add(tuple(act.params["steps"][0]["keys"]))
+        elif act.tool == "press_key":
+            seen.add((act.params["key"],))
     assert len(seen) >= 3, seen
 
     # mouse policy holds fire and moves the pointer (greedy agents try it via optimism)

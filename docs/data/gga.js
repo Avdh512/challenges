@@ -1,10 +1,10 @@
 window.GGA_DATA = {
-  "updated": "2026-12-10 10:16 UTC",
+  "updated": "2026-12-10 20:55 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": 0.023,
-  "rank": 2107,
-  "teams": 2251,
+  "rank": 2152,
+  "teams": 2296,
   "topPublic": 0.588,
   "slotsUsed": 1,
   "slotsTotal": 5,
@@ -17,9 +17,11 @@ window.GGA_DATA = {
       "ref": "59644296",
       "official": false,
       "policy": "blobs · aimed fire · scroll-verified steering",
-      "state": "pending",
-      "score": null,
-      "history": [],
+      "state": "scored",
+      "score": 0.003,
+      "history": [
+        0.003
+      ],
       "note": "The first agent that looks at the screen: connected-component sprites, pointer on the target, evidence-based direction changes.",
       "kaggle": "https://www.kaggle.com/code/demonislive/gga-v6-perceiver",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v6_perceiver/agent.py"

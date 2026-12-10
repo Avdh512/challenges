@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-10 08:02 UTC",
+  "updated": "2026-12-10 08:35 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": 0.023,
-  "rank": 2096,
-  "teams": 2239,
+  "rank": 2098,
+  "teams": 2241,
   "topPublic": 0.588,
-  "slotsUsed": 0,
+  "slotsUsed": 1,
   "slotsTotal": 5,
   "scoredLimit": 2,
   "submissions": [

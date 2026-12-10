@@ -118,7 +118,36 @@ comes only after we know where the prior is blind.
 
 ## 8. Next
 
-- Record both settled scores per game, not just the mean.
-- Add a cheap visual state machine (menu / play / dead) before adding a model.
-- Log `wall_latency_s` and the frame each reply took effect at.
+**Immediate (open work, in order):**
+
+1. **v6 is pending** — ref `59644296`, submitted 2026-12-10 08:35 UTC. When it
+   settles:
+   - add the score to `docs/data/gga.json` (it is already listed as `pending`),
+     run `FORCE=1 python challenge_2/tools/update_status.py`, commit, and the
+     `update-status` workflow redeploys Surge (dispatch it manually if the cron
+     is throttled);
+   - update `SCORES` / `PENDING` in `paper/make_figures.py`, re-run
+     `python challenge_2/paper/make_figures.py`, then
+     `tectonic challenge_2/paper/main.tex` so Table 3 and Figure 1 stop saying
+     "pending";
+   - add the result line to `docs/experiment-log.md` and to THESIS §6.
+
+2. **Paper before arXiv** — `challenge_2/paper/README.md` has the checklist:
+   v6 score, recompute leaderboard aggregates, rewrite the prose in your own
+   voice, keep the AI disclosure, set the affiliation line. Upload
+   `main.tex` + `figures/*.pdf` only.
+
+3. **v7 if v6 does not clear ~0.05** — the scoring image ships `cv2 4.14.0`
+   (confirmed in the v6 kernel log), so:
+   - `cv2.phaseCorrelate` for sub-pixel scroll instead of projection SAD;
+   - `cv2.findContours` + morphology for sprite tracking with shape features;
+   - keep the pure-Python path as the fallback (`try/except ImportError`).
+
+4. **Rotate credentials** — the GitHub PAT and Kaggle token pasted during setup
+   should be revoked and reissued; update `KAGGLE_JSON` and the local files.
+
+**Still unmeasured:** per-game scores are not exposed by the Kaggle API, so the
+ladder is a mean only; benchmark variance across seeds is unmeasured; v6's
+leaderboard effect is unknown until the rerun completes.
+
 - Keep the experiment log current; the ladder is the judge.

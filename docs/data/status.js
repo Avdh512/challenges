@@ -1,5 +1,5 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-13 02:58 UTC",
+  "updated": "2026-12-13 03:00 UTC",
   "best": 904.0,
   "teams": 988,
   "rank": 583,
@@ -683,7 +683,7 @@ window.PTCG_DATA = {
   ],
   "leaderboard": {
     "score": 904.0,
-    "rank": 284,
+    "rank": 285,
     "teams": 1035
   },
   "target": {

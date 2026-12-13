@@ -46,19 +46,21 @@
 
     <div class="status-strip">
       <div class="item"><span class="k">Our best</span><span class="v lime" id="stat-best">0.023</span></div>
-      <div class="item"><span class="k">Rank</span><span class="v cyan" id="stat-rank">2,096 / 2,239</span></div>
+      <div class="item"><span class="k">Rank</span><span class="v cyan" id="stat-rank">2,332 / 2,481</span></div>
       <div class="item"><span class="k">Best public agent</span><span class="v" id="stat-top">0.588</span></div>
-      <div class="item"><span class="k">Submissions today</span><span class="v" id="stat-slots">2 / 5</span></div>
+      <div class="item"><span class="k">Submissions today</span><span class="v" id="stat-slots">0 / 5</span></div>
       <div class="item"><span class="k">Deadline</span><span class="v">2027-03-01</span></div>
     </div>
-    <p class="status-foot">Updated <span id="updated">—</span> · GPU not required · decisions under 10 ms · 200 ms action grid · one agent plays every game.</p>
+    <p class="status-foot">Updated <span id="updated">—</span> · CPU agents under 4 ms · v7 runs the 27B Drex model on GPU · 200 ms action grid · one agent plays every game.</p>
 
     <div class="notice">
       <span class="k">Disclosure</span>
-      <p><b>All five runs are scored.</b> The sample earns <b>0.001</b>; our own agents earn
-      <b>0.014–0.023</b>. The four non-sample entries sit inside a 0.009 band on a board that
-      spans 0.588 — one idea measured four times. The gap is perception, not scheduling, and
-      that is the measured result of day one.</p>
+      <p><b>Six runs are scored.</b> The sample earns <b>0.001</b>; v2–v5 earn
+      <b>0.014–0.023</b>; v6, the first perception pass, regressed to
+      <b>0.003</b>. That is the measured result: frame change is not reward, and
+      sprites without a task model are not perception. <b>v7</b> switches to the
+      organisers' 255-way decision model, edited for the grid; it is built and
+      kernel-pushed, not submitted.</p>
     </div>
   </section>
 
@@ -68,7 +70,7 @@
         <div class="kicker">Live board</div>
         <h2 class="h2">Sample floor vs our code</h2>
       </div>
-      <p class="section-note">Public leaderboard, highest first. The sample is the floor; v1 and v2 are ours. Scores settle after the gateway rerun, so a queued run shows a dash, never a guess.</p>
+      <p class="section-note">Public leaderboard, highest first. The sample is the floor; v2–v6 are ours, and v7 is built and not submitted. Scores settle after the gateway rerun, so a queued run shows a dash, never a guess.</p>
     </div>
     <div id="live-grid" class="grid cols-3"></div>
     <p class="chart-note">Mean of per-game normalised scores, 0–1. Unrun games count as zero, exactly as on the leaderboard.</p>
@@ -80,7 +82,7 @@
         <div class="kicker">Strategy lab</div>
         <h2 class="h2">What each variant trades</h2>
       </div>
-      <p class="section-note">One change at a time. The sample is correctness; v1 is a control prior; v2 turns the frame into a reward signal.</p>
+      <p class="section-note">One change at a time. The sample is correctness; v1 is a control prior; v2 turns the frame into a reward; v3–v5 shrink three recipes; v6 measures naive perception; v7 uses the organisers' model.</p>
     </div>
     <div class="grid cols-3">
       <div class="card">
@@ -112,6 +114,16 @@
         <div class="top"><span class="tag lime">05</span><span class="tag">memory</span></div>
         <h3>v5 Gamer-lite</h3>
         <p>Short-term history and long-term memory, loop-breaking, and Watkins' Q(λ) with eligibility traces. One descriptor per step keeps inference streaming.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag violet">06</span><span class="tag">perception</span></div>
+        <h3>v6 Perceiver</h3>
+        <p>Connected-component sprites, projection scroll with sign, aimed fire and blob-click menus. <b>Measured 0.003</b>: the first screen-reading pass lost ground, and that negative result retired the naive detector.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag cyan">07</span><span class="tag">decision model</span></div>
+        <h3>v7 Drex</h3>
+        <p>The organisers' 255-way Drex Max model, with the inference policy edited: 0.2 s replies, turn-mode taps, a start step, static-screen recovery, no-idle bias and click-to-hold-fire. Built, not submitted.</p>
       </div>
     </div>
   </section>
@@ -204,6 +216,11 @@
         <div class="top"><span class="tag violet">Source</span></div>
         <h3>v2 greedy →</h3>
         <p>The submitted policy, one file, comments explaining every block.</p>
+      </a>
+      <a class="card" href="https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v7_drex/NOTICE.md" target="_blank" rel="noopener">
+        <div class="top"><span class="tag cyan">Source</span></div>
+        <h3>v7 Drex changes →</h3>
+        <p>The organisers' starter, the seven inference edits, and what each one is meant to fix.</p>
       </a>
     </div>
   </section>

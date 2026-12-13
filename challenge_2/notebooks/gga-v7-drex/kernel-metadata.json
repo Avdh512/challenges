@@ -1,0 +1,19 @@
+{
+ "id": "demonislive/gga-v7-drex",
+ "title": "GGA v7 Drex",
+ "code_file": "gga-v7-drex.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "machine_shape": "NvidiaRtxPro6000",
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": [],
+ "model_sources": [
+  "nace-ai/drex-max/transformers/v1/1"
+ ]
+}

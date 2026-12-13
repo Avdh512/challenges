@@ -140,6 +140,46 @@ recipes with a real visual encoder.
 
 ---
 
+## 2026-12-10 — v6 Perceiver
+
+- **Kernel:** `demonislive/gga-v6-perceiver` v1 (COMPLETE)
+- **Agent:** `agents/v6_perceiver/agent.py`
+- **Change:** the first screen-reading agent. 80×50 RGB, saturated/bright
+  connected components, projection-SAD scroll with sign, aimed fire, blob-click
+  menus, evidence-based direction changes.
+- **Status:** COMPLETE — ref **59644296**, **0.003**
+- **Reading:** the first perception pass **lost** 0.020 against v5. Sprites without
+  a task model, and a click policy that fires in the wrong places, are worse than
+  a safe prior. This retired "more CV" as the next lever and motivated using the
+  organisers' own decision model instead.
+
+---
+
+## 2026-12-13 — v7 Drex (built, not submitted)
+
+- **Kernel:** `demonislive/gga-v7-drex` v1 (pushed; no submission)
+- **Agent:** `agents/v7_drex/agent.py`
+- **Source:** the organisers' Drex Max starter, edited rather than copied:
+  `martynaplomecka/gga-starter-drex-max-decision-model`. Weights are attached
+  from the public `nace-ai/drex-max` model; changes are listed in
+  `agents/v7_drex/NOTICE.md`.
+- **Change:** the model's fixed 255-way option table is untouched. Inference is
+  edited: 0.2 s pacing (was 1.25 s), turn-mode taps, deterministic start step,
+  static-screen recovery, no-idle bias, click→held-fire in aim/fire briefs, and
+  a legal v5-style fallback if the weights are missing.
+- **Local:** `smoke_test` (seven contract scenarios), `drex_test` (255 options,
+  turn tap, mouse fire, no-idle, quiet wait), `bench_latency` (0.58 ms mean on
+  the fallback path).
+- **Kernel:** v1 (no model attached) COMPLETE; the log printed
+  `readout.safetensors: MISSING`, so that run exercised the fallback, not the
+  model. The model-attached version (`nace-ai/drex-max/transformers/v1/1`,
+  `machine_shape: NvidiaRtxPro6000`) is pushed and queued.
+- **Status:** built; **not submitted** — a submission spends one daily slot and
+  needs explicit approval. The score is unknown, and is written here as unknown,
+  not as a guess.
+
+---
+
 ## Notes
 
 - The local smoke test stubs `gga.protocol` and checks tool names, JSON params,

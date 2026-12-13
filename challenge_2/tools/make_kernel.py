@@ -43,19 +43,26 @@ server.run()"""
 
 ENV_CELL = """# Perception needs an image decoder at scoring time. Print what is available so
 # the kernel log proves whether the vision path is real or on its byte fallback.
-for _mod in ("PIL", "numpy", "cv2"):
+for _mod in ("PIL", "numpy", "cv2", "torch"):
     try:
         _m = __import__(_mod)
         print(f"{_mod}: {getattr(_m, '__version__', 'present')}")
     except Exception as _exc:
-        print(f"{_mod}: MISSING ({_exc})")"""
+        print(f"{_mod}: MISSING ({_exc})")
+
+# A weights-backed agent can only be judged from the log: show whether the
+# competition dataset actually shipped a readout to load.
+from pathlib import Path as _Path
+_weights = sorted(_Path("/kaggle/input").rglob("readout.safetensors"))
+print("readout.safetensors:", [str(p) for p in _weights] or "MISSING")"""
 
 
 def cell(source: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": source}
 
 
-def build(agent_path: Path, slug: str, title: str, out: Path, user: str = "demonislive") -> Path:
+def build(agent_path: Path, slug: str, title: str, out: Path, user: str = "demonislive",
+          gpu: bool = False, models: list[str] | None = None, machine: str = "") -> Path:
     agent = agent_path.read_text(encoding="utf-8")
     out.mkdir(parents=True, exist_ok=True)
 
@@ -88,11 +95,13 @@ def build(agent_path: Path, slug: str, title: str, out: Path, user: str = "demon
         "language": "python",
         "kernel_type": "notebook",
         "is_private": True,
-        "enable_gpu": False,
+        "enable_gpu": gpu,
         "enable_internet": False,
+        "machine_shape": machine,
         "competition_sources": ["generalist-gaming-agent"],
         "dataset_sources": [],
         "kernel_sources": [],
+        "model_sources": models or [],
     }
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return out
@@ -105,8 +114,14 @@ def main() -> None:
     ap.add_argument("--title", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--user", default="demonislive")
+    ap.add_argument("--gpu", action="store_true",
+                    help="request a GPU for a weights-backed agent (Drex Max)")
+    ap.add_argument("--model", action="append", default=[],
+                    help="attach a Kaggle model, e.g. nace-ai/drex-max/transformers/v1/1")
+    ap.add_argument("--machine", default="",
+                    help="machine shape, e.g. NvidiaRtxPro6000 (needed for a 27B model)")
     args = ap.parse_args()
-    print(build(args.agent, args.slug, args.title, args.out, args.user))
+    print(build(args.agent, args.slug, args.title, args.out, args.user, args.gpu, args.model, args.machine))
 
 
 if __name__ == "__main__":

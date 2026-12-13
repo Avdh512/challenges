@@ -34,9 +34,9 @@ We keep the organisers' sample as the floor and build up one change at a time.<b
 <br><br>
 
 ![License](https://img.shields.io/badge/license-MIT-1e4b73?style=for-the-badge)
-![Agents](https://img.shields.io/badge/agents-6-c8371c?style=for-the-badge)
+![Agents](https://img.shields.io/badge/agents-7-c8371c?style=for-the-badge)
 ![Games](https://img.shields.io/badge/public_games-4-141414?style=for-the-badge)
-![Scored](https://img.shields.io/badge/scored-5%20of%205-1e4b73?style=for-the-badge)
+![Scored](https://img.shields.io/badge/scored-6%20of%206-1e4b73?style=for-the-badge)
 ![Best](https://img.shields.io/badge/best_public-0.023-2f7d32?style=for-the-badge)
 
 </div>
@@ -68,12 +68,17 @@ the only thing that talks to the hidden games.
 | [`v3_nitrogen`](agents/v3_nitrogen/agent.py) | **NitroGen-lite** — pixels → 247-byte feature → k-NN actions | **0.014** |
 | [`v4_vlm_rl`](agents/v4_vlm_rl/agent.py) | **Cradle-lite** — 12-bit scene descriptor + tabular Q-learning | **0.019** |
 | [`v5_gamer`](agents/v5_gamer/agent.py) | **Gamer-lite** — memory, loop-breaking, streaming Q(λ) | **0.023** |
+| [`v6_perceiver`](agents/v6_perceiver/agent.py) | **Perceiver** — connected-component sprites, aimed fire, scroll-verified steering | **0.003** |
+| [`v7_drex`](agents/v7_drex/agent.py) | **Drex** — organisers' 255-way decision model, edited: turn mode, start step, 0.2 s pacing, mouse fire | built, not submitted |
 
-**Best public 0.023 — rank 2,096 of 2,239 teams** (leader 0.588, median 0.314).
-The four non-sample agents land inside a 0.009 band: they beat the sample by
-14–23× but all fail the same way, because none of them perceives the screen.
-That is the measured result, and the next step is a visual encoder, not another
-scheduler.
+**Best public 0.023 — rank 2,332 of 2,481 teams** (leader 0.588, median 0.314).
+v2–v5 land inside a 0.009 band: they beat the sample by 14–23× but all fail the
+same way, because none of them perceives the screen. v6 was the first perception
+pass and it **regressed to 0.003** — a measured warning that naive blob
+heuristics can cost more than they add. v7 takes the other route: the
+organisers' own 255-way decision model, with the inference policy edited for the
+200 ms grid (see [the change table](agents/v7_drex/NOTICE.md)). That is the
+first weights-backed rung and the one the next submission should test.
 
 The last three take open research recipes and shrink the backbone until it fits
 the 200 ms action grid on CPU. They are re-implementations of published
@@ -88,6 +93,29 @@ the 200 ms action grid on CPU. They are re-implementations of published
 - **v5** follows [Gamer](https://github.com/RainBowLuoCS/Gamer) (miHoYo) —
   short/long-term memory, reasoning, online RL and streaming inference — on a
   tabular Q(λ) backbone.
+
+## 🧠 v7 — the decision model, edited
+
+v7 is the organisers' **Drex Max** starter (`readout.safetensors`, a fixed
+255-way readout over 1 wait + 59 key holds + 195 click cells), with seven
+inference-side changes. The option table and the model call are untouched — any
+reordering would invalidate the weights — so every edit is about *how* the
+choice is issued:
+
+| Change | Effect |
+|---|---|
+| 0.2 s reply pacing (was 1.25 s) | One action-grid slot per decision instead of six. |
+| Turn mode | In grid/turn-based briefs a hold becomes one tap, so keys do not stay pinned. |
+| Start step | Space → Enter → centre click before the model is asked. |
+| Static-screen recovery | Ten unchanged turns release inputs and probe Space, Enter, then the brightest blob. |
+| No-idle bias | A second `wait` on a moving screen is overruled. |
+| Mouse-fire mapping | In aim/fire games a click cell becomes pointer + held left button. |
+| Graceful fallback | Missing weights or a failed prediction falls back to a legal v5-style policy. |
+
+The weights are not shipped; the notebook attaches the public
+`nace-ai/drex-max` model (`transformers/v1`) and reads its `readout.safetensors`
+at scoring time. Local checks: `tools/smoke_test.py`,
+`tools/drex_test.py`, `tools/bench_latency.py`.
 
 ## 🧪 How it is scored
 
@@ -115,8 +143,12 @@ challenge_2/
   agents/v3_nitrogen/       # pixels -> feature -> k-NN actions
   agents/v4_vlm_rl/         # scene descriptor + tabular Q-learning
   agents/v5_gamer/          # memory + reasoning + streaming Q(lambda)
+  agents/v6_perceiver/      # classical-CV perception (measured, regressed)
+  agents/v7_drex/           # organisers' decision model + edited inference
   tools/make_kernel.py      # agent -> submittable Kaggle kernel folder
   tools/smoke_test.py       # harness-stubbed correctness gate
+  tools/drex_test.py        # 255-option / turn-mode / mouse-fire checks
+  tools/perception_test.py  # synthetic perceptual checks
   tools/submit_queue.py     # respects the 2-pending cap
   tools/update_status.py    # Kaggle -> docs/data/gga.json (live scores)
   notebooks/                # the exact kernel versions pushed
@@ -135,11 +167,13 @@ challenge_2/
 MIT for our code — see [LICENSE](../LICENSE).
 
 `agents/sample_baseline/agent.py` is the competition's reference sample, kept
-verbatim with attribution. `v1_generalist` … `v5_gamer` are our derivations.
+verbatim with attribution. `v1_generalist` … `v6_perceiver` are our derivations.
 `v3_nitrogen`, `v4_vlm_rl` and `v5_gamer` are independent re-implementations of
 published recipes from [NitroGen](https://github.com/MineDojo/NitroGen),
 [Cradle](https://github.com/BAAI-Agents/Cradle) /
 [DreamerV3](https://github.com/danijar/dreamerv3) and
 [Gamer](https://github.com/RainBowLuoCS/Gamer) respectively; no upstream code or
-weights are included. Competition data, game builds and the harness are not
-redistributed here.
+weights are included. `v7_drex` is an edited copy of the organisers' Drex Max
+starter; the weights stay in the public `nace-ai/drex-max` model and the changes
+are listed in [`agents/v7_drex/NOTICE.md`](agents/v7_drex/NOTICE.md). Competition
+data, game builds and the harness are not redistributed here.

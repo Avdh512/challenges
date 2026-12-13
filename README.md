@@ -65,7 +65,8 @@ Each entry keeps the same shape:
 
 The first entry is the **Kaggle PTCG AI Battle Challenge**: five agents on a live Elo ladder.
 The second is the **Kaggle Generalist Gaming Agent**: one agent, unfamiliar browser games,
-a sample floor and a greedy scheduler built from frame change.
+a sample floor, four small agents and a perception pass. Best public **0.023**; the next
+rung, **v7 Drex**, edits the organisers' 255-way decision model for the 200 ms grid.
 
 ## ⚠️ Correction (2026-12-07)
 

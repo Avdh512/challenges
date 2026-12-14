@@ -22,7 +22,7 @@ import smoke_test as st  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS = ["sample_baseline", "v1_generalist", "v2_greedy",
-          "v3_nitrogen", "v4_vlm_rl", "v5_gamer", "v6_perceiver", "v7_drex"]
+          "v3_nitrogen", "v4_vlm_rl", "v5_gamer", "v6_perceiver", "v7_look"]
 STEPS = 60
 
 

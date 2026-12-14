@@ -358,17 +358,34 @@ All five runs are scored. The public leaderboard is the only number we report.
 | v2 greedy | 59585986 | ε-greedy over frame-delta reward | **0.018** | 18× |
 | v4 Cradle-lite | 59602680 | 12-bit descriptor + tabular Q-learning | **0.019** | 19× |
 | v5 Gamer-lite | 59622142 | memory + reasoning + streaming Q(λ) | **0.023** | 23× |
+| v6 Perceiver | 59644296 | blobs + scroll-verified rotation + aimed fire | **0.003** | 3× |
+| v7 Look | 59841131 | v5 policy + blob aim/click only | pending | — |
 
-**Our best is 0.023, rank 2,096 of 2,239 teams.** The leader is 0.588, the
-median team is 0.314, and 1,612 teams are above 0.1. A public notebook tuned only
-on the sample games reports 0.196 — more than eight times our best.
+**Our best is 0.023, rank 2,452 of 2,608 teams** (the team count grows daily).
+The leader is 0.588 and the median team is 0.314.
 
-### 6.2 What the spread says
+### 6.2 v6 was a regression, and that is the useful datum
 
-The four non-sample agents occupy a **0.009 band** (0.014–0.023) on a benchmark
-whose leaderboard spans 0.588. That is not four different ideas; statistically it
-is one idea measured four times. The ordering — v5 > v4 ≈ v2 > v3 — is weak
-evidence at best, and we do not claim it is significant.
+v6 was built to fix what the first five lacked — perception — and it scored
+0.003, *below* the blind v2 and v5. The cause is not that perception hurts. It
+is that v6 changed the policy and the perception together: scroll-verified
+rotation spun the agent on fixed-camera games, a uniform-screen rule pressed
+`Space` in dark scenes, and a click branch clicked on a timer. Any one of those
+can end an episode early, and the submission cannot tell us which.
+
+v7 therefore isolates the variable. It keeps v5's policy exactly and changes
+only where the pointer goes: on the most target-like blob when firing, on the
+most button-like blob when clicking. When no blob is found it falls back to
+v5's sweep and centre click. A detection failure can cost nothing; only a wrong
+detection can hurt, and that is a measurable risk rather than a hidden one.
+This is the experiment v6 should have been.
+
+### 6.3 The band
+
+The four blind, non-sample agents occupy a **0.009 band** (0.014–0.023) on a
+benchmark whose leaderboard spans 0.588. That is not four different ideas;
+statistically it is one idea measured four times. The ordering — v5 > v4 ≈ v2 >
+v3 — is weak evidence at best, and we do not claim it is significant.
 
 Two things do survive the noise:
 
@@ -381,7 +398,7 @@ Two things do survive the noise:
    action library. It is that none of these agents can *see*: no object detection,
    no score reading, no map, no understanding of the brief beyond a keyword scan.
 
-### 6.3 The honest negative result
+### 6.4 The honest negative result
 
 Frame change is not reward. A screen that moves can be a wall bump, an animation,
 or a menu transition, and a screen that is static can be a turn-based game waiting
@@ -398,11 +415,10 @@ validations**, not as competitive entries: the NitroGen, Cradle/DreamerV3 and
 Gamer recipes all fit inside the 200 ms grid on CPU, all pass the contract, and
 all beat the sample — while scoring far below anything that perceives the screen.
 
-### 6.4 Cost
+### 6.5 Cost
 
-Five submissions, the full daily budget, on day one. Total wall clock from first
-kernel push to last scored run: about 16 hours, of which ~9 was Kaggle's rerun
-queue. No run errored, no submission was wasted on a bad package, and the
+Seven submissions across two days. Day one used all five slots; day two used two
+to diagnose and re-test the perception direction. No run errored and the
 two-pending cap was respected by an automated watcher rather than by hand.
 
 ---

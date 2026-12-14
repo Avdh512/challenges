@@ -37,15 +37,16 @@ plt.rcParams.update({
 # --- measured public scores (competition leaderboard, 2026-12-10) -----------
 SCORES = [
     ("sample baseline", 0.001),
+    ("v6 Perceiver", 0.003),
     ("v3 NitroGen-lite", 0.014),
     ("v2 greedy", 0.018),
     ("v4 Cradle-lite", 0.019),
     ("v5 Gamer-lite", 0.023),
 ]
-PENDING = ("v6 Perceiver", None)
-MEDIAN, LEADER = 0.314, 0.588
-Q1, Q3, P90 = 0.093, 0.365, 0.388
-TEAMS, OUR_RANK = 2239, 2096
+PENDING = ("v7 Look", None)
+MEDIAN, LEADER = 0.322, 0.588
+Q1, Q3, P90 = 0.093, 0.372, 0.394
+TEAMS, OUR_RANK = 2609, 2452
 
 
 def save(fig, name: str) -> None:
@@ -120,7 +121,7 @@ def fig_position() -> None:
 def fig_latency() -> None:
     data = json.loads((HERE / "latency.json").read_text(encoding="utf-8"))
     order = ["sample_baseline", "v1_generalist", "v2_greedy", "v3_nitrogen",
-             "v4_vlm_rl", "v5_gamer", "v6_perceiver"]
+             "v4_vlm_rl", "v5_gamer", "v6_perceiver", "v7_look"]
     names = [n.replace("_", " ") for n in order if n in data]
     mean = [data[n]["mean_ms"] for n in order if n in data]
     p95 = [data[n]["p95_ms"] for n in order if n in data]

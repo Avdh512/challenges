@@ -1,0 +1,15 @@
+{
+ "id": "demonislive/gga-v7-look",
+ "title": "GGA v7 look",
+ "code_file": "gga-v7-look.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "kernel_sources": []
+}

@@ -57,14 +57,15 @@ def main(path: Path) -> None:
         f"blob at ({cx},{cy}), expected ~({true_x:.0f},{true_y:.0f})"
     assert sat > 60, f"sprite saturation {sat} too low"
 
-    # ---- 2. scroll direction and magnitude ------------------------------
-    g0, _ = agent._decode(scene())
-    g1, _ = agent._decode(scene(dx=10))          # world moves +10 src px = +5 dst
-    dx, dy = agent._scroll(g0, g1)
-    assert dx == 5, f"column scroll {dx}, expected +5"
-    assert dy == 0, f"row scroll {dy}, expected 0"
-    dx2, dy2 = agent._scroll(g0, agent._decode(scene(dy=10))[0])
-    assert dy2 == 5 and dx2 == 0, f"row scroll {dx2},{dy2}, expected 0,+5"
+    # ---- 2. scroll direction and magnitude (vision agents with a _scroll) ---
+    if hasattr(agent, "_scroll"):
+        g0, _ = agent._decode(scene())
+        g1, _ = agent._decode(scene(dx=10))      # world moves +10 src px = +5 dst
+        dx, dy = agent._scroll(g0, g1)
+        assert dx == 5, f"column scroll {dx}, expected +5"
+        assert dy == 0, f"row scroll {dy}, expected 0"
+        dx2, dy2 = agent._scroll(g0, agent._decode(scene(dy=10))[0])
+        assert dy2 == 5 and dx2 == 0, f"row scroll {dx2},{dy2}, expected 0,+5"
 
     # ---- 3. latency on a realistic step ---------------------------------
     specs = st.toolspecs()
@@ -79,8 +80,10 @@ def main(path: Path) -> None:
     per = (time.perf_counter() - t0) / 120 * 1000
 
     assert per < 40, f"{per:.1f} ms per step is too slow for a 200 ms grid"
-    print(f"OK  {path.name}: blob localised, scroll sign correct, "
-          f"{per:.1f} ms/step ({statistics.median([0]):.0f})".replace(" (0)", ""))
+    checks = ["blob localised"]
+    if hasattr(agent, "_scroll"):
+        checks.append("scroll sign correct")
+    print(f"OK  {path.name}: {', '.join(checks)}, {per:.1f} ms/step")
 
 
 if __name__ == "__main__":

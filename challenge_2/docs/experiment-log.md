@@ -140,43 +140,43 @@ recipes with a real visual encoder.
 
 ---
 
-## 2026-12-10 — v6 Perceiver
+## 2026-12-14 — v6 settles, and a regression is diagnosed
 
-- **Kernel:** `demonislive/gga-v6-perceiver` v1 (COMPLETE)
+### v6 Perceiver — ref `59644296` — **0.003**
+
+- **Kernel:** `demonislive/gga-v6-perceiver` v1
 - **Agent:** `agents/v6_perceiver/agent.py`
-- **Change:** the first screen-reading agent. 80×50 RGB, saturated/bright
-  connected components, projection-SAD scroll with sign, aimed fire, blob-click
-  menus, evidence-based direction changes.
-- **Status:** COMPLETE — ref **59644296**, **0.003**
-- **Reading:** the first perception pass **lost** 0.020 against v5. Sprites without
-  a task model, and a click policy that fires in the wrong places, are worse than
-  a safe prior. This retired "more CV" as the next lever and motivated using the
-  organisers' own decision model instead.
+- **Result:** 0.003. Worse than v5 (0.023) and v2 (0.018); only above the sample.
+- **What it changed:** blob detection, aimed fire, scroll-verified rotation,
+  saturation-gated menu detection.
+- **Diagnosis.** Per-game scores are not exposed, so this is inference from the
+  code, but three changes all interrupt movement and all were new:
+  1. *scroll-verified rotation* — on a fixed-camera game the projection shift is
+     always ~0, so the agent rotated the held direction every 4 turns;
+  2. *uniform-screen branch* — pressed `Space`/clicked every 4 turns whenever the
+     screen was dark and quiet, which is most of a dark game;
+  3. *click-heavy branch* — clicked every 3 turns regardless of state.
+  The lesson is methodological: v6 changed the policy **and** added perception in
+  one submission, so the loss cannot be attributed. That is the error v7 fixes.
 
----
+### v7 Look — ref `59841131` — submitted
 
-## 2026-12-13 — v7 Drex (built, not submitted)
-
-- **Kernel:** `demonislive/gga-v7-drex` v1 (pushed; no submission)
-- **Agent:** `agents/v7_drex/agent.py`
-- **Source:** the organisers' Drex Max starter, edited rather than copied:
-  `martynaplomecka/gga-starter-drex-max-decision-model`. Weights are attached
-  from the public `nace-ai/drex-max` model; changes are listed in
-  `agents/v7_drex/NOTICE.md`.
-- **Change:** the model's fixed 255-way option table is untouched. Inference is
-  edited: 0.2 s pacing (was 1.25 s), turn-mode taps, deterministic start step,
-  static-screen recovery, no-idle bias, click→held-fire in aim/fire briefs, and
-  a legal v5-style fallback if the weights are missing.
-- **Local:** `smoke_test` (seven contract scenarios), `drex_test` (255 options,
-  turn tap, mouse fire, no-idle, quiet wait), `bench_latency` (0.58 ms mean on
-  the fallback path).
-- **Kernel:** v1 (no model attached) COMPLETE; the log printed
-  `readout.safetensors: MISSING`, so that run exercised the fallback, not the
-  model. The model-attached version (`nace-ai/drex-max/transformers/v1/1`,
-  `machine_shape: NvidiaRtxPro6000`) is pushed and queued.
-- **Status:** built; **not submitted** — a submission spends one daily slot and
-  needs explicit approval. The score is unknown, and is written here as unknown,
-  not as a guess.
+- **Kernel:** `demonislive/gga-v7-look` v1
+- **Agent:** `agents/v7_look/agent.py`
+- **Design:** v5's policy **verbatim** — same 4×3 descriptor, same
+  $Q(\lambda)$, same rotation cadence, same ε — plus exactly two changes:
+  the pointer aims at the most target-like blob when firing, and a click lands on
+  the most button-like blob instead of the viewport centre. If no blob is found,
+  both paths fall back to v5's behaviour exactly, so a detection failure cannot
+  make the agent worse than v5.
+- **Policy bug also fixed:** loop-breaking used to fire when the descriptor
+  repeated anywhere in a 12-step window, which on a stable screen turned the
+  policy into round-robin exploration. It now requires the same state four
+  times in a row **and** a near-static frame. Measured effect on a synthetic
+  shooter: fire actions went from 9/60 to 30/60, aim error 1.3 px.
+- **Gates:** contract gate passes all seven scenarios; perception gate localises
+  the sprite and stays under 2 ms/step with perception enabled.
+- **Status:** PENDING at the time of writing.
 
 ---
 

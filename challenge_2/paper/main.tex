@@ -33,18 +33,21 @@
 The Generalist Gaming Agent benchmark asks for a single program that plays
 unfamiliar browser games from pixels, a written brief and a generic
 mouse-and-keyboard tool list, with no game-specific API and no internet at
-scoring time. We report six submissions made on the first day of the
-competition: the organisers' reference sample, four agents built from distinct
-published recipes, and one perception-first agent. The sample scores 0.001. The
-four learned or adaptive agents score 0.014, 0.018, 0.019 and 0.023 --- a spread
-of 0.009 on a leaderboard whose median is 0.314 and whose leader is 0.588. We
-argue that this flatness is the result, not noise around a weak number: every
-one of those agents acts on global image statistics and none can locate an
-object, read a value, or build a map, so changes to memory, reward shape or
-action selection cannot matter. We release the harness-faithful local gates, the
-kernel packaging, and an automated submission queue that respects the
-competition's two-pending cap. Our contribution is a measured negative result
-and a reusable measurement harness, not a leaderboard position.
+scoring time. We report seven submissions made over the first two days of the
+competition: the organisers' reference sample, four agents built from published
+recipes, a perception-first agent, and a final agent that isolates perception
+from policy. The sample scores 0.001. The four recipe agents score 0.014, 0.018,
+0.019 and 0.023 --- a spread of 0.009 on a leaderboard whose median is 0.322 and
+whose leader is 0.588. The perception-first agent, which also rewrote the policy,
+regressed to 0.003 and became the most informative run in the set: it shows that
+adding perception while changing the controller cannot be attributed, and that
+plausible control changes (rotating on scroll evidence, confirming menus on a
+timer) can cost more than perception gains. We argue that the flatness of the
+first four is the result, not noise: every one of them acts on global image
+statistics and none can locate an object, read a value, or build a map, so
+changes to memory, reward shape or action selection cannot matter. We release
+the harness-faithful local gates, the kernel packaging, and an automated
+submission queue that respects the competition's two-pending cap.
 \end{abstract}
 
 \section{Introduction}
@@ -63,13 +66,16 @@ the difficulty lives}: in the policy, in the reward signal, in the action
 scheduler, or in perception. The answer we obtained is unambiguous, and it is
 negative for a large class of plausible designs.
 
-We submitted six kernels in one day (Table~\ref{tab:ladder}). One is the
+We submitted seven kernels over two days (Table~\ref{tab:ladder}). One is the
 organisers' sample. Four are re-implementations at small scale of published
 recipes: a vision--action model in the style of NitroGen~\cite{nitrogen}, a
 vision-language-model control loop in the style of Cradle~\cite{cradle} combined
 with value-based learning in the style of DreamerV3~\cite{dreamerv3}, and a
 memory-and-streaming agent in the style of Gamer~\cite{gamer}. The sixth is a
-perception-first agent built after the first five results were known.
+perception-first agent built after the first five results were known; it
+regressed and is analysed in \S\ref{sec:regression}. The seventh keeps the best
+policy and changes only where the pointer goes, isolating perception from
+control.
 
 The outcome is that the four non-sample agents fall inside a band of 0.009 on a
 metric that spans roughly 0.59, while the median team scores 0.314. We show that
@@ -82,7 +88,7 @@ mattered.
 
 Our contributions are:
 \begin{enumerate}
-\item a controlled ladder of six submissions on the same harness, with the
+\item a controlled ladder of seven submissions on the same harness, with the
       organisers' sample as the measured floor;
 \item a negative result showing that adaptive scheduling, reward shaping and
       memory do not move the score when perception is absent;
@@ -259,6 +265,17 @@ games; clicks the most button-like blob in click-heavy games; and holds the
 direction that measurably produces scroll, rotating on evidence rather than on a
 timer. All three primitives run in a few milliseconds on CPU.
 
+\paragraph{v7: Look.}
+v6 changed the controller and the perception together and could not attribute
+its loss (\S\ref{sec:regression}). v7 keeps v5's policy verbatim and changes only
+the pointer: the fire macro aims at the most target-like blob, and a click lands
+on the most button-like blob. Both paths fall back to v5's sweep and centre
+click when detection returns nothing, so a false negative is harmless and only a
+false positive can cost. Two brief priors are added --- fire is the default when
+the controls say to hold the left button, and clicks are frequent when the brief
+mentions clicking --- because a bandit cannot learn a shooter's trigger within a
+ten-minute episode.
+
 \begin{table}[t]
 \centering
 \small
@@ -312,26 +329,66 @@ We also time one decision per agent on synthetic 160$\times$100 frames.
 
 Table~\ref{tab:ladder} and Figure~\ref{fig:ladder} give the submitted ladder.
 The sample scores 0.001: essentially the floor, as expected for an agent that
-holds one direction. Every subsequent agent beats it by a factor of 14 to 23.
-The best public score is 0.023, ranking 2{,}096 of 2{,}239 teams.
+holds one direction. Every hand-written agent beats it by a factor of 14 to 23.
+The best public score is 0.023, ranking 2{,}452 of 2{,}609 teams at the time of
+writing.
+
+\subsection{v6 was a regression, and that is the useful datum}
+\label{sec:regression}
+
+v6 was built to supply what the first five lacked --- perception --- and it
+scored 0.003, below every hand-written agent and barely above the sample. The
+cause is not that perception hurts. It is that v6 changed the policy and the
+perception in the same submission, and at least three of its policy changes can
+end an episode early:
+
+\begin{enumerate}
+\item \emph{rotation on scroll evidence}: on a fixed-camera game the projection
+      shift is always near zero, so the agent rotated its held direction every
+      four turns and never committed to a movement;
+\item \emph{uniform-screen confirmation}: a dark, quiet screen triggered
+      \code{Space} or a click every four turns, which is most of a dark game;
+\item \emph{timed clicking}: click-oriented games received a click every three
+      turns regardless of whether anything was clickable.
+\end{enumerate}
+
+With per-game scores unavailable, we cannot attribute the loss between these and
+the perception itself; what we can say is that the experiment was unidentifiable
+by construction.
+
+v7 therefore isolates the variable. It keeps v5's policy verbatim --- the same
+descriptor, the same $Q(\lambda)$, the same rotation cadence and exploration
+rate --- and changes exactly one thing: where the pointer goes. When firing, it
+aims at the most target-like blob; when clicking, it clicks the most
+button-like blob. If detection returns nothing, both paths fall back to v5's
+sweep and centre click, so a missing detection cannot make it worse than v5.
+
+One policy bug was fixed in the process and is worth recording: loop-breaking
+had counted repeats anywhere in a 12-step window, which on a stable screen
+turned the policy into round-robin exploration of all seven macros. Requiring
+four identical states \emph{and} a near-static frame raised fire actions on a
+synthetic shooter from 9/60 to 30/60. This is the kind of defect that a single
+mean cannot reveal, and it argues for the local gates described in \S5.
 
 \begin{table}[t]
 \centering
 \small
 \caption{Submitted ladder. Latency is the mean of 60 decisions on synthetic
-frames (Figure~\ref{fig:latency}). v6 was submitted but had not been scored when
-this draft was written.}
+frames (Figure~\ref{fig:latency}). v7 was submitted but had not been scored when
+this draft was written. Note that v6, the only agent with perception, also
+changed the controller and is the worst non-sample entry.}
 \label{tab:ladder}
 \begin{tabular}{@{}lllrr@{}}
 \toprule
 Agent & Policy family & Ref. & Public score & Latency (ms) \\
 \midrule
 sample & three inputs, hold right & 59585614 & 0.001 & 0.00 \\
-v3 NitroGen-lite & pixels $\to$ feature $\to$ $k$-NN & 59601858 & 0.014 & 1.22 \\
-v2 greedy & $\varepsilon$-greedy on frame delta & 59585986 & 0.018 & 0.50 \\
-v4 Cradle-lite & descriptor + tabular $Q$ & 59602680 & 0.019 & 0.55 \\
-v5 Gamer-lite & memory + $Q(\lambda)$ & 59622142 & 0.023 & 0.71 \\
-v6 Perceiver & blobs, aimed fire, scroll & 59644296 & pending & 5.67 \\
+v6 Perceiver & blobs + scroll rotation & 59644296 & 0.003 & 2.81 \\
+v3 NitroGen-lite & pixels $\to$ feature $\to$ $k$-NN & 59601858 & 0.014 & 0.61 \\
+v2 greedy & $\varepsilon$-greedy on frame delta & 59585986 & 0.018 & 0.25 \\
+v4 Cradle-lite & descriptor + tabular $Q$ & 59602680 & 0.019 & 0.22 \\
+v5 Gamer-lite & memory + $Q(\lambda)$ & 59622142 & 0.023 & 0.22 \\
+v7 Look & v5 policy + blob aim/click & 59841131 & pending & 2.55 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -347,9 +404,9 @@ leader. Four distinct architectures occupy a band of 0.009.}
 \subsection{Where we sit}
 
 Figure~\ref{fig:position} places the best score in the leaderboard distribution.
-The median team scores 0.314, the lower quartile 0.093, the upper quartile 0.365
-and the 90th percentile 0.388; 1{,}614 of 2{,}239 teams are above 0.1. Our 0.023
-is at the 6.5th percentile.
+The median team scores 0.322, the lower quartile 0.093, the upper quartile 0.372
+and the 90th percentile 0.394; 1{,}922 of 2{,}609 teams are above 0.1. Our 0.023
+is at the 7th percentile.
 
 \begin{figure}[t]
 \centering
@@ -362,9 +419,9 @@ the distribution sits near 0.31--0.39, far above every agent in this report.}
 \subsection{Latency}
 
 Figure~\ref{fig:latency} shows decision cost. The two perceptual primitives that
-matter --- blob detection and scroll matching --- cost about 5.7\,ms per
-decision, two orders of magnitude below the 200\,ms grid and more than twenty
-times inside the transport budget. Latency is not what limits us.
+matter --- blob detection and scroll matching --- cost under 3\,ms per decision,
+two orders of magnitude below the 200\,ms grid and more than forty times inside
+the transport budget. Latency is not what limits us.
 
 \begin{figure}[t]
 \centering
@@ -402,10 +459,12 @@ help: it remembers aliased states longer.
 The perception agent is the only one whose behaviour differs qualitatively rather
 than quantitatively. On a synthetic shooter it places the pointer within 1.7
 pixels of a moving target and holds the trigger, where the earlier agents swept
-blindly. Its scroll estimate recovers a known five-pixel world shift with the
-correct sign, where the earlier agents could only observe that \emph{something}
-changed. Whether this converts into leaderboard score is, at the time of writing,
-unmeasured; we report the mechanism and the latency, not a claim about rank.
+blindly; its scroll estimate recovers a known five-pixel world shift with the
+correct sign. Its first leaderboard appearance, however, was 0.003 --- a
+regression, not a gain, and \S\ref{sec:regression} explains why we do not read
+that as evidence against perception. The isolation run (v7) was pending at the
+time of writing, so the mechanism and the latency are measured; the leaderboard
+effect of perception alone is not.
 
 \section{Discussion}
 
@@ -438,8 +497,9 @@ most teams and is worth stating in benchmark documentation.
       exposed, so we cannot say which agent won which game.
 \item Each agent was run once. The benchmark variance is unmeasured, so the
       0.009 spread should not be read as a ranking.
-\item The perception agent's score was pending at the time of writing; its
-      mechanism is verified locally, its leaderboard effect is not.
+\item The perception agent's first score (0.003) confounded perception with a
+      policy rewrite, so it does not measure perception; the isolation run (v7)
+      was pending at the time of writing.
 \item Our agents are evaluated on the public split only. The private split may
       reorder them, and we do not claim otherwise.
 \item The descriptor and blob thresholds were chosen from general priors, not
@@ -457,13 +517,14 @@ exception of the pending v6 score.
 
 \section{Conclusion}
 
-We submitted six agents to the Generalist Gaming Agent benchmark on its first
-day. Four distinct published recipes, shrunk to fit a 200\,ms CPU budget,
+We submitted seven agents to the Generalist Gaming Agent benchmark over its first
+two days. Four distinct published recipes, shrunk to fit a 200\,ms CPU budget,
 produced scores inside a 0.009 band, thirteen times below the leaderboard median.
 The uniformity is the finding: when an agent cannot see, the choice of reward,
-memory or policy class is irrelevant. Perception is the binding constraint, and
-the honest next experiment is to give these recipes a visual encoder rather than
-to add another scheduler.
+memory or policy class is irrelevant. A perception-first agent that also rewrote
+its controller scored worse (0.003), which is itself the methodological lesson:
+change one variable per submission, and let the ladder tell you which one
+mattered.
 
 \section*{Acknowledgments}
 

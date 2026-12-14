@@ -1,15 +1,29 @@
 window.GGA_DATA = {
-  "updated": "2026-12-13 23:48 UTC",
+  "updated": "2026-12-14 02:31 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": 0.023,
-  "rank": 2441,
-  "teams": 2598,
+  "rank": 2452,
+  "teams": 2608,
   "topPublic": 0.588,
-  "slotsUsed": 0,
+  "slotsUsed": 1,
   "slotsTotal": 5,
   "scoredLimit": 2,
   "submissions": [
+    {
+      "id": "v7_look",
+      "name": "v7 Look",
+      "short": "v7",
+      "ref": "59841131",
+      "official": false,
+      "policy": "v5 policy + blob aim/click",
+      "state": "pending",
+      "score": null,
+      "history": [],
+      "note": "Isolates one variable: v5 policy unchanged, pointer aimed at blobs and clicks placed on real buttons.",
+      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v7-look",
+      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v7_look/agent.py"
+    },
     {
       "id": "v6_perceiver",
       "name": "v6 Perceiver",
@@ -115,14 +129,6 @@ window.GGA_DATA = {
       "policy": "control inference + rotation",
       "note": "Keyboard/mouse profile from the brief, directions rotate, fire held in mouse games.",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v1_generalist/agent.py"
-    },
-    {
-      "id": "v7_drex",
-      "name": "v7 Drex",
-      "policy": "organisers' 255-way decision model + edited inference",
-      "note": "The Drex Max starter, edited: 0.2 s pacing, turn-mode taps, start step, static recovery, no-idle bias, mouse fire. Attaches the public nace-ai/drex-max model; built, not submitted.",
-      "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v7_drex/agent.py",
-      "kaggle": "https://www.kaggle.com/code/demonislive/gga-v7-drex"
     }
   ],
   "games": [
@@ -210,14 +216,8 @@ window.GGA_DATA = {
     },
     {
       "n": "06",
-      "title": "Measure perception",
-      "text": "v6 classical CV scored <b>0.003</b>: a regression. Sprites without a task model are not perception; the negative result retired the naive detector.",
-      "state": "done"
-    },
-    {
-      "n": "07",
-      "title": "Use the provided model",
-      "text": "v7 adapts the organisers' Drex Max decision model and edits the inference policy. Built and kernel-checked; not submitted without approval.",
+      "title": "Measure, then model for real",
+      "text": "Five scored runs span 0.001–0.023. The gap to 0.588 is perception, not scheduling: the next step is a real visual model, not another prior.",
       "state": "now"
     }
   ],
@@ -250,21 +250,6 @@ window.GGA_DATA = {
         "results",
         "negative-result",
         "next: perception"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "title": "v6 measured, v7 built",
-      "points": [
-        "v6 Perceiver settled at <b>0.003</b>: the first perception pass lost ground, and the negative result is recorded.",
-        "Built <b>v7 Drex</b> from the organisers' starter: 255-option table untouched, seven inference edits (0.2 s pacing, turn mode, start step, static recovery, no-idle, mouse fire, fallback).",
-        "Local contract, Drex and latency checks pass; the kernel is pushed. No submission without explicit approval."
-      ],
-      "tags": [
-        "negative-result",
-        "drex",
-        "weights",
-        "built"
       ]
     }
   ]

@@ -1,10 +1,10 @@
 window.GGA_DATA = {
-  "updated": "2026-12-14 02:38 UTC",
+  "updated": "2026-12-14 12:48 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": 0.023,
-  "rank": 2452,
-  "teams": 2609,
+  "rank": 2498,
+  "teams": 2651,
   "topPublic": 0.588,
   "slotsUsed": 1,
   "slotsTotal": 5,
@@ -17,9 +17,11 @@ window.GGA_DATA = {
       "ref": "59841131",
       "official": false,
       "policy": "v5 policy + blob aim/click",
-      "state": "pending",
-      "score": null,
-      "history": [],
+      "state": "scored",
+      "score": 0.01,
+      "history": [
+        0.01
+      ],
       "note": "Isolates one variable: v5 policy unchanged, pointer aimed at blobs and clicks placed on real buttons.",
       "kaggle": "https://www.kaggle.com/code/demonislive/gga-v7-look",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_2/agents/v7_look/agent.py"

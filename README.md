@@ -65,8 +65,9 @@ Each entry keeps the same shape:
 
 The first entry is the **Kaggle PTCG AI Battle Challenge**: five agents on a live Elo ladder.
 The second is the **Kaggle Generalist Gaming Agent**: one agent, unfamiliar browser games,
-a sample floor, four small agents and a perception pass. Best public **0.023**; the next
-rung, **v7 Drex**, edits the organisers' 255-way decision model for the 200 ms grid.
+a sample floor, four small agents and a perception pass. Best public **0.023**. Two v7
+branches exist: **v7 Drex** (unsubmitted) edits the organisers' 255-way decision model for
+the 200 ms grid, and **v7 Look** (submitted) keeps the best policy and moves only the pointer.
 
 ## ⚠️ Correction (2026-12-07)
 
@@ -85,7 +86,7 @@ sample agents without asking first — that was the mistake. The official sample
 | # | Challenge | Type | Status | Entry |
 |:---:|---|---|---|---|
 | **Challenge 1** | **PTCG AI Battle** | Kaggle simulation | 🟢 Live — target 669.5 | [challenge_1](challenge_1) · [showcase](https://avdh-challenges.surge.sh/ptcg.html) |
-| **Challenge 2** | **Generalist Gaming Agent** | Kaggle research | 🟢 Live — sample floor, greedy run | [challenge_2](challenge_2) · [showcase](https://avdh-challenges.surge.sh/gga.html) |
+| **Challenge 2** | **Generalist Gaming Agent** | Kaggle research | Live — 7 runs, best **0.023** | [challenge_2](challenge_2) · [showcase](https://avdh-challenges.surge.sh/gga.html) |
 | 03 | Security notes | CTF | ⚪ Queued | — |
 
 > **2026-12-08:** submitted **5 today** — testrun_1, testrun_6, testrun_3, testrun_5, testrun_7. **0 slots left.** Best ladder: **testrun_3 = 619.7**. **testrun_9** (defensive + fixes) ready for tomorrow: meta +2.0%.

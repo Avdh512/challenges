@@ -71,10 +71,12 @@ sample games reported **0.196**; transfer-oriented agents reported
 | `v4_vlm_rl` | `agents/v4_vlm_rl/agent.py` | 12-bit scene descriptor + tabular Q-learning (Cradle-lite) | **scored 0.019** (59602680) |
 | `v5_gamer` | `agents/v5_gamer/agent.py` | Memory + reasoning + streaming Q(λ) (Gamer-lite) | **scored 0.023** (59622142) |
 | `v6_perceiver` | `agents/v6_perceiver/agent.py` | Blobs + scroll rotation + aimed fire | **0.003** (59644296) — regression |
-| `v7_look` | `agents/v7_look/agent.py` | v5 policy verbatim + blob aim/click only | **pending** (59841131) |
+| `v7_look` | `agents/v7_look/agent.py` | v5 policy + blob aim/click + brief priors | **0.010** (59841131) — regression |
+| `v7_drex` | `agents/v7_drex/agent.py` | Organisers' 255-way model edited for 200 ms (parallel branch) | not submitted |
 
-v6 is the cautionary tale: it changed policy and perception together and lost.
-v7 is the controlled version — same policy, only the pointer moves.
+Both perception attempts scored below v5. v6 confounded policy and perception;
+v7 confounded perception with brief priors and a loop fix. The best remains a
+blind descriptor agent at 0.023.
 
 The design order is deliberate: correctness first, then a control prior, then a
 cheap reward signal, then three published recipes shrunk to fit the grid. A model
@@ -119,22 +121,23 @@ comes only after we know where the prior is blind.
 
 ## 8. Next
 
-**Open work:**
+**Current state (2026-12-16):**
 
-1. **v7 is pending** — ref `59841131`, submitted 2026-12-14. When it settles:
-   add the score to `docs/data/gga.json`, run
-   `FORCE=1 python challenge_2/tools/update_status.py`, commit, and dispatch the
-   `update-status` workflow (cron is throttled in this repo).
-2. **Then decide with data:** if v7 > 0.023, perception helped and the next step
-   is a second perceptual primitive (HUD value reading); if v7 ≈ 0.023, aim/click
-   is not the lever and the next step is a real visual encoder.
-3. **Paper** — `challenge_2/paper/README.md` checklist. The v6 regression and the
-   v7 isolation are already written in (`§6.2`), so only the v7 score is missing.
-4. **Rotate credentials** — GitHub PAT and Kaggle token.
+1. **v7 settled at 0.010** (ref 59841131) — below v5's 0.023. Best remains v5.
+   Both perception attempts regressed; see `docs/experiment-log.md`.
+2. **Do not spend more slots on blind variants.** Every submission now takes
+   ~2 days to settle. The next experiment must be evaluated locally against the
+   real games before it is submitted, and must change exactly one variable
+   (`git diff` on the agent file should be one behavioural change).
+3. **Next technical step:** a learned visual encoder that ships inside the
+   kernel (no internet at scoring time: weights must be baked in or trained in
+   the 540-minute kernel run), not another hand-written blob prior.
+4. **Paper** — `challenge_2/paper/README.md` checklist; v6/v7 numbers are in,
+   only the author's rewrite and the affiliation remain.
+5. **Rotate credentials** — GitHub PAT and Kaggle token.
 
-**Lessons recorded from v6:** change one variable per submission. v6 shipped a
-policy rewrite and perception in the same kernel, scored 0.003, and could not
-attribute the loss. v7 exists to answer the question v6 could not.
+**v7 Drex** (parallel branch by the author, `agents/v7_drex/`) is unsubmitted;
+it edits the organisers' 255-way decision model for the 200 ms grid.
 
 **Still unmeasured:** per-game scores are not exposed by the Kaggle API, so the
 ladder is a mean only; benchmark variance across seeds is unmeasured; v6's

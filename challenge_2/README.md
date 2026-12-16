@@ -69,13 +69,13 @@ the only thing that talks to the hidden games.
 | [`v4_vlm_rl`](agents/v4_vlm_rl/agent.py) | **Cradle-lite** — 12-bit scene descriptor + tabular Q-learning | **0.019** |
 | [`v5_gamer`](agents/v5_gamer/agent.py) | **Gamer-lite** — memory, loop-breaking, streaming Q(λ) | **0.023** |
 | [`v6_perceiver`](agents/v6_perceiver/agent.py) | **Perceiver** — blobs, aimed fire, scroll-verified steering | **0.003** (regression) |
-| [`v7_look`](agents/v7_look/agent.py) | **Look** — v5 policy, perception only where the pointer goes | pending |
+| [`v7_look`](agents/v7_look/agent.py) | **Look** — v5 policy, pointer aim/click, brief priors | **0.010** (regression) |
 
-**Best public 0.023 — rank 2,096 of 2,239 teams** (leader 0.588, median 0.314).
-The four non-sample agents land inside a 0.009 band: they beat the sample by
-14–23× but all fail the same way, because none of them perceives the screen.
-That is the measured result, and the next step is a visual encoder, not another
-scheduler.
+**Best public 0.023 (v5) — rank 2,637 of 2,795 teams** (leader 0.588, median
+0.322). The four blind recipe agents land inside a 0.009 band; both perception
+attempts (v6, v7) regressed below v5. Hand-written blobs and priors did not lift
+the ceiling — the gap is a learned visual representation, not a better pointer.
+That is the measured result of three days.
 
 The last three take open research recipes and shrink the backbone until it fits
 the 200 ms action grid on CPU. They are re-implementations of published

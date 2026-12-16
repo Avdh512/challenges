@@ -359,10 +359,10 @@ All five runs are scored. The public leaderboard is the only number we report.
 | v4 Cradle-lite | 59602680 | 12-bit descriptor + tabular Q-learning | **0.019** | 19× |
 | v5 Gamer-lite | 59622142 | memory + reasoning + streaming Q(λ) | **0.023** | 23× |
 | v6 Perceiver | 59644296 | blobs + scroll-verified rotation + aimed fire | **0.003** | 3× |
-| v7 Look | 59841131 | v5 policy + blob aim/click only | pending | — |
+| v7 Look | 59841131 | v5 policy + blob aim/click + brief priors | **0.010** | 10× |
 
-**Our best is 0.023, rank 2,452 of 2,608 teams** (the team count grows daily).
-The leader is 0.588 and the median team is 0.314.
+**Our best is 0.023 (v5), rank 2,637 of 2,795 teams** (the team count grows
+daily). The leader is 0.588 and the median team is 0.322.
 
 ### 6.2 v6 was a regression, and that is the useful datum
 
@@ -373,12 +373,18 @@ rotation spun the agent on fixed-camera games, a uniform-screen rule pressed
 `Space` in dark scenes, and a click branch clicked on a timer. Any one of those
 can end an episode early, and the submission cannot tell us which.
 
-v7 therefore isolates the variable. It keeps v5's policy exactly and changes
-only where the pointer goes: on the most target-like blob when firing, on the
-most button-like blob when clicking. When no blob is found it falls back to
-v5's sweep and centre click. A detection failure can cost nothing; only a wrong
-detection can hurt, and that is a measurable risk rather than a hidden one.
-This is the experiment v6 should have been.
+v7 therefore tried to isolate the variable. It kept v5's policy and changed where
+the pointer goes: on the most target-like blob when firing, on the most
+button-like blob when clicking. When no blob was found it fell back to v5's
+sweep and centre click. It scored **0.010** — better than v6, worse than v5.
+
+That is a second regression, and it is honest to say the isolation was also
+imperfect: v7 additionally added a fire prior (85% when the brief says hold the
+button), a click prior (50% in click-heavy games) and a fix to loop-breaking.
+Any of those could have cost the 0.013 gap. What survives is narrower but real:
+**two attempts to add hand-written perception to this policy both scored below
+the blind v5.** A slightly better pointer does not lift the ceiling. Nothing we
+can write by hand about blobs and brightness closes a gap of 0.3.
 
 ### 6.3 The band
 
@@ -417,9 +423,11 @@ all beat the sample — while scoring far below anything that perceives the scre
 
 ### 6.5 Cost
 
-Seven submissions across two days. Day one used all five slots; day two used two
-to diagnose and re-test the perception direction. No run errored and the
-two-pending cap was respected by an automated watcher rather than by hand.
+Seven submissions across three days. Day one used all five slots to map the
+space (sample, greedy, three recipes); day two used one for a perception
+prototype (v6); day three used one for the cleaner perception test (v7). No run
+errored and the two-pending cap was respected by an automated watcher rather
+than by hand.
 
 ---
 

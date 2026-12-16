@@ -176,7 +176,37 @@ recipes with a real visual encoder.
   shooter: fire actions went from 9/60 to 30/60, aim error 1.3 px.
 - **Gates:** contract gate passes all seven scenarios; perception gate localises
   the sprite and stays under 2 ms/step with perception enabled.
-- **Status:** PENDING at the time of writing.
+- **Status:** COMPLETE — **0.010**
+
+### v7 outcome — a second regression, and a second confound
+
+v7 scored **0.010**: between v6 (0.003) and v5 (0.023). Two attempts at adding
+perception to a frame-delta agent, two regressions. The best submission remains
+v5, a blind descriptor agent, at 0.023.
+
+The result is real, but the attribution is not clean, and that is on us again.
+v7 was *not* the single-variable test it claimed to be. Besides moving the
+pointer, it also:
+
+- added a **fire prior** (fire 85% of turns when the brief says "hold the left
+  mouse button") and a **click prior** (click 50% of turns in click-heavy games);
+- changed **loop-breaking** to require a still frame, which raised the fire rate
+  on a synthetic shooter from 9/60 to 30/60.
+
+Any of those three could have cost the 0.013 difference. In a shooter the fire
+prior should help; in a click-driven game a 50% click rate can spam clicks into
+the wrong place or dismiss a menu; the loop fix changes the exploration
+schedule. With no per-game scores we cannot separate them.
+
+**What survives:** adding hand-written perceptual heuristics to this policy did
+not improve it. Two different blobs-and-priors designs both scored below the
+blind v5. The ceiling is not lifted by a slightly better pointer; it would take
+a representation that actually understands the screen — and to test that we need
+to see the games, not another blind submission.
+
+**Process note.** This is the second time a "controlled" submission changed
+three variables. The rule for the next run is mechanical: diff the agent files,
+list every behavioural delta, and submit only when the list has one line.
 
 ---
 

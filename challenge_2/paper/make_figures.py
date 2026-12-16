@@ -42,11 +42,12 @@ SCORES = [
     ("v2 greedy", 0.018),
     ("v4 Cradle-lite", 0.019),
     ("v5 Gamer-lite", 0.023),
+    ("v7 Look", 0.010),
 ]
-PENDING = ("v7 Look", None)
-MEDIAN, LEADER = 0.322, 0.588
-Q1, Q3, P90 = 0.093, 0.372, 0.394
-TEAMS, OUR_RANK = 2609, 2452
+PENDING = None
+MEDIAN, LEADER = 0.324, 0.588
+Q1, Q3, P90 = 0.094, 0.374, 0.396
+TEAMS, OUR_RANK = 2795, 2637
 
 
 def save(fig, name: str) -> None:
@@ -56,7 +57,7 @@ def save(fig, name: str) -> None:
 
 
 def fig_ladder() -> None:
-    rows = SCORES + [PENDING]
+    rows = sorted(SCORES, key=lambda r: r[1]) + ([PENDING] if PENDING else [])
     labels = [r[0] for r in rows]
     vals = [r[1] if r[1] is not None else 0 for r in rows]
 
@@ -82,7 +83,7 @@ def fig_ladder() -> None:
     ax.set_xlim(0, 0.62)
     ax.set_xlabel("public leaderboard score (mean normalised, 0–1)")
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_title("Six agents, one harness: a 0.022 spread", fontsize=9.5, loc="left")
+    ax.set_title("Seven agents, one harness: a 0.022 spread", fontsize=9.5, loc="left")
     fig.tight_layout()
     save(fig, "ladder")
     plt.close(fig)

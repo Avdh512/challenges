@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-19 15:42 UTC",
-  "best": 933.3,
+  "updated": "2026-12-19 19:20 UTC",
+  "best": 943.1,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,7 +431,7 @@ window.PTCG_DATA = {
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 925.5,
+      "score": 943.1,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -471,7 +471,8 @@ window.PTCG_DATA = {
         913.6,
         914.7,
         937.5,
-        925.5
+        925.5,
+        943.1
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -483,7 +484,7 @@ window.PTCG_DATA = {
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 933.3,
+      "score": 929.8,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -523,7 +524,8 @@ window.PTCG_DATA = {
         902.5,
         888.3,
         918.2,
-        933.3
+        933.3,
+        929.8
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -726,17 +728,17 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 933.3,
-    "rank": 240,
-    "teams": 1105
+    "score": 943.1,
+    "rank": 232,
+    "teams": 1107
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 933.3,
-  "gap": -363.9,
+  "ourBest": 943.1,
+  "gap": -373.7,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

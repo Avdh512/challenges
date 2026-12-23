@@ -60,11 +60,23 @@ def rows() -> dict[str, dict]:
         log("submissions query failed: " + (proc.stderr or proc.stdout).strip()[:300])
         return {}
     out = {}
-    for row in csv.DictReader(io.StringIO(proc.stdout.lstrip("\ufeff"))):
-        clean = {(k or "").replace("\ufeff", "").strip(): (v or "").strip() for k, v in row.items()}
+    for row in csv.DictReader(io.StringIO(kaggle_csv(proc.stdout))):
+        clean = {}
+        for k, v in row.items():
+            # The Kaggle CLI can print notices (e.g. "outdated version") on
+            # stdout and unquoted descriptions can spill into the restkey.
+            if isinstance(k, str) and isinstance(v, str):
+                clean[k.replace("\ufeff", "").strip()] = v.strip()
         if clean.get("ref"):
             out[clean["ref"]] = clean
     return out
+
+
+def kaggle_csv(stdout: str) -> str:
+    """Return only the CSV table, skipping CLI notices printed before the header."""
+    lines = stdout.lstrip("\ufeff").splitlines()
+    start = next((i for i, line in enumerate(lines) if line.lstrip("\ufeff").startswith("ref,")), 0)
+    return "\n".join(lines[start:])
 
 
 def pending_count(data: dict[str, dict]) -> int:

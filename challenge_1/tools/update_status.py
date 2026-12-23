@@ -53,12 +53,24 @@ def fetch_rows():
         print("kaggle failed:", proc.stderr.strip()[:500], file=sys.stderr)
         sys.exit(1)
     rows = {}
-    for row in csv.DictReader(io.StringIO(proc.stdout)):
-        clean = {(k or "").replace("\ufeff", "").strip(): (v or "").strip() for k, v in row.items()}
+    for row in csv.DictReader(io.StringIO(kaggle_csv(proc.stdout))):
+        clean = {}
+        for k, v in row.items():
+            # The Kaggle CLI can print notices (e.g. "outdated version") on
+            # stdout and unquoted descriptions can spill into the restkey.
+            if isinstance(k, str) and isinstance(v, str):
+                clean[k.replace("\ufeff", "").strip()] = v.strip()
         ref = clean.get("ref", "")
         if ref:
             rows[ref] = clean
     return rows
+
+
+def kaggle_csv(stdout):
+    """Return only the CSV table, skipping CLI notices printed before the header."""
+    lines = stdout.lstrip("\ufeff").splitlines()
+    start = next((i for i, line in enumerate(lines) if line.lstrip("\ufeff").startswith("ref,")), 0)
+    return "\n".join(lines[start:])
 
 
 def fetch_leaderboard():

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24 02:19 UTC",
-  "best": 945.4,
+  "updated": "2026-12-24 09:09 UTC",
+  "best": 921.9,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,7 +431,7 @@
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 945.4,
+      "score": 921.9,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -488,7 +488,8 @@
         961.0,
         965.6,
         940.2,
-        945.4
+        945.4,
+        921.9
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -500,7 +501,7 @@
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 867.7,
+      "score": 853.6,
       "state": "live",
       "composite": null,
       "meta": null,
@@ -557,7 +558,8 @@
         889.7,
         880.8,
         897.0,
-        867.7
+        867.7,
+        853.6
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -760,17 +762,17 @@
     }
   ],
   "leaderboard": {
-    "score": 945.4,
-    "rank": 226,
-    "teams": 1165
+    "score": 921.9,
+    "rank": 266,
+    "teams": 1168
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 945.4,
-  "gap": -376.0,
+  "ourBest": 921.9,
+  "gap": -352.5,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

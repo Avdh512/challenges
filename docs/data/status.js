@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2026-12-27 16:21 UTC",
-  "best": 921.4,
+  "updated": "2026-12-27 20:52 UTC",
+  "best": 941.5,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,14 +431,13 @@ window.PTCG_DATA = {
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 921.4,
+      "score": 941.5,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        900.7,
         937.7,
         950.6,
         975.6,
@@ -497,7 +496,8 @@ window.PTCG_DATA = {
         878.6,
         896.9,
         908.1,
-        921.4
+        921.4,
+        941.5
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -509,14 +509,13 @@ window.PTCG_DATA = {
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 871.3,
+      "score": 868.4,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        874.2,
         875.0,
         872.0,
         842.9,
@@ -575,7 +574,8 @@ window.PTCG_DATA = {
         867.7,
         881.5,
         907.9,
-        871.3
+        871.3,
+        868.4
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -778,17 +778,17 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 921.4,
-    "rank": 255,
-    "teams": 1212
+    "score": 941.5,
+    "rank": 217,
+    "teams": 1215
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 921.4,
-  "gap": -352.0,
+  "ourBest": 941.5,
+  "gap": -372.1,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

@@ -1,10 +1,10 @@
 window.GGA_DATA = {
-  "updated": "2026-12-30 11:06 UTC",
+  "updated": "2026-12-30 18:27 UTC",
   "competition": "generalist-gaming-agent",
   "deadline": "2027-03-01",
   "best": 0.023,
-  "rank": 3815,
-  "teams": 4022,
+  "rank": 3852,
+  "teams": 4062,
   "topPublic": 0.588,
   "slotsUsed": 0,
   "slotsTotal": 5,

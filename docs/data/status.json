@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01 01:41 UTC",
-  "best": 913.1,
+  "updated": "2027-01-01 08:55 UTC",
+  "best": 886.1,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,14 +431,13 @@
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 913.1,
+      "score": 886.1,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        940.6,
         953.9,
         973.2,
         988.7,
@@ -497,7 +496,8 @@
         915.9,
         898.1,
         886.8,
-        913.1
+        913.1,
+        886.1
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -509,14 +509,13 @@
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 828.4,
+      "score": 845.1,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        927.5,
         920.4,
         900.8,
         890.4,
@@ -575,7 +574,8 @@
         820.5,
         824.2,
         838.6,
-        828.4
+        828.4,
+        845.1
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -778,17 +778,17 @@
     }
   ],
   "leaderboard": {
-    "score": 913.1,
-    "rank": 255,
-    "teams": 1289
+    "score": 886.1,
+    "rank": 314,
+    "teams": 1300
   },
   "target": {
     "score": 569.4,
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 913.1,
-  "gap": -343.7,
+  "ourBest": 886.1,
+  "gap": -316.7,
   "next": {
     "when": "2026-12-08",
     "slots": 5,

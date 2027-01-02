@@ -1,6 +1,6 @@
 window.PTCG_DATA = {
-  "updated": "2027-01-01 22:45 UTC",
-  "best": 905.3,
+  "updated": "2027-01-02 03:07 UTC",
+  "best": 916.5,
   "teams": 988,
   "rank": 583,
   "totalSubmissions": 12,
@@ -431,14 +431,13 @@ window.PTCG_DATA = {
       "short": "ultra_dp",
       "official": false,
       "ref": "59604670",
-      "score": 900.7,
+      "score": 916.5,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        988.7,
         995.4,
         987.9,
         948.5,
@@ -497,7 +496,8 @@ window.PTCG_DATA = {
         913.1,
         886.1,
         876.8,
-        900.7
+        900.7,
+        916.5
       ],
       "note": "Same public PPO policy, ladder Dragapult deck (Psychic spread). 0.430 vs Iono, 0.925 vs official Lucario over 40 games. Slot 4. Submitted 2026-12-09 (ref 59604670).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_dragapult_2026-12-09/main.py",
@@ -509,14 +509,13 @@ window.PTCG_DATA = {
       "short": "ultra_abra",
       "official": false,
       "ref": "59604676",
-      "score": 905.3,
+      "score": 907.7,
       "state": "live",
       "composite": null,
       "meta": null,
       "rr": null,
       "vsv4": null,
       "history": [
-        890.4,
         893.9,
         883.3,
         941.2,
@@ -575,7 +574,8 @@ window.PTCG_DATA = {
         828.4,
         845.1,
         866.3,
-        905.3
+        905.3,
+        907.7
       ],
       "note": "Same public PPO policy, ladder Alakazam/Dusknoir deck (Psychic counter to Fighting). Measured 40-0 vs official Lucario, 0.500 vs Abomasnow, 0.325 vs Iono. Slot 5. Submitted 2026-12-09 (ref 59604676).",
       "code": "https://github.com/Avdh512/challenges/blob/main/challenge_1/agents/ultra900_alakazam_2026-12-09/main.py",
@@ -778,8 +778,8 @@ window.PTCG_DATA = {
     }
   ],
   "leaderboard": {
-    "score": 905.3,
-    "rank": 274,
+    "score": 916.5,
+    "rank": 244,
     "teams": 1312
   },
   "target": {
@@ -787,8 +787,8 @@ window.PTCG_DATA = {
     "agent": "Iono's Bellibolt",
     "ref": "59497196"
   },
-  "ourBest": 905.3,
-  "gap": -335.9,
+  "ourBest": 916.5,
+  "gap": -347.1,
   "next": {
     "when": "2026-12-08",
     "slots": 5,
